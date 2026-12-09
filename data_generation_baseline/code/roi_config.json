@@ -1,0 +1,363 @@
+{
+  "working_resolution": [
+    1920,
+    1080
+  ],
+  "master_ref_segment": "siang_1200",
+  "master_ref_sec": 350.0,
+  "segments": {
+    "pagi_1100": {
+      "start_sec": 0.0,
+      "end_sec": 272.0,
+      "label": "Sesi 1: Pagi (11:00 WIB)"
+    },
+    "siang_1200": {
+      "start_sec": 345.0,
+      "end_sec": 620.0,
+      "label": "Sesi 2: Siang (12:00 WIB)"
+    }
+  },
+  "scale_calibration": {
+    "px_per_meter_1080p": 13.85,
+    "meters_per_px_1080p": 0.0722,
+    "basis": "Median passenger car OBB length = 60.9 px @ 1080p (~4.4m) & standard 3.0m zebra stripe",
+    "car_min_length_px": 38.0,
+    "truck_min_length_px": 80.0,
+    "stop_speed_mps": 1.0,
+    "stop_speed_px_per_sec_1080p": 13.85
+  },
+  "lane_geometry": {
+    "NORTH": {
+      "lanes_in": 2,
+      "lanes_out": 2,
+      "role": "Kolektor / Minor (Atas)",
+      "fov_type": "short_fov"
+    },
+    "EAST": {
+      "lanes_in": 3,
+      "lanes_out": 3,
+      "role": "Arteri Utama (Kanan)",
+      "fov_type": "long_fov"
+    },
+    "SOUTH": {
+      "lanes_in": 2,
+      "lanes_out": 2,
+      "role": "Kolektor / Minor (Bawah)",
+      "fov_type": "short_fov"
+    },
+    "WEST": {
+      "lanes_in": 3,
+      "lanes_out": 2,
+      "role": "Arteri Utama (Kiri)",
+      "fov_type": "long_fov_tree_occluded"
+    }
+  },
+  "stop_lines_in": {
+    "NORTH": {
+      "p1": [
+        955,
+        250
+      ],
+      "p2": [
+        1140,
+        250
+      ],
+      "dir": [
+        0,
+        1
+      ]
+    },
+    "EAST": {
+      "p1": [
+        1240,
+        572
+      ],
+      "p2": [
+        1228,
+        738
+      ],
+      "dir": [
+        -1,
+        0
+      ]
+    },
+    "SOUTH": {
+      "p1": [
+        785,
+        855
+      ],
+      "p2": [
+        936,
+        860
+      ],
+      "dir": [
+        0,
+        -1
+      ]
+    },
+    "WEST": {
+      "p1": [
+        650,
+        370
+      ],
+      "p2": [
+        642,
+        514
+      ],
+      "dir": [
+        1,
+        0
+      ]
+    }
+  },
+  "upstream_lines_in": {
+    "WEST": {
+      "p1": [
+        120,
+        352
+      ],
+      "p2": [
+        114,
+        496
+      ],
+      "dir": [
+        1,
+        0
+      ]
+    },
+    "EAST": {
+      "p1": [
+        1845,
+        595
+      ],
+      "p2": [
+        1840,
+        755
+      ],
+      "dir": [
+        -1,
+        0
+      ]
+    }
+  },
+  "exit_lines_out": {
+    "NORTH": {
+      "p1": [
+        818,
+        240
+      ],
+      "p2": [
+        948,
+        240
+      ],
+      "dir": [
+        0,
+        -1
+      ]
+    },
+    "EAST": {
+      "p1": [
+        1290,
+        412
+      ],
+      "p2": [
+        1282,
+        565
+      ],
+      "dir": [
+        1,
+        0
+      ]
+    },
+    "SOUTH": {
+      "p1": [
+        942,
+        865
+      ],
+      "p2": [
+        1095,
+        870
+      ],
+      "dir": [
+        0,
+        1
+      ]
+    },
+    "WEST": {
+      "p1": [
+        602,
+        516
+      ],
+      "p2": [
+        596,
+        628
+      ],
+      "dir": [
+        -1,
+        0
+      ]
+    }
+  },
+  "queue_polygons": {
+    "NORTH": [
+      [
+        960,
+        5
+      ],
+      [
+        1135,
+        5
+      ],
+      [
+        1135,
+        224
+      ],
+      [
+        960,
+        224
+      ]
+    ],
+    "EAST": [
+      [
+        1288,
+        574
+      ],
+      [
+        1846,
+        594
+      ],
+      [
+        1840,
+        754
+      ],
+      [
+        1280,
+        732
+      ]
+    ],
+    "SOUTH": [
+      [
+        788,
+        882
+      ],
+      [
+        932,
+        886
+      ],
+      [
+        928,
+        1075
+      ],
+      [
+        778,
+        1075
+      ]
+    ],
+    "WEST": [
+      [
+        118,
+        352
+      ],
+      [
+        608,
+        372
+      ],
+      [
+        602,
+        512
+      ],
+      [
+        112,
+        494
+      ]
+    ]
+  },
+  "road_mask_polygons": [
+    [
+      [
+        0,
+        344
+      ],
+      [
+        642,
+        368
+      ],
+      [
+        1270,
+        408
+      ],
+      [
+        1920,
+        424
+      ],
+      [
+        1920,
+        758
+      ],
+      [
+        1265,
+        738
+      ],
+      [
+        615,
+        632
+      ],
+      [
+        0,
+        608
+      ]
+    ],
+    [
+      [
+        810,
+        0
+      ],
+      [
+        1142,
+        0
+      ],
+      [
+        1175,
+        375
+      ],
+      [
+        1145,
+        745
+      ],
+      [
+        1098,
+        1080
+      ],
+      [
+        775,
+        1080
+      ],
+      [
+        765,
+        695
+      ],
+      [
+        735,
+        350
+      ]
+    ]
+  ],
+  "yellow_box_polygon": [
+    [
+      745,
+      355
+    ],
+    [
+      1170,
+      402
+    ],
+    [
+      1115,
+      765
+    ],
+    [
+      718,
+      720
+    ]
+  ]
+}

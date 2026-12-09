@@ -1,0 +1,59 @@
+{
+  "tested_existing_signal_plan": [
+    16.5,
+    43.0,
+    11.7,
+    31.9
+  ],
+  "cycle_time_sec": 115.1,
+  "sessions": {
+    "siang_1200": {
+      "label": "Sesi 1: Siang 12:00 (Real)",
+      "EAST": {
+        "drone_Q_IO": 9.52,
+        "sim_Q": 10.15,
+        "abs_err_Q": 0.63,
+        "drone_W_Little": 20.3,
+        "sim_W": 21.64,
+        "abs_err_W": 1.34
+      },
+      "WEST": {
+        "drone_Q_IO": 6.13,
+        "sim_Q": 6.07,
+        "abs_err_Q": 0.06,
+        "drone_W_Little": 37.44,
+        "sim_W": 37.17,
+        "abs_err_W": 0.27
+      },
+      "sim_intersection_avg_queue": 25.7,
+      "sim_intersection_avg_wait": 28.77
+    },
+    "pagi_1100": {
+      "label": "Sesi 2: Pagi 11:00 (Real)",
+      "EAST": {
+        "drone_Q_IO": 11.98,
+        "sim_Q": 13.9,
+        "abs_err_Q": 1.92,
+        "drone_W_Little": 20.62,
+        "sim_W": 23.96,
+        "abs_err_W": 3.34
+      },
+      "WEST": {
+        "drone_Q_IO": 10.5,
+        "sim_Q": 6.57,
+        "abs_err_Q": 3.93,
+        "drone_W_Little": 59.5,
+        "sim_W": 37.33,
+        "abs_err_W": 22.17
+      },
+      "sim_intersection_avg_queue": 31.79,
+      "sim_intersection_avg_wait": 30.07
+    }
+  },
+  "overall_validation_metrics": {
+    "queue_RMSE_veh": 2.21,
+    "queue_MAPE_pct": 15.3,
+    "wait_RMSE_sec": 11.23,
+    "wait_MAPE_pct": 15.2
+  }
+}

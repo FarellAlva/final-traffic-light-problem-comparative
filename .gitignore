@@ -14,3 +14,7 @@ Laporan_Optimasi_Traffic_Light_ABC_Farell.docx
 data_generation_baseline/video_drone_real/*
 !data_generation_baseline/video_drone_real/*.txt
 
+# Auto-downloaded YOLO weights (re-downloaded automatically by ultralytics)
+*.pt
+
+

@@ -23,6 +23,7 @@ if BASE_DIR not in sys.path:
     sys.path.insert(0, BASE_DIR)
 
 from fitness import TrafficFitnessEvaluator
+from observation_data import get_existing_signal_plan
 from pso_optimizer import PSOOptimizer, PSOConfig
 from abc_optimizer import ABCOptimizer, ABCConfig
 from hybrid_pso_abc import HybridPSOABCOptimizer, HybridConfig
@@ -41,8 +42,8 @@ def execute_single_task(task_args: dict) -> dict:
     seed = task_args["seed"]
     budget = task_args.get("budget", 3000)
 
-    # Initialize evaluator
-    ev = TrafficFitnessEvaluator(complexity=complexity, horizon_sec=240.0, eval_seed=seed)
+    # Initialize evaluator calibrated to real drone clip horizon (275s)
+    ev = TrafficFitnessEvaluator(complexity=complexity, horizon_sec=275.0, eval_seed=seed)
 
     start_t = time.perf_counter()
 
@@ -198,32 +199,40 @@ def run_all_comparative_experiments(max_workers: int = None):
             except Exception as exc:
                 print(f"  [ERROR] Task {task_info['run_id']} ({task_info['method']}, {task_info['complexity']}, seed {task_info['seed']}) failed: {exc}")
 
-    # 3. Add Current Practice Baselines for Easy, Medium, Hard
-    print("[*] Evaluating Current Practice baseline across Easy, Medium, Hard...")
+    # 3. Add Real Drone-Inferred Existing Signal Baselines + Uniform Static 25s Baselines (30 paired seeds)
+    print("[*] Evaluating Real Existing Drone Signal Plan & Static 25s baselines across Easy, Medium, Hard...")
+    sig_plan = get_existing_signal_plan()
+    g_map = sig_plan["green_durations_sec"]
+    x_real_existing = [g_map["NORTH"], g_map["EAST"], g_map["SOUTH"], g_map["WEST"]]
+
     for comp in complexities:
-        ev = TrafficFitnessEvaluator(complexity=comp, horizon_sec=240.0, eval_seed=42)
-        res = ev.evaluate([25.0, 25.0, 25.0, 25.0])
-        row_cp = {
-            "run_id": f"RUN-CP-{comp.upper()}",
-            "method": "CurrentPractice_Static25s",
-            "complexity": comp,
-            "seed": 42,
-            "evaluations": 1,
-            "runtime_sec": 0.005,
-            "is_feasible": res["is_feasible"],
-            "best_cost": round(res["objective_cost_J"], 4),
-            "g_north": 25.0,
-            "g_east":  25.0,
-            "g_south": 25.0,
-            "g_west":  25.0,
-            "cycle_time": res["cycle_time"],
-            "avg_wait_sec": res["avg_wait_sec"],
-            "avg_queue_veh": res["avg_queue_veh"],
-            "penalty": res["penalty"],
-            "scout_activations": 0,
-            "bee_improvements": 0
-        }
-        all_rows.append(row_cp)
+        for base_name, base_x in [
+            ("CurrentPractice_RealExisting", x_real_existing),
+            ("CurrentPractice_Static25s", [25.0, 25.0, 25.0, 25.0]),
+        ]:
+            for seed in SEEDS:
+                ev = TrafficFitnessEvaluator(complexity=comp, horizon_sec=275.0, eval_seed=seed)
+                res = ev.evaluate(base_x)
+                all_rows.append({
+                    "run_id": f"RUN-BASE-{base_name[:12]}-{comp.upper()}-S{seed:02d}",
+                    "method": base_name,
+                    "complexity": comp,
+                    "seed": seed,
+                    "evaluations": 1,
+                    "runtime_sec": 0.005,
+                    "is_feasible": res["is_feasible"],
+                    "best_cost": round(res["objective_cost_J"], 4),
+                    "g_north": base_x[0],
+                    "g_east":  base_x[1],
+                    "g_south": base_x[2],
+                    "g_west":  base_x[3],
+                    "cycle_time": res["cycle_time"],
+                    "avg_wait_sec": res["avg_wait_sec"],
+                    "avg_queue_veh": res["avg_queue_veh"],
+                    "penalty": res["penalty"],
+                    "scout_activations": 0,
+                    "bee_improvements": 0
+                })
 
     total_time = round(time.perf_counter() - start_total_t, 2)
     print(f"\n[DONE] Finished {len(all_rows)} total runs in {total_time}s ({total_time / 60.0:.2f} minutes)!")

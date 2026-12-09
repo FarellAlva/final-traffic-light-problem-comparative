@@ -1,0 +1,574 @@
+{
+  "pagi_1100": {
+    "segment": "pagi_1100",
+    "label": "Sesi 1: Pagi (11:00 WIB)",
+    "start_sec": 0.0,
+    "end_sec": 272.0,
+    "duration_sec": 272.0,
+    "total_clean_tracks": 841,
+    "total_crossings": 288,
+    "total_veh_per_hour": 3811.8,
+    "vehicle_composition_counts": {
+      "car": 149,
+      "truck_bus": 5,
+      "moto": 134
+    },
+    "vehicle_composition_pct": {
+      "car": 51.74,
+      "truck_bus": 1.74,
+      "moto": 46.53
+    },
+    "saturation_headways": {
+      "overall_median_sec_per_lane": 2.505,
+      "four_wheeler_median_sec_per_lane": 3.0,
+      "moto_median_sec_per_lane": 1.998,
+      "per_arm": {
+        "NORTH": {
+          "n_platoon_gaps": 36,
+          "median_headway_sec_per_lane": 3.0
+        },
+        "EAST": {
+          "n_platoon_gaps": 116,
+          "median_headway_sec_per_lane": 2.49
+        },
+        "SOUTH": {
+          "n_platoon_gaps": 4,
+          "median_headway_sec_per_lane": 1.665
+        },
+        "WEST": {
+          "n_platoon_gaps": 38,
+          "median_headway_sec_per_lane": 2.498
+        }
+      }
+    },
+    "signal_phases": {
+      "NORTH": {
+        "intervals": [
+          {
+            "t_start": 187.44,
+            "t_end": 204.45,
+            "discharge_dur_sec": 17.02,
+            "veh_count": 8,
+            "rate_vps": 0.47,
+            "last4s_count": 1,
+            "is_boundary_censored": false
+          }
+        ],
+        "num_waves": 1,
+        "median_green_discharge_sec": 17.02,
+        "mean_green_discharge_sec": 17.02,
+        "cycle_gaps_sec": [],
+        "median_cycle_sec": 0.0
+      },
+      "EAST": {
+        "intervals": [
+          {
+            "t_start": 3.08,
+            "t_end": 34.28,
+            "discharge_dur_sec": 31.2,
+            "veh_count": 27,
+            "rate_vps": 0.865,
+            "last4s_count": 4,
+            "is_boundary_censored": true
+          },
+          {
+            "t_start": 114.37,
+            "t_end": 155.24,
+            "discharge_dur_sec": 40.88,
+            "veh_count": 42,
+            "rate_vps": 1.028,
+            "last4s_count": 3,
+            "is_boundary_censored": false
+          },
+          {
+            "t_start": 229.31,
+            "t_end": 268.01,
+            "discharge_dur_sec": 38.7,
+            "veh_count": 41,
+            "rate_vps": 1.059,
+            "last4s_count": 4,
+            "is_boundary_censored": true
+          }
+        ],
+        "num_waves": 3,
+        "median_green_discharge_sec": 40.88,
+        "mean_green_discharge_sec": 40.88,
+        "cycle_gaps_sec": [
+          111.29,
+          114.94
+        ],
+        "median_cycle_sec": 113.12
+      },
+      "SOUTH": {
+        "intervals": [
+          {
+            "t_start": 100.69,
+            "t_end": 111.53,
+            "discharge_dur_sec": 10.84,
+            "veh_count": 4,
+            "rate_vps": 0.369,
+            "last4s_count": 2,
+            "is_boundary_censored": false
+          },
+          {
+            "t_start": 217.13,
+            "t_end": 222.97,
+            "discharge_dur_sec": 5.84,
+            "veh_count": 6,
+            "rate_vps": 1.027,
+            "last4s_count": 3,
+            "is_boundary_censored": false
+          }
+        ],
+        "num_waves": 2,
+        "median_green_discharge_sec": 8.34,
+        "mean_green_discharge_sec": 8.34,
+        "cycle_gaps_sec": [
+          116.44
+        ],
+        "median_cycle_sec": 116.44
+      },
+      "WEST": {
+        "intervals": [
+          {
+            "t_start": 45.63,
+            "t_end": 69.82,
+            "discharge_dur_sec": 24.19,
+            "veh_count": 22,
+            "rate_vps": 0.909,
+            "last4s_count": 5,
+            "is_boundary_censored": false
+          },
+          {
+            "t_start": 158.75,
+            "t_end": 177.93,
+            "discharge_dur_sec": 19.18,
+            "veh_count": 22,
+            "rate_vps": 1.147,
+            "last4s_count": 3,
+            "is_boundary_censored": false
+          }
+        ],
+        "num_waves": 2,
+        "median_green_discharge_sec": 21.69,
+        "mean_green_discharge_sec": 21.69,
+        "cycle_gaps_sec": [
+          113.12
+        ],
+        "median_cycle_sec": 113.12
+      }
+    },
+    "arm_summary": {
+      "NORTH": {
+        "stop_line_count": 69,
+        "upstream_line_count": null,
+        "car_count": 32,
+        "truck_bus_count": 1,
+        "moto_count": 36,
+        "total_pcu": 42.3,
+        "veh_per_hour": 913.2,
+        "pcu_per_hour": 559.9,
+        "arrival_rate_veh_per_sec": 0.2537,
+        "arrival_interval_sec": 3.942,
+        "turns_paired": {
+          "LEFT": 35,
+          "STRAIGHT": 10,
+          "RIGHT": 0
+        },
+        "ltor": {
+          "ltor_lane_or_left_total": 57,
+          "crossed_during_red": 53,
+          "ltor_pct": 93.0
+        },
+        "queue_and_delay": {
+          "avg_visible_queue_veh": 1.58,
+          "max_visible_queue_veh": 4.0,
+          "avg_dwell_wait_sec": 4.31,
+          "median_dwell_wait_sec": 0.0,
+          "n_wait_samples": 77,
+          "visible_littles_law_wait_sec": 6.22
+        }
+      },
+      "EAST": {
+        "stop_line_count": 158,
+        "upstream_line_count": 134,
+        "car_count": 79,
+        "truck_bus_count": 2,
+        "moto_count": 77,
+        "total_pcu": 100.85,
+        "veh_per_hour": 2091.2,
+        "pcu_per_hour": 1334.8,
+        "arrival_rate_veh_per_sec": 0.5809,
+        "arrival_interval_sec": 1.722,
+        "turns_paired": {
+          "LEFT": 10,
+          "STRAIGHT": 34,
+          "RIGHT": 63
+        },
+        "ltor": {
+          "ltor_lane_or_left_total": 46,
+          "crossed_during_red": 22,
+          "ltor_pct": 47.8
+        },
+        "queue_and_delay": {
+          "avg_visible_queue_veh": 5.44,
+          "max_visible_queue_veh": 16.0,
+          "avg_dwell_wait_sec": 5.31,
+          "median_dwell_wait_sec": 0.0,
+          "n_wait_samples": 222,
+          "avg_io_queue_veh": 11.98,
+          "max_io_queue_veh": 32.0,
+          "littles_law_wait_sec": 20.62
+        }
+      },
+      "SOUTH": {
+        "stop_line_count": 13,
+        "upstream_line_count": null,
+        "car_count": 9,
+        "truck_bus_count": 0,
+        "moto_count": 4,
+        "total_pcu": 10.0,
+        "veh_per_hour": 172.1,
+        "pcu_per_hour": 132.4,
+        "arrival_rate_veh_per_sec": 0.0478,
+        "arrival_interval_sec": 20.923,
+        "turns_paired": {
+          "LEFT": 0,
+          "STRAIGHT": 8,
+          "RIGHT": 3
+        },
+        "ltor": {
+          "ltor_lane_or_left_total": 0,
+          "crossed_during_red": 0,
+          "ltor_pct": 0.0
+        },
+        "queue_and_delay": {
+          "avg_visible_queue_veh": 2.19,
+          "max_visible_queue_veh": 6.0,
+          "avg_dwell_wait_sec": 13.41,
+          "median_dwell_wait_sec": 0.16,
+          "n_wait_samples": 31,
+          "visible_littles_law_wait_sec": 45.77
+        }
+      },
+      "WEST": {
+        "stop_line_count": 48,
+        "upstream_line_count": 58,
+        "car_count": 29,
+        "truck_bus_count": 2,
+        "moto_count": 17,
+        "total_pcu": 35.85,
+        "veh_per_hour": 635.3,
+        "pcu_per_hour": 474.5,
+        "arrival_rate_veh_per_sec": 0.1765,
+        "arrival_interval_sec": 5.667,
+        "turns_paired": {
+          "LEFT": 0,
+          "STRAIGHT": 36,
+          "RIGHT": 6
+        },
+        "ltor": {
+          "ltor_lane_or_left_total": 0,
+          "crossed_during_red": 0,
+          "ltor_pct": 0.0
+        },
+        "queue_and_delay": {
+          "avg_visible_queue_veh": 4.07,
+          "max_visible_queue_veh": 13.0,
+          "avg_dwell_wait_sec": 7.58,
+          "median_dwell_wait_sec": 0.0,
+          "n_wait_samples": 78,
+          "avg_io_queue_veh": 10.5,
+          "max_io_queue_veh": 19.0,
+          "littles_law_wait_sec": 59.5
+        }
+      }
+    }
+  },
+  "siang_1200": {
+    "segment": "siang_1200",
+    "label": "Sesi 2: Siang (12:00 WIB)",
+    "start_sec": 345.0,
+    "end_sec": 620.0,
+    "duration_sec": 275.0,
+    "total_clean_tracks": 764,
+    "total_crossings": 246,
+    "total_veh_per_hour": 3220.4,
+    "vehicle_composition_counts": {
+      "car": 124,
+      "truck_bus": 6,
+      "moto": 116
+    },
+    "vehicle_composition_pct": {
+      "car": 50.41,
+      "truck_bus": 2.44,
+      "moto": 47.15
+    },
+    "saturation_headways": {
+      "overall_median_sec_per_lane": 2.505,
+      "four_wheeler_median_sec_per_lane": 3.0,
+      "moto_median_sec_per_lane": 2.13,
+      "per_arm": {
+        "NORTH": {
+          "n_platoon_gaps": 27,
+          "median_headway_sec_per_lane": 2.01
+        },
+        "EAST": {
+          "n_platoon_gaps": 101,
+          "median_headway_sec_per_lane": 2.505
+        },
+        "SOUTH": {
+          "n_platoon_gaps": 7,
+          "median_headway_sec_per_lane": 1.01
+        },
+        "WEST": {
+          "n_platoon_gaps": 32,
+          "median_headway_sec_per_lane": 2.753
+        }
+      }
+    },
+    "signal_phases": {
+      "NORTH": {
+        "intervals": [
+          {
+            "t_start": 196.94,
+            "t_end": 207.45,
+            "discharge_dur_sec": 10.51,
+            "veh_count": 6,
+            "rate_vps": 0.571,
+            "last4s_count": 2,
+            "is_boundary_censored": false
+          }
+        ],
+        "num_waves": 1,
+        "median_green_discharge_sec": 10.51,
+        "mean_green_discharge_sec": 10.51,
+        "cycle_gaps_sec": [],
+        "median_cycle_sec": 0.0
+      },
+      "EAST": {
+        "intervals": [
+          {
+            "t_start": 3.75,
+            "t_end": 31.27,
+            "discharge_dur_sec": 27.53,
+            "veh_count": 26,
+            "rate_vps": 0.944,
+            "last4s_count": 3,
+            "is_boundary_censored": true
+          },
+          {
+            "t_start": 119.03,
+            "t_end": 149.89,
+            "discharge_dur_sec": 30.86,
+            "veh_count": 29,
+            "rate_vps": 0.94,
+            "last4s_count": 2,
+            "is_boundary_censored": false
+          },
+          {
+            "t_start": 234.64,
+            "t_end": 273.51,
+            "discharge_dur_sec": 38.87,
+            "veh_count": 41,
+            "rate_vps": 1.055,
+            "last4s_count": 6,
+            "is_boundary_censored": true
+          }
+        ],
+        "num_waves": 3,
+        "median_green_discharge_sec": 30.86,
+        "mean_green_discharge_sec": 30.86,
+        "cycle_gaps_sec": [
+          115.28,
+          115.61
+        ],
+        "median_cycle_sec": 115.44
+      },
+      "SOUTH": {
+        "intervals": [
+          {
+            "t_start": 99.84,
+            "t_end": 111.19,
+            "discharge_dur_sec": 11.34,
+            "veh_count": 9,
+            "rate_vps": 0.793,
+            "last4s_count": 3,
+            "is_boundary_censored": false
+          },
+          {
+            "t_start": 214.3,
+            "t_end": 222.97,
+            "discharge_dur_sec": 8.67,
+            "veh_count": 4,
+            "rate_vps": 0.461,
+            "last4s_count": 1,
+            "is_boundary_censored": false
+          }
+        ],
+        "num_waves": 2,
+        "median_green_discharge_sec": 10.0,
+        "mean_green_discharge_sec": 10.0,
+        "cycle_gaps_sec": [
+          114.46
+        ],
+        "median_cycle_sec": 114.46
+      },
+      "WEST": {
+        "intervals": [
+          {
+            "t_start": 43.62,
+            "t_end": 72.65,
+            "discharge_dur_sec": 29.03,
+            "veh_count": 25,
+            "rate_vps": 0.861,
+            "last4s_count": 4,
+            "is_boundary_censored": false
+          },
+          {
+            "t_start": 159.74,
+            "t_end": 190.61,
+            "discharge_dur_sec": 30.87,
+            "veh_count": 18,
+            "rate_vps": 0.583,
+            "last4s_count": 4,
+            "is_boundary_censored": false
+          }
+        ],
+        "num_waves": 2,
+        "median_green_discharge_sec": 29.95,
+        "mean_green_discharge_sec": 29.95,
+        "cycle_gaps_sec": [
+          116.12
+        ],
+        "median_cycle_sec": 116.12
+      }
+    },
+    "arm_summary": {
+      "NORTH": {
+        "stop_line_count": 59,
+        "upstream_line_count": null,
+        "car_count": 22,
+        "truck_bus_count": 2,
+        "moto_count": 35,
+        "total_pcu": 33.35,
+        "veh_per_hour": 772.4,
+        "pcu_per_hour": 436.6,
+        "arrival_rate_veh_per_sec": 0.2145,
+        "arrival_interval_sec": 4.661,
+        "turns_paired": {
+          "LEFT": 32,
+          "STRAIGHT": 8,
+          "RIGHT": 0
+        },
+        "ltor": {
+          "ltor_lane_or_left_total": 50,
+          "crossed_during_red": 49,
+          "ltor_pct": 98.0
+        },
+        "queue_and_delay": {
+          "avg_visible_queue_veh": 1.62,
+          "max_visible_queue_veh": 5.0,
+          "avg_dwell_wait_sec": 3.24,
+          "median_dwell_wait_sec": 0.0,
+          "n_wait_samples": 72,
+          "visible_littles_law_wait_sec": 7.54
+        }
+      },
+      "EAST": {
+        "stop_line_count": 129,
+        "upstream_line_count": 115,
+        "car_count": 70,
+        "truck_bus_count": 1,
+        "moto_count": 58,
+        "total_pcu": 85.8,
+        "veh_per_hour": 1688.7,
+        "pcu_per_hour": 1123.2,
+        "arrival_rate_veh_per_sec": 0.4691,
+        "arrival_interval_sec": 2.132,
+        "turns_paired": {
+          "LEFT": 7,
+          "STRAIGHT": 24,
+          "RIGHT": 61
+        },
+        "ltor": {
+          "ltor_lane_or_left_total": 28,
+          "crossed_during_red": 14,
+          "ltor_pct": 50.0
+        },
+        "queue_and_delay": {
+          "avg_visible_queue_veh": 6.09,
+          "max_visible_queue_veh": 23.0,
+          "avg_dwell_wait_sec": 7.44,
+          "median_dwell_wait_sec": 0.0,
+          "n_wait_samples": 183,
+          "avg_io_queue_veh": 9.52,
+          "max_io_queue_veh": 26.0,
+          "littles_law_wait_sec": 20.3
+        }
+      },
+      "SOUTH": {
+        "stop_line_count": 13,
+        "upstream_line_count": null,
+        "car_count": 7,
+        "truck_bus_count": 0,
+        "moto_count": 6,
+        "total_pcu": 8.5,
+        "veh_per_hour": 170.2,
+        "pcu_per_hour": 111.3,
+        "arrival_rate_veh_per_sec": 0.0473,
+        "arrival_interval_sec": 21.154,
+        "turns_paired": {
+          "LEFT": 0,
+          "STRAIGHT": 9,
+          "RIGHT": 3
+        },
+        "ltor": {
+          "ltor_lane_or_left_total": 0,
+          "crossed_during_red": 0,
+          "ltor_pct": 0.0
+        },
+        "queue_and_delay": {
+          "avg_visible_queue_veh": 2.87,
+          "max_visible_queue_veh": 9.0,
+          "avg_dwell_wait_sec": 15.07,
+          "median_dwell_wait_sec": 0.0,
+          "n_wait_samples": 29,
+          "visible_littles_law_wait_sec": 60.77
+        }
+      },
+      "WEST": {
+        "stop_line_count": 45,
+        "upstream_line_count": 57,
+        "car_count": 25,
+        "truck_bus_count": 3,
+        "moto_count": 17,
+        "total_pcu": 33.15,
+        "veh_per_hour": 589.1,
+        "pcu_per_hour": 434.0,
+        "arrival_rate_veh_per_sec": 0.1636,
+        "arrival_interval_sec": 6.111,
+        "turns_paired": {
+          "LEFT": 0,
+          "STRAIGHT": 35,
+          "RIGHT": 3
+        },
+        "ltor": {
+          "ltor_lane_or_left_total": 0,
+          "crossed_during_red": 0,
+          "ltor_pct": 0.0
+        },
+        "queue_and_delay": {
+          "avg_visible_queue_veh": 3.26,
+          "max_visible_queue_veh": 11.0,
+          "avg_dwell_wait_sec": 5.73,
+          "median_dwell_wait_sec": 0.0,
+          "n_wait_samples": 88,
+          "avg_io_queue_veh": 6.13,
+          "max_io_queue_veh": 14.0,
+          "littles_law_wait_sec": 37.44
+        }
+      }
+    }
+  }
+}

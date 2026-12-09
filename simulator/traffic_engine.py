@@ -382,25 +382,22 @@ class Intersection:
         self.current_scenario = scenario_name
         scen_lower = scenario_name.lower()
 
-        if "sepi" in scen_lower or "low" in scen_lower or "easy" in scen_lower:
-            intervals = {"NORTH": 8.5, "EAST": 18.0, "SOUTH": 9.0, "WEST": 20.0}
-            jitters   = {"NORTH": 1.5, "EAST": 3.0,  "SOUTH": 1.5, "WEST": 3.0}
-            max_in = 4
-            max_out = 3
-        elif "hard" in scen_lower or "surge" in scen_lower or "ekstrem" in scen_lower:
-            # Level 3: Extreme Peak Surge (+30% volume, dense queuing on arterials)
-            intervals = {"NORTH": 0.95, "EAST": 2.4,  "SOUTH": 1.00, "WEST": 2.6}
-            jitters   = {"NORTH": 0.20, "EAST": 0.5,  "SOUTH": 0.20, "WEST": 0.5}
+        if "sepi" in scen_lower or "low" in scen_lower or "easy" in scen_lower or "siang" in scen_lower:
+            # Level 1 (Easy): Real Drone Siang 12:00 WIB (~3,220 veh/h, EAST dominant arterial)
+            intervals = {"NORTH": 4.66, "EAST": 2.13, "SOUTH": 14.0, "WEST": 6.11}
+            jitters   = {"NORTH": 0.9,  "EAST": 0.4,  "SOUTH": 2.5,  "WEST": 1.1}
+            max_in = 12
+            max_out = 6
+        elif "hard" in scen_lower or "surge" in scen_lower or "ekstrem" in scen_lower or "sore" in scen_lower:
+            # Level 3 (Hard): Projected Sore Peak 17:00 WIB (1.35x MKJI ~5,146 veh/h)
+            intervals = {"NORTH": 2.92, "EAST": 1.27, "SOUTH": 10.0, "WEST": 4.20}
+            jitters   = {"NORTH": 0.5,  "EAST": 0.25, "SOUTH": 1.8,  "WEST": 0.8}
             max_in = 20
             max_out = 10
-        elif "normal" in scen_lower:
-            intervals = {"NORTH": 3.5, "EAST": 7.5,  "SOUTH": 3.6, "WEST": 8.0}
-            jitters   = {"NORTH": 0.8, "EAST": 1.5,  "SOUTH": 0.8, "WEST": 1.5}
-            max_in = 7
-            max_out = 4
-        else: # medium / padat / peak
-            intervals = {"NORTH": 1.25, "EAST": 3.2,  "SOUTH": 1.30, "WEST": 3.5}
-            jitters   = {"NORTH": 0.3,  "EAST": 0.6,  "SOUTH": 0.3,  "WEST": 0.6}
+        else:
+            # Level 2 (Medium): Real Drone Pagi 11:00 WIB (~3,812 veh/h, EAST dominant arterial)
+            intervals = {"NORTH": 3.94, "EAST": 1.72, "SOUTH": 12.5, "WEST": 5.67}
+            jitters   = {"NORTH": 0.7,  "EAST": 0.35, "SOUTH": 2.0,  "WEST": 1.0}
             max_in = 16
             max_out = 8
 

@@ -1,0 +1,34 @@
+{
+  "source": "Empirical stop-line discharge wave inference (Drone Pagi 11:00 + Siang 12:00)",
+  "observed_phase_sequence": [
+    "EAST",
+    "WEST",
+    "NORTH",
+    "SOUTH"
+  ],
+  "measured_cycle_time_sec": 115.1,
+  "all_measured_cycle_gaps_sec": [
+    111.29,
+    113.12,
+    114.46,
+    114.94,
+    115.28,
+    115.61,
+    116.12,
+    116.44
+  ],
+  "raw_median_discharge_dur_sec": {
+    "NORTH": 13.8,
+    "EAST": 35.9,
+    "SOUTH": 9.8,
+    "WEST": 26.6
+  },
+  "reconciled_green_durations_sec": {
+    "NORTH": 16.5,
+    "EAST": 43.0,
+    "SOUTH": 11.7,
+    "WEST": 31.9
+  },
+  "yellow_duration_sec": 3.0,
+  "reconciled_cycle_sec": 115.1
+}
