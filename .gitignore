@@ -1,0 +1,11 @@
+.codegraph
+~$*
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.swp
+*.docx
+!Paper_Comparative_Hybrid_Optimization_PSO_ABC_Farell.docx
+!Laporan_Komparatif_dan_Hibridisasi_Traffic_Light_PSO_ABC_Farell.docx
+Laporan_Optimasi_Traffic_Light_ABC_Farell.docx
