@@ -1,0 +1,24 @@
+{
+  "yolo11m_full_1280": {
+    "ms_per_frame": 40.5,
+    "total_detections": 4,
+    "class_counts": {
+      "car": 4
+    }
+  },
+  "yolo11m_tiled_2x2_1024": {
+    "ms_per_frame": 146.5,
+    "total_detections": 14,
+    "class_counts": {
+      "car": 14
+    }
+  },
+  "yolo11m_obb_1280": {
+    "ms_per_frame": 40.5,
+    "total_detections": 62,
+    "class_counts": {
+      "small vehicle": 41,
+      "large vehicle": 21
+    }
+  }
+}
