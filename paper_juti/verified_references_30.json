@@ -1019,101 +1019,41 @@
   },
   {
     "index": 15,
-    "citekey": "jovanovic2022bco",
-    "uuid": "6766079c-f7b3-5ae8-a83f-194a32ebaeac",
-    "uri": "http://www.mendeley.com/documents/?uuid=6766079c-f7b3-5ae8-a83f-194a32ebaeac",
-    "publisher": "Elsevier BV",
+    "citekey": "fu2021swarm",
+    "uuid": "827de855-2090-54e3-a833-ff2cd22c80a2",
+    "uri": "http://www.mendeley.com/documents/?uuid=827de855-2090-54e3-a833-ff2cd22c80a2",
+    "publisher": "MDPI AG",
     "itemData": {
-      "DOI": "10.1016/j.engappai.2022.105262",
+      "DOI": "10.3390/s21082631",
       "author": [
         {
           "dropping-particle": "",
-          "family": "Jovanović",
-          "given": "Aleksandar",
+          "family": "Fu",
+          "given": "Xiancheng",
           "non-dropping-particle": "",
           "parse-names": false,
           "suffix": ""
         },
         {
           "dropping-particle": "",
-          "family": "Stevanović",
-          "given": "Aleksandar",
+          "family": "Gao",
+          "given": "Hengqiang",
           "non-dropping-particle": "",
           "parse-names": false,
           "suffix": ""
         },
         {
           "dropping-particle": "",
-          "family": "Dobrota",
-          "given": "Nemanja",
+          "family": "Cai",
+          "given": "Hongjuan",
           "non-dropping-particle": "",
           "parse-names": false,
           "suffix": ""
         },
         {
           "dropping-particle": "",
-          "family": "Teodorović",
-          "given": "Dušan",
-          "non-dropping-particle": "",
-          "parse-names": false,
-          "suffix": ""
-        }
-      ],
-      "container-title": "Engineering Applications of Artificial Intelligence",
-      "id": "ITEM-15",
-      "issued": {
-        "date-parts": [
-          [
-            "2022"
-          ]
-        ]
-      },
-      "title": "Ecology based network traffic control: A bee colony optimization approach",
-      "type": "article-journal",
-      "volume": "115",
-      "page": "105262"
-    },
-    "ieee_segments": [
-      [
-        "A. Jovanović, A. Stevanović, N. Dobrota, and D. Teodorović, ",
-        false
-      ],
-      [
-        "“Ecology based network traffic control: A bee colony optimization approach,” ",
-        false
-      ],
-      [
-        "Engineering Applications of Artificial Intelligence",
-        true
-      ],
-      [
-        ", vol. 115, p. 105262, 2022, doi: 10.1016/j.engappai.2022.105262.",
-        false
-      ]
-    ],
-    "ieee_plain": "A. Jovanović, A. Stevanović, N. Dobrota, and D. Teodorović, “Ecology based network traffic control: A bee colony optimization approach,” Engineering Applications of Artificial Intelligence, vol. 115, p. 105262, 2022, doi: 10.1016/j.engappai.2022.105262."
-  },
-  {
-    "index": 16,
-    "citekey": "wei2026queue",
-    "uuid": "b6217c22-261f-52fc-9361-fc7cac7e75c2",
-    "uri": "http://www.mendeley.com/documents/?uuid=b6217c22-261f-52fc-9361-fc7cac7e75c2",
-    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
-    "itemData": {
-      "DOI": "10.1109/tits.2026.3724288",
-      "author": [
-        {
-          "dropping-particle": "",
-          "family": "Wei",
-          "given": "Lei",
-          "non-dropping-particle": "",
-          "parse-names": false,
-          "suffix": ""
-        },
-        {
-          "dropping-particle": "",
-          "family": "Mei",
-          "given": "Yu",
+          "family": "Wang",
+          "given": "Zhihao",
           "non-dropping-particle": "",
           "parse-names": false,
           "suffix": ""
@@ -1121,46 +1061,122 @@
         {
           "dropping-particle": "",
           "family": "Chen",
-          "given": "Peng",
+          "given": "Weiming",
           "non-dropping-particle": "",
           "parse-names": false,
           "suffix": ""
         }
       ],
-      "container-title": "IEEE Transactions on Intelligent Transportation Systems",
+      "container-title": "Sensors",
+      "id": "ITEM-15",
+      "issued": {
+        "date-parts": [
+          [
+            "2021"
+          ]
+        ]
+      },
+      "title": "How to Improve Urban Intelligent Traffic? A Case Study Using Traffic Signal Timing Optimization Model Based on Swarm Intelligence Algorithm",
+      "type": "article-journal",
+      "volume": "21",
+      "issue": "8",
+      "page": "2631"
+    },
+    "ieee_segments": [
+      [
+        "X. Fu, H. Gao, H. Cai, Z. Wang, and W. Chen, ",
+        false
+      ],
+      [
+        "“How to Improve Urban Intelligent Traffic? A Case Study Using Traffic Signal Timing Optimization Model Based on Swarm Intelligence Algorithm,” ",
+        false
+      ],
+      [
+        "Sensors",
+        true
+      ],
+      [
+        ", vol. 21, no. 8, p. 2631, 2021, doi: 10.3390/s21082631.",
+        false
+      ]
+    ],
+    "ieee_plain": "X. Fu, H. Gao, H. Cai, Z. Wang, and W. Chen, “How to Improve Urban Intelligent Traffic? A Case Study Using Traffic Signal Timing Optimization Model Based on Swarm Intelligence Algorithm,” Sensors, vol. 21, no. 8, p. 2631, 2021, doi: 10.3390/s21082631."
+  },
+  {
+    "index": 16,
+    "citekey": "comert2021queue",
+    "uuid": "42775cde-aeb8-57f8-b9ef-839bf6829d91",
+    "uri": "http://www.mendeley.com/documents/?uuid=42775cde-aeb8-57f8-b9ef-839bf6829d91",
+    "publisher": "Elsevier BV",
+    "itemData": {
+      "DOI": "10.1016/j.eswa.2021.115618",
+      "author": [
+        {
+          "dropping-particle": "",
+          "family": "Comert",
+          "given": "Gurcan",
+          "non-dropping-particle": "",
+          "parse-names": false,
+          "suffix": ""
+        },
+        {
+          "dropping-particle": "",
+          "family": "Khan",
+          "given": "Zadid",
+          "non-dropping-particle": "",
+          "parse-names": false,
+          "suffix": ""
+        },
+        {
+          "dropping-particle": "",
+          "family": "Rahman",
+          "given": "Mizanur",
+          "non-dropping-particle": "",
+          "parse-names": false,
+          "suffix": ""
+        },
+        {
+          "dropping-particle": "",
+          "family": "Chowdhury",
+          "given": "Mashrur",
+          "non-dropping-particle": "",
+          "parse-names": false,
+          "suffix": ""
+        }
+      ],
+      "container-title": "Expert Systems with Applications",
       "id": "ITEM-16",
       "issued": {
         "date-parts": [
           [
-            "2026"
+            "2021"
           ]
         ]
       },
-      "title": "Queue-Based Traffic Signal Control Considering Vehicle Delay Balancing for Urban Road Networks",
+      "title": "Grey models for short-term queue length predictions for adaptive traffic signal control",
       "type": "article-journal",
-      "volume": "27",
-      "issue": "11",
-      "page": "14382-14395"
+      "volume": "185",
+      "page": "115618"
     },
     "ieee_segments": [
       [
-        "L. Wei, Y. Mei, and P. Chen, ",
+        "G. Comert, Z. Khan, M. Rahman, and M. Chowdhury, ",
         false
       ],
       [
-        "“Queue-Based Traffic Signal Control Considering Vehicle Delay Balancing for Urban Road Networks,” ",
+        "“Grey models for short-term queue length predictions for adaptive traffic signal control,” ",
         false
       ],
       [
-        "IEEE Transactions on Intelligent Transportation Systems",
+        "Expert Systems with Applications",
         true
       ],
       [
-        ", vol. 27, no. 11, pp. 14382–14395, 2026, doi: 10.1109/tits.2026.3724288.",
+        ", vol. 185, p. 115618, 2021, doi: 10.1016/j.eswa.2021.115618.",
         false
       ]
     ],
-    "ieee_plain": "L. Wei, Y. Mei, and P. Chen, “Queue-Based Traffic Signal Control Considering Vehicle Delay Balancing for Urban Road Networks,” IEEE Transactions on Intelligent Transportation Systems, vol. 27, no. 11, pp. 14382–14395, 2026, doi: 10.1109/tits.2026.3724288."
+    "ieee_plain": "G. Comert, Z. Khan, M. Rahman, and M. Chowdhury, “Grey models for short-term queue length predictions for adaptive traffic signal control,” Expert Systems with Applications, vol. 185, p. 115618, 2021, doi: 10.1016/j.eswa.2021.115618."
   },
   {
     "index": 17,
@@ -1982,156 +1998,132 @@
   },
   {
     "index": 26,
-    "citekey": "chowdhury2024calib",
-    "uuid": "8dd7a888-fab4-53a7-84be-7d5a297a18b4",
-    "uri": "http://www.mendeley.com/documents/?uuid=8dd7a888-fab4-53a7-84be-7d5a297a18b4",
-    "publisher": "Elsevier BV",
+    "citekey": "harth2022calib",
+    "uuid": "b4e083f7-9ed8-5da3-8761-f9f09cff89d3",
+    "uri": "http://www.mendeley.com/documents/?uuid=b4e083f7-9ed8-5da3-8761-f9f09cff89d3",
+    "publisher": "TIB Open Publishing",
     "itemData": {
-      "DOI": "10.1016/j.treng.2024.100281",
+      "DOI": "10.52825/scp.v2i.120",
       "author": [
         {
           "dropping-particle": "",
-          "family": "Chowdhury",
-          "given": "Md. Mynul Hossain",
+          "family": "Harth",
+          "given": "Michael",
           "non-dropping-particle": "",
           "parse-names": false,
           "suffix": ""
         },
         {
           "dropping-particle": "",
-          "family": "Chakraborty",
-          "given": "Tanmoy",
+          "family": "Langer",
+          "given": "Marcel",
+          "non-dropping-particle": "",
+          "parse-names": false,
+          "suffix": ""
+        },
+        {
+          "dropping-particle": "",
+          "family": "Bogenberger",
+          "given": "Klaus",
           "non-dropping-particle": "",
           "parse-names": false,
           "suffix": ""
         }
       ],
-      "container-title": "Transportation Engineering",
+      "container-title": "SUMO Conference Proceedings",
       "id": "ITEM-26",
       "issued": {
         "date-parts": [
           [
-            "2024"
+            "2022"
           ]
         ]
       },
-      "title": "Calibration of SUMO Microscopic Simulation for Heterogeneous Traffic Condition: The Case of the City of Khulna, Bangladesh",
+      "title": "Automated Calibration of Traffic Demand and Traffic Lights in SUMO Using Real-World Observations",
       "type": "article-journal",
-      "volume": "18",
-      "page": "100281"
+      "volume": "2",
+      "page": "133-148"
     },
     "ieee_segments": [
       [
-        "M. M. H. Chowdhury and T. Chakraborty, ",
+        "M. Harth, M. Langer, and K. Bogenberger, ",
         false
       ],
       [
-        "“Calibration of SUMO Microscopic Simulation for Heterogeneous Traffic Condition: The Case of the City of Khulna, Bangladesh,” ",
+        "“Automated Calibration of Traffic Demand and Traffic Lights in SUMO Using Real-World Observations,” ",
         false
       ],
       [
-        "Transportation Engineering",
+        "SUMO Conference Proceedings",
         true
       ],
       [
-        ", vol. 18, p. 100281, 2024, doi: 10.1016/j.treng.2024.100281.",
+        ", vol. 2, pp. 133–148, 2022, doi: 10.52825/scp.v2i.120.",
         false
       ]
     ],
-    "ieee_plain": "M. M. H. Chowdhury and T. Chakraborty, “Calibration of SUMO Microscopic Simulation for Heterogeneous Traffic Condition: The Case of the City of Khulna, Bangladesh,” Transportation Engineering, vol. 18, p. 100281, 2024, doi: 10.1016/j.treng.2024.100281."
+    "ieee_plain": "M. Harth, M. Langer, and K. Bogenberger, “Automated Calibration of Traffic Demand and Traffic Lights in SUMO Using Real-World Observations,” SUMO Conference Proceedings, vol. 2, pp. 133–148, 2022, doi: 10.52825/scp.v2i.120."
   },
   {
     "index": 27,
-    "citekey": "liu2025calib",
-    "uuid": "ed1c63f7-099d-5db8-9f01-d4d1c8a8342f",
-    "uri": "http://www.mendeley.com/documents/?uuid=ed1c63f7-099d-5db8-9f01-d4d1c8a8342f",
-    "publisher": "SAGE Publications",
+    "citekey": "jithender2022queue",
+    "uuid": "39fe85d2-0451-5722-bdd0-b3c594c2b48c",
+    "uri": "http://www.mendeley.com/documents/?uuid=39fe85d2-0451-5722-bdd0-b3c594c2b48c",
+    "publisher": "Periodica Polytechnica Budapest University of Technology and Economics",
     "itemData": {
-      "DOI": "10.1177/00375497241268740",
+      "DOI": "10.3311/pptr.17454",
       "author": [
         {
           "dropping-particle": "",
-          "family": "Liu",
-          "given": "Huasheng",
+          "family": "Jithender",
+          "given": "Jatoth",
           "non-dropping-particle": "",
           "parse-names": false,
           "suffix": ""
         },
         {
           "dropping-particle": "",
-          "family": "Deng",
-          "given": "Haoran",
-          "non-dropping-particle": "",
-          "parse-names": false,
-          "suffix": ""
-        },
-        {
-          "dropping-particle": "",
-          "family": "Li",
-          "given": "Jin",
-          "non-dropping-particle": "",
-          "parse-names": false,
-          "suffix": ""
-        },
-        {
-          "dropping-particle": "",
-          "family": "Yang",
-          "given": "Sha",
-          "non-dropping-particle": "",
-          "parse-names": false,
-          "suffix": ""
-        },
-        {
-          "dropping-particle": "",
-          "family": "Dong",
-          "given": "Kui",
-          "non-dropping-particle": "",
-          "parse-names": false,
-          "suffix": ""
-        },
-        {
-          "dropping-particle": "",
-          "family": "Zhao",
-          "given": "Yuqi",
+          "family": "Mehar",
+          "given": "Arpan",
           "non-dropping-particle": "",
           "parse-names": false,
           "suffix": ""
         }
       ],
-      "container-title": "SIMULATION",
+      "container-title": "Periodica Polytechnica Transportation Engineering",
       "id": "ITEM-27",
       "issued": {
         "date-parts": [
           [
-            "2025"
+            "2022"
           ]
         ]
       },
-      "title": "Calibration method for microscopic traffic simulation considering lane difference",
+      "title": "Estimation of Queue Length at Signalized Intersection Under Non-Lane Based Traffic Conditions",
       "type": "article-journal",
-      "volume": "101",
-      "issue": "6",
-      "page": "625-644"
+      "volume": "51",
+      "issue": "1",
+      "page": "31-39"
     },
     "ieee_segments": [
       [
-        "H. Liu, H. Deng, J. Li, S. Yang, K. Dong, and Y. Zhao, ",
+        "J. Jithender and A. Mehar, ",
         false
       ],
       [
-        "“Calibration method for microscopic traffic simulation considering lane difference,” ",
+        "“Estimation of Queue Length at Signalized Intersection Under Non-Lane Based Traffic Conditions,” ",
         false
       ],
       [
-        "SIMULATION",
+        "Periodica Polytechnica Transportation Engineering",
         true
       ],
       [
-        ", vol. 101, no. 6, pp. 625–644, 2025, doi: 10.1177/00375497241268740.",
+        ", vol. 51, no. 1, pp. 31–39, 2022, doi: 10.3311/pptr.17454.",
         false
       ]
     ],
-    "ieee_plain": "H. Liu, H. Deng, J. Li, S. Yang, K. Dong, and Y. Zhao, “Calibration method for microscopic traffic simulation considering lane difference,” SIMULATION, vol. 101, no. 6, pp. 625–644, 2025, doi: 10.1177/00375497241268740."
+    "ieee_plain": "J. Jithender and A. Mehar, “Estimation of Queue Length at Signalized Intersection Under Non-Lane Based Traffic Conditions,” Periodica Polytechnica Transportation Engineering, vol. 51, no. 1, pp. 31–39, 2022, doi: 10.3311/pptr.17454."
   },
   {
     "index": 28,

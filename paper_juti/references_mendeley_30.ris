@@ -219,34 +219,35 @@ UR  - https://doi.org/10.1016/j.measurement.2020.108206
 ER  - 
 
 TY  - JOUR
-TI  - Ecology based network traffic control: A bee colony optimization approach
-AU  - Jovanović, Aleksandar
-AU  - Stevanović, Aleksandar
-AU  - Dobrota, Nemanja
-AU  - Teodorović, Dušan
-T2  - Engineering Applications of Artificial Intelligence
-PY  - 2022
-VL  - 115
-SP  - 105262
-PB  - Elsevier BV
-DO  - 10.1016/j.engappai.2022.105262
-UR  - https://doi.org/10.1016/j.engappai.2022.105262
+TI  - How to Improve Urban Intelligent Traffic? A Case Study Using Traffic Signal Timing Optimization Model Based on Swarm Intelligence Algorithm
+AU  - Fu, Xiancheng
+AU  - Gao, Hengqiang
+AU  - Cai, Hongjuan
+AU  - Wang, Zhihao
+AU  - Chen, Weiming
+T2  - Sensors
+PY  - 2021
+VL  - 21
+IS  - 8
+SP  - 2631
+PB  - MDPI AG
+DO  - 10.3390/s21082631
+UR  - https://doi.org/10.3390/s21082631
 ER  - 
 
 TY  - JOUR
-TI  - Queue-Based Traffic Signal Control Considering Vehicle Delay Balancing for Urban Road Networks
-AU  - Wei, Lei
-AU  - Mei, Yu
-AU  - Chen, Peng
-T2  - IEEE Transactions on Intelligent Transportation Systems
-PY  - 2026
-VL  - 27
-IS  - 11
-SP  - 14382
-EP  - 14395
-PB  - Institute of Electrical and Electronics Engineers (IEEE)
-DO  - 10.1109/tits.2026.3724288
-UR  - https://doi.org/10.1109/tits.2026.3724288
+TI  - Grey models for short-term queue length predictions for adaptive traffic signal control
+AU  - Comert, Gurcan
+AU  - Khan, Zadid
+AU  - Rahman, Mizanur
+AU  - Chowdhury, Mashrur
+T2  - Expert Systems with Applications
+PY  - 2021
+VL  - 185
+SP  - 115618
+PB  - Elsevier BV
+DO  - 10.1016/j.eswa.2021.115618
+UR  - https://doi.org/10.1016/j.eswa.2021.115618
 ER  - 
 
 TY  - JOUR
@@ -410,35 +411,33 @@ UR  - https://doi.org/10.1007/s11042-022-12715-4
 ER  - 
 
 TY  - JOUR
-TI  - Calibration of SUMO Microscopic Simulation for Heterogeneous Traffic Condition: The Case of the City of Khulna, Bangladesh
-AU  - Chowdhury, Md. Mynul Hossain
-AU  - Chakraborty, Tanmoy
-T2  - Transportation Engineering
-PY  - 2024
-VL  - 18
-SP  - 100281
-PB  - Elsevier BV
-DO  - 10.1016/j.treng.2024.100281
-UR  - https://doi.org/10.1016/j.treng.2024.100281
+TI  - Automated Calibration of Traffic Demand and Traffic Lights in SUMO Using Real-World Observations
+AU  - Harth, Michael
+AU  - Langer, Marcel
+AU  - Bogenberger, Klaus
+T2  - SUMO Conference Proceedings
+PY  - 2022
+VL  - 2
+SP  - 133
+EP  - 148
+PB  - TIB Open Publishing
+DO  - 10.52825/scp.v2i.120
+UR  - https://doi.org/10.52825/scp.v2i.120
 ER  - 
 
 TY  - JOUR
-TI  - Calibration method for microscopic traffic simulation considering lane difference
-AU  - Liu, Huasheng
-AU  - Deng, Haoran
-AU  - Li, Jin
-AU  - Yang, Sha
-AU  - Dong, Kui
-AU  - Zhao, Yuqi
-T2  - SIMULATION
-PY  - 2025
-VL  - 101
-IS  - 6
-SP  - 625
-EP  - 644
-PB  - SAGE Publications
-DO  - 10.1177/00375497241268740
-UR  - https://doi.org/10.1177/00375497241268740
+TI  - Estimation of Queue Length at Signalized Intersection Under Non-Lane Based Traffic Conditions
+AU  - Jithender, Jatoth
+AU  - Mehar, Arpan
+T2  - Periodica Polytechnica Transportation Engineering
+PY  - 2022
+VL  - 51
+IS  - 1
+SP  - 31
+EP  - 39
+PB  - Periodica Polytechnica Budapest University of Technology and Economics
+DO  - 10.3311/pptr.17454
+UR  - https://doi.org/10.3311/pptr.17454
 ER  - 
 
 TY  - JOUR
