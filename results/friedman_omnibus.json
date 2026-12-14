@@ -1,0 +1,366 @@
+{
+  "oos_100": {
+    "easy": {
+      "metric": "oos_mean_J",
+      "n_blocks": 30,
+      "k_methods": 6,
+      "mean_ranks": {
+        "Hybrid_PSO_ABC": 2.25,
+        "PSO": 2.617,
+        "ABC": 3.9,
+        "DE": 3.133,
+        "GA": 3.267,
+        "RandomSearch": 5.833
+      },
+      "control_method": "Hybrid_PSO_ABC",
+      "friedman_chi2": 76.0384,
+      "friedman_p": 5.6474727625846126e-15,
+      "iman_davenport_F": 29.8143,
+      "iman_davenport_p": 0.0,
+      "holm_posthoc": [
+        {
+          "method_vs_control": "RandomSearch",
+          "control": "Hybrid_PSO_ABC",
+          "rank_diff": 3.583,
+          "z": 7.418,
+          "p_raw": 0.0,
+          "p_holm": 0.0
+        },
+        {
+          "method_vs_control": "ABC",
+          "control": "Hybrid_PSO_ABC",
+          "rank_diff": 1.65,
+          "z": 3.416,
+          "p_raw": 0.000636,
+          "p_holm": 0.002544
+        },
+        {
+          "method_vs_control": "GA",
+          "control": "Hybrid_PSO_ABC",
+          "rank_diff": 1.017,
+          "z": 2.105,
+          "p_raw": 0.035257,
+          "p_holm": 0.105772
+        },
+        {
+          "method_vs_control": "DE",
+          "control": "Hybrid_PSO_ABC",
+          "rank_diff": 0.883,
+          "z": 1.828,
+          "p_raw": 0.067552,
+          "p_holm": 0.135104
+        },
+        {
+          "method_vs_control": "PSO",
+          "control": "Hybrid_PSO_ABC",
+          "rank_diff": 0.367,
+          "z": 0.76,
+          "p_raw": 0.447397,
+          "p_holm": 0.447397
+        }
+      ]
+    },
+    "medium": {
+      "metric": "oos_mean_J",
+      "n_blocks": 30,
+      "k_methods": 6,
+      "mean_ranks": {
+        "Hybrid_PSO_ABC": 2.483,
+        "PSO": 2.467,
+        "ABC": 3.683,
+        "DE": 3.283,
+        "GA": 3.15,
+        "RandomSearch": 5.933
+      },
+      "control_method": "PSO",
+      "friedman_chi2": 74.627,
+      "friedman_p": 1.1128869052296468e-14,
+      "iman_davenport_F": 28.713,
+      "iman_davenport_p": 0.0,
+      "holm_posthoc": [
+        {
+          "method_vs_control": "RandomSearch",
+          "control": "PSO",
+          "rank_diff": 3.466,
+          "z": 7.175,
+          "p_raw": 0.0,
+          "p_holm": 0.0
+        },
+        {
+          "method_vs_control": "ABC",
+          "control": "PSO",
+          "rank_diff": 1.216,
+          "z": 2.517,
+          "p_raw": 0.011824,
+          "p_holm": 0.047295
+        },
+        {
+          "method_vs_control": "DE",
+          "control": "PSO",
+          "rank_diff": 0.816,
+          "z": 1.689,
+          "p_raw": 0.091166,
+          "p_holm": 0.273497
+        },
+        {
+          "method_vs_control": "GA",
+          "control": "PSO",
+          "rank_diff": 0.683,
+          "z": 1.414,
+          "p_raw": 0.157378,
+          "p_holm": 0.314756
+        },
+        {
+          "method_vs_control": "Hybrid_PSO_ABC",
+          "control": "PSO",
+          "rank_diff": 0.016,
+          "z": 0.033,
+          "p_raw": 0.973576,
+          "p_holm": 0.973576
+        }
+      ]
+    },
+    "hard": {
+      "metric": "oos_mean_J",
+      "n_blocks": 30,
+      "k_methods": 6,
+      "mean_ranks": {
+        "Hybrid_PSO_ABC": 3.133,
+        "PSO": 3.067,
+        "ABC": 2.7,
+        "DE": 3.0,
+        "GA": 3.3,
+        "RandomSearch": 5.8
+      },
+      "control_method": "ABC",
+      "friedman_chi2": 58.0099,
+      "friedman_p": 3.130777764034442e-11,
+      "iman_davenport_F": 18.2877,
+      "iman_davenport_p": 4.7628567756419216e-14,
+      "holm_posthoc": [
+        {
+          "method_vs_control": "RandomSearch",
+          "control": "ABC",
+          "rank_diff": 3.1,
+          "z": 6.418,
+          "p_raw": 0.0,
+          "p_holm": 0.0
+        },
+        {
+          "method_vs_control": "GA",
+          "control": "ABC",
+          "rank_diff": 0.6,
+          "z": 1.242,
+          "p_raw": 0.214193,
+          "p_holm": 0.856772
+        },
+        {
+          "method_vs_control": "Hybrid_PSO_ABC",
+          "control": "ABC",
+          "rank_diff": 0.433,
+          "z": 0.896,
+          "p_raw": 0.370042,
+          "p_holm": 1.0
+        },
+        {
+          "method_vs_control": "PSO",
+          "control": "ABC",
+          "rank_diff": 0.367,
+          "z": 0.76,
+          "p_raw": 0.447397,
+          "p_holm": 1.0
+        },
+        {
+          "method_vs_control": "DE",
+          "control": "ABC",
+          "rank_diff": 0.3,
+          "z": 0.621,
+          "p_raw": 0.534561,
+          "p_holm": 1.0
+        }
+      ]
+    }
+  },
+  "train_900s": {
+    "easy": {
+      "metric": "best_cost",
+      "n_blocks": 30,
+      "k_methods": 6,
+      "mean_ranks": {
+        "Hybrid_PSO_ABC": 2.35,
+        "PSO": 2.117,
+        "ABC": 4.733,
+        "DE": 2.367,
+        "GA": 3.5,
+        "RandomSearch": 5.933
+      },
+      "control_method": "PSO",
+      "friedman_chi2": 111.8017,
+      "friedman_p": 1.7047841535306715e-22,
+      "iman_davenport_F": 84.8793,
+      "iman_davenport_p": 0.0,
+      "holm_posthoc": [
+        {
+          "method_vs_control": "RandomSearch",
+          "control": "PSO",
+          "rank_diff": 3.816,
+          "z": 7.9,
+          "p_raw": 0.0,
+          "p_holm": 0.0
+        },
+        {
+          "method_vs_control": "ABC",
+          "control": "PSO",
+          "rank_diff": 2.616,
+          "z": 5.416,
+          "p_raw": 0.0,
+          "p_holm": 0.0
+        },
+        {
+          "method_vs_control": "GA",
+          "control": "PSO",
+          "rank_diff": 1.383,
+          "z": 2.863,
+          "p_raw": 0.004195,
+          "p_holm": 0.012586
+        },
+        {
+          "method_vs_control": "DE",
+          "control": "PSO",
+          "rank_diff": 0.25,
+          "z": 0.518,
+          "p_raw": 0.604773,
+          "p_holm": 1.0
+        },
+        {
+          "method_vs_control": "Hybrid_PSO_ABC",
+          "control": "PSO",
+          "rank_diff": 0.233,
+          "z": 0.482,
+          "p_raw": 0.629553,
+          "p_holm": 1.0
+        }
+      ]
+    },
+    "medium": {
+      "metric": "best_cost",
+      "n_blocks": 30,
+      "k_methods": 6,
+      "mean_ranks": {
+        "Hybrid_PSO_ABC": 2.25,
+        "PSO": 2.333,
+        "ABC": 4.617,
+        "DE": 1.983,
+        "GA": 3.85,
+        "RandomSearch": 5.967
+      },
+      "control_method": "DE",
+      "friedman_chi2": 115.0202,
+      "friedman_p": 3.555874899748503e-23,
+      "iman_davenport_F": 95.3573,
+      "iman_davenport_p": 0.0,
+      "holm_posthoc": [
+        {
+          "method_vs_control": "RandomSearch",
+          "control": "DE",
+          "rank_diff": 3.984,
+          "z": 8.248,
+          "p_raw": 0.0,
+          "p_holm": 0.0
+        },
+        {
+          "method_vs_control": "ABC",
+          "control": "DE",
+          "rank_diff": 2.634,
+          "z": 5.453,
+          "p_raw": 0.0,
+          "p_holm": 0.0
+        },
+        {
+          "method_vs_control": "GA",
+          "control": "DE",
+          "rank_diff": 1.867,
+          "z": 3.865,
+          "p_raw": 0.000111,
+          "p_holm": 0.000333
+        },
+        {
+          "method_vs_control": "PSO",
+          "control": "DE",
+          "rank_diff": 0.35,
+          "z": 0.725,
+          "p_raw": 0.468717,
+          "p_holm": 0.937433
+        },
+        {
+          "method_vs_control": "Hybrid_PSO_ABC",
+          "control": "DE",
+          "rank_diff": 0.267,
+          "z": 0.553,
+          "p_raw": 0.58044,
+          "p_holm": 0.937433
+        }
+      ]
+    },
+    "hard": {
+      "metric": "best_cost",
+      "n_blocks": 30,
+      "k_methods": 6,
+      "mean_ranks": {
+        "Hybrid_PSO_ABC": 2.567,
+        "PSO": 2.233,
+        "ABC": 3.767,
+        "DE": 2.2,
+        "GA": 4.233,
+        "RandomSearch": 6.0
+      },
+      "control_method": "DE",
+      "friedman_chi2": 97.7537,
+      "friedman_p": 1.5715646739857129e-19,
+      "iman_davenport_F": 54.2595,
+      "iman_davenport_p": 0.0,
+      "holm_posthoc": [
+        {
+          "method_vs_control": "RandomSearch",
+          "control": "DE",
+          "rank_diff": 3.8,
+          "z": 7.867,
+          "p_raw": 0.0,
+          "p_holm": 0.0
+        },
+        {
+          "method_vs_control": "GA",
+          "control": "DE",
+          "rank_diff": 2.033,
+          "z": 4.209,
+          "p_raw": 2.6e-05,
+          "p_holm": 0.000103
+        },
+        {
+          "method_vs_control": "ABC",
+          "control": "DE",
+          "rank_diff": 1.567,
+          "z": 3.244,
+          "p_raw": 0.001179,
+          "p_holm": 0.003536
+        },
+        {
+          "method_vs_control": "Hybrid_PSO_ABC",
+          "control": "DE",
+          "rank_diff": 0.367,
+          "z": 0.76,
+          "p_raw": 0.447397,
+          "p_holm": 0.894794
+        },
+        {
+          "method_vs_control": "PSO",
+          "control": "DE",
+          "rank_diff": 0.033,
+          "z": 0.068,
+          "p_raw": 0.945534,
+          "p_holm": 0.945534
+        }
+      ]
+    }
+  }
+}
