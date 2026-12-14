@@ -1046,9 +1046,9 @@ def populate_manuscript(doc, ce):
         "expert timing plans. Extending swarm control toward adaptive operation, Celtek et al. [[cite:14]] "
         "evaluated social learning PSO and swarm optimization variants for real-time signal timing, "
         "showing rapid responsiveness to shifting traffic demand profiles. Complementing these real-time "
-        "controllers, Fu et al. [[cite:15]] formulated an urban traffic signal timing optimization model "
-        "based on swarm intelligence and demonstrated in a real-world intersection case study that "
-        "bio-inspired green-split adjustment substantially lowers vehicular delay and queue accumulation."
+        "controllers, Fu et al. [[cite:15]] applied a swarm-intelligence ant-colony labor-division model "
+        "to urban intersection green-time allocation, demonstrating reductions of 10.25% in average "
+        "vehicle delay and 24.55% in average stops compared with fixed-time control."
     ), ce)
     add_body_p(doc, (
         "Recent traffic control research has emphasized multi-metric delay and queue balancing to prevent "
@@ -1626,8 +1626,10 @@ def populate_manuscript(doc, ce):
         "against the unoccluded Dual-Line I/O queues and Little's Law delays on both long-FOV arterial "
         "approaches (EAST and WEST) across both drone sessions. As documented in Table 6 and Fig. 4, the "
         "calibrated simulator achieves an overall Queue RMSE of 2.21 vehicles (MAPE = 15.3%) and Delay "
-        "RMSE of 11.23 s (MAPE = 15.2%)\u2014well within accepted urban traffic simulation calibration "
-        "tolerances of 15%\u201320% reported for field-observed and non-lane-based signalized intersections [[cite:26,27]]."
+        "RMSE of 11.23 s (MAPE = 15.2%)\u2014comparable to the 13%\u201318% median traffic-count calibration "
+        "errors reported in field-calibrated SUMO simulations [[cite:26]] and the 16.12% MAPE "
+        "(RMSE = 2.33 vehicles) benchmark achieved for signalized intersection queue prediction [[cite:16]], "
+        "whereas uncalibrated classical mixed-traffic queueing baselines incur errors of 7%\u201346% [[cite:27]]."
     ), ce)
 
     add_juti_table(

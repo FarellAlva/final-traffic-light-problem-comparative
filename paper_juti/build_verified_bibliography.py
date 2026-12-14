@@ -76,6 +76,12 @@ def fetch_crossref(doi: str) -> dict:
 
 
 def extract_year(msg: dict) -> str:
+    doi_low = (msg.get("DOI") or "").lower()
+    # Explicit journal-issue volume years for OnlineFirst articles whose bound issue is the next year
+    if doi_low == "10.1007/s11042-023-17234-4":
+        return "2024"  # Vol. 83, No. 26 (2024)
+    if doi_low == "10.3311/pptr.17454":
+        return "2023"  # Vol. 51, No. 1 (2023) per publisher PDF citation header
     for k in ("published-print", "published-online", "issued", "created"):
         dp = msg.get(k, {}).get("date-parts", [[None]])[0]
         if dp and dp[0]:

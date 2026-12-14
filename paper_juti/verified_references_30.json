@@ -1447,7 +1447,7 @@
       "issued": {
         "date-parts": [
           [
-            "2023"
+            "2024"
           ]
         ]
       },
@@ -1471,11 +1471,11 @@
         true
       ],
       [
-        ", vol. 83, no. 26, pp. 67259–67281, 2023, doi: 10.1007/s11042-023-17234-4.",
+        ", vol. 83, no. 26, pp. 67259–67281, 2024, doi: 10.1007/s11042-023-17234-4.",
         false
       ]
     ],
-    "ieee_plain": "S. Kiliçarslan and E. Dönmez, “Improved multi-layer hybrid adaptive particle swarm optimization based artificial bee colony for optimizing feature selection and classification of microarray data,” Multimedia Tools and Applications, vol. 83, no. 26, pp. 67259–67281, 2023, doi: 10.1007/s11042-023-17234-4."
+    "ieee_plain": "S. Kiliçarslan and E. Dönmez, “Improved multi-layer hybrid adaptive particle swarm optimization based artificial bee colony for optimizing feature selection and classification of microarray data,” Multimedia Tools and Applications, vol. 83, no. 26, pp. 67259–67281, 2024, doi: 10.1007/s11042-023-17234-4."
   },
   {
     "index": 21,
@@ -2095,7 +2095,7 @@
       "issued": {
         "date-parts": [
           [
-            "2022"
+            "2023"
           ]
         ]
       },
@@ -2119,11 +2119,11 @@
         true
       ],
       [
-        ", vol. 51, no. 1, pp. 31–39, 2022, doi: 10.3311/pptr.17454.",
+        ", vol. 51, no. 1, pp. 31–39, 2023, doi: 10.3311/pptr.17454.",
         false
       ]
     ],
-    "ieee_plain": "J. Jithender and A. Mehar, “Estimation of Queue Length at Signalized Intersection Under Non-Lane Based Traffic Conditions,” Periodica Polytechnica Transportation Engineering, vol. 51, no. 1, pp. 31–39, 2022, doi: 10.3311/pptr.17454."
+    "ieee_plain": "J. Jithender and A. Mehar, “Estimation of Queue Length at Signalized Intersection Under Non-Lane Based Traffic Conditions,” Periodica Polytechnica Transportation Engineering, vol. 51, no. 1, pp. 31–39, 2023, doi: 10.3311/pptr.17454."
   },
   {
     "index": 28,
