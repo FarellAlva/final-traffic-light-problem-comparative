@@ -95,17 +95,20 @@ class FastIntersectionSimulator:
             "WEST":  float(green_times[3]),
         }
 
-        # Build 4-phase sequence following real intersection order: EAST -> WEST -> NORTH -> SOUTH
-        phases = []
+        # Build effective discharge windows in cycle time [0, cycle_time) so sub-step changes
+        # in green_times integrate smoothly without discrete dt staircase plateaus.
+        eff_windows = []
+        cursor = 0.0
         for arm in REAL_PHASE_ORDER:
-            phases.append(("G", arm, g_map[arm]))
-            if self.yellow_t > 0.0:
-                phases.append(("Y", arm, self.yellow_t))
-            if self.all_red_t > 0.0:
-                phases.append(("AR", None, self.all_red_t))
+            g_dur = g_map[arm]
+            eff_start = cursor + self.startup_lost_t
+            eff_end = cursor + g_dur + min(self.end_gain_t, self.yellow_t)
+            if eff_end > eff_start:
+                eff_windows.append((arm, eff_start, eff_end))
+            cursor += g_dur + self.yellow_t + self.all_red_t
 
-        cycle_time = sum(p[2] for p in phases)
-        effective_lost_time = 4.0 * max(0.0, self.yellow_t + self.all_red_t + self.startup_lost_t - self.end_gain_t)
+        cycle_time = cursor
+        effective_lost_time = 4.0 * max(0.0, self.yellow_t + self.all_red_t + self.startup_lost_t - min(self.end_gain_t, self.yellow_t))
 
         # Warm-up >= 1 full cycle or 60s to eliminate zero-initial-queue startup bias
         warmup_sec = max(cycle_time, 60.0)
@@ -123,20 +126,14 @@ class FastIntersectionSimulator:
         }
 
         n_steps = int(round(total_sim_sec / self.dt))
-        p_idx = 0
-        p_el = 0.0
-        current_time = 0.0
-        for _ in range(n_steps):
-            while p_el >= phases[p_idx][2] - 1e-9:
-                p_el -= phases[p_idx][2]
-                p_idx = (p_idx + 1) % len(phases)
-
-            ptype, p_arm, _ = phases[p_idx]
-            recording = (current_time >= warmup_sec - 1e-9)
+        dt = self.dt
+        for step_idx in range(n_steps):
+            t0 = step_idx * dt
+            recording = (t0 >= warmup_sec - 1e-9)
 
             # 1. Genuine stochastic Poisson arrivals
             for d in DIRECTIONS:
-                new_veh = _sample_poisson(arrival_rates[d] * self.dt, rng)
+                new_veh = _sample_poisson(arrival_rates[d] * dt, rng)
                 if recording:
                     total_arrivals[d] += new_veh
 
@@ -151,33 +148,29 @@ class FastIntersectionSimulator:
 
                 queues[d] += queued_in
 
-            # 2. Saturation discharge gated by start-up lost time and yellow end-gain
-            active_dir = None
-            if ptype == "G" and p_el >= self.startup_lost_t - 1e-9:
-                active_dir = p_arm
-            elif ptype == "Y" and p_el < self.end_gain_t - 1e-9:
-                active_dir = p_arm
-
-            if active_dir is not None:
-                n_lanes = LANES_COUNT[active_dir]
-                discharge_cap = (n_lanes * self.dt) / self.headway_s
-                discharged = min(queues[active_dir], discharge_cap)
-                queues[active_dir] -= discharged
-                if recording:
-                    total_passed[active_dir] += discharged
+            # 2. Continuous sub-step overlap saturation discharge
+            c0 = t0 % cycle_time
+            c1 = c0 + dt
+            segs = [(c0, c1)] if c1 <= cycle_time else [(c0, cycle_time), (0.0, c1 - cycle_time)]
+            for sa, sb in segs:
+                for arm, ws, we in eff_windows:
+                    ov = min(sb, we) - max(sa, ws)
+                    if ov > 0.0:
+                        discharge_cap = (LANES_COUNT[arm] * ov) / self.headway_s
+                        discharged = min(queues[arm], discharge_cap)
+                        queues[arm] -= discharged
+                        if recording:
+                            total_passed[arm] += discharged
 
             # 3. Accumulate waiting time & queue length strictly during post-warmup recording window
             if recording:
                 cur_tot_q = 0.0
                 for d in DIRECTIONS:
                     q = queues[d]
-                    total_wait_time[d] += q * self.dt
+                    total_wait_time[d] += q * dt
                     q_samples_per_dir[d].append(q)
                     cur_tot_q += q
                 q_samples_total.append(cur_tot_q)
-
-            p_el += self.dt
-            current_time += self.dt
 
         sum_arr = sum(total_arrivals.values())
         sum_pass = int(round(sum(total_passed.values())))

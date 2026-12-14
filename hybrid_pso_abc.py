@@ -25,11 +25,12 @@ class HybridConfig:
                  population_size: int = 30,
                  dimension: int = 4,
                  max_evals: int = 3000,
-                 w: float = 0.60,
-                 c1: float = 1.20,
-                 c2: float = 1.20,
+                 w: float = 0.7298,
+                 c1: float = 1.49618,
+                 c2: float = 1.49618,
                  v_max: float = 10.0,
                  stagnation_limit: int = 20,
+                 enable_bee_refinement: bool = True,
                  enable_scout_reset: bool = True,
                  bee_refinement_ratio: float = 0.50,
                  seed: int = 42):
@@ -41,6 +42,7 @@ class HybridConfig:
         self.c2 = c2
         self.v_max = v_max
         self.stagnation_limit = stagnation_limit
+        self.enable_bee_refinement = enable_bee_refinement
         self.enable_scout_reset = enable_scout_reset
         self.bee_refinement_ratio = bee_refinement_ratio
         self.seed = seed
@@ -208,6 +210,8 @@ class HybridPSOABCOptimizer:
 
     def phase2_abc_bee_refinement(self):
         """Phase 2: Local nectar perturbation via ABC operator on elite individuals."""
+        if not self.config.enable_bee_refinement:
+            return
         D = self.config.dimension
         pop_len = len(self.population)
         if pop_len < 2:
@@ -306,7 +310,14 @@ class HybridPSOABCOptimizer:
         effective_best_x = self.gbest_position if self.gbest_feasible else self.best_overall_position
         effective_best_cost = self.gbest_cost if self.gbest_feasible else self.best_overall_cost
 
-        method_name = "Hybrid_PSO_ABC" if self.config.enable_scout_reset else "Hybrid_NoScout_Ablation"
+        if self.config.enable_bee_refinement and self.config.enable_scout_reset:
+            method_name = "Hybrid_PSO_ABC"
+        elif not self.config.enable_scout_reset and self.config.enable_bee_refinement:
+            method_name = "Hybrid_NoScout_Ablation"
+        elif not self.config.enable_bee_refinement and self.config.enable_scout_reset:
+            method_name = "Hybrid_NoBee_Ablation"
+        else:
+            method_name = "Hybrid_PSO_Only"
 
         return {
             "method": method_name,
