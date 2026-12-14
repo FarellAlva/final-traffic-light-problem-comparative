@@ -19,43 +19,45 @@ import urllib.parse
 OUT_DIR = os.path.dirname(os.path.abspath(__file__))
 HEADERS = {"User-Agent": "JUTI-Paper-Builder/1.0 (mailto:farell.alvaro@student.pradita.ac.id)"}
 
-# 30 Curated, 100% Peer-Reviewed, CrossRef-Verified DOIs in exact order of manuscript citation [1]..[30]
+# 33 Curated, 100% Peer-Reviewed, CrossRef-Verified DOIs in exact order of manuscript citation [1]..[33]
 CURATED_DOIS = [
-    # --- Intro & Traffic Signal Optimization Survey / Mixed Traffic ---
+    # --- Intro & Traffic Signal Optimization / Mixed Traffic / Webster / RL / UAV / SUMO ---
     ("shaikh2022review",       "10.1109/tits.2020.3014296"),      # [1] IEEE T-ITS 2022 Swarm/EA traffic signal review
     ("bhattacharyya2026rev",   "10.1007/s10462-026-11497-7"),     # [2] AI Review 2026 systematic review traffic signal
     ("sugiarto2024bsfr",       "10.1371/journal.pone.0306112"),   # [3] PLOS ONE 2024 Indonesian pretimed intersection BSFR
-    ("maddu2025pcu",           "10.1007/s41062-025-02188-3"),     # [4] Springer 2025 mixed traffic dynamic PCU saturation flow
-    ("barmpounakis2020pneuma", "10.1016/j.trc.2019.11.023"),      # [5] TR-C 2020 pNEUMA massive drone urban traffic monitoring
-    ("kim2023pneuma",          "10.1016/j.trc.2022.103966"),      # [6] TR-C 2023 visual extensions pNEUMA drone swarm
-    ("barmpounakis2025drones", "10.3390/drones9090637"),          # [7] Drones 2025 large-scale drone urban mobility
-    # --- Foundational Bio-Inspired & Hybrid Metaheuristics ---
-    ("kennedy1995pso",         "10.1109/icnn.1995.488968"),       # [8] IEEE ICNN 1995 PSO original
-    ("clerc2002pso",           "10.1109/4235.985692"),            # [9] IEEE TEVC 2002 PSO constriction stability
-    ("karaboga2007abc",        "10.1007/s10898-007-9149-x"),      # [10] J Global Optim 2007 ABC algorithm
-    ("karaboga2009abc",        "10.1016/j.amc.2009.03.090"),      # [11] Appl Math Comput 2009 ABC comparative study
-    ("wolpert1997nfl",         "10.1109/4235.585893"),            # [12] IEEE TEVC 1997 No Free Lunch theorems
-    # --- Related Work: Swarm Traffic Signal Control ---
-    ("garcianieto2013pso",     "10.1109/tevc.2013.2260755"),      # [13] IEEE TEVC 2013 PSO optimal cycle traffic lights
-    ("celtek2020swarm",        "10.1016/j.measurement.2020.108206"), # [14] Measurement 2020 real-time traffic signal swarm
-    ("fu2021swarm",            "10.3390/s21082631"),              # [15] Sensors 2021 Swarm intelligence urban traffic signal optimization
-    ("comert2021queue",        "10.1016/j.eswa.2021.115618"),     # [16] Expert Syst Appl 2021 Short-term queue prediction adaptive TSC
-    ("lukic2026hybrid",        "10.3390/su18073514"),             # [17] Sustainability 2026 Integrated hybrid metaheuristic traffic
-    ("keyvan2021perimeter",    "10.1016/j.conengprac.2021.104762"), # [18] Control Eng Practice 2021 Queue & delay balancing
-    # --- Related Work: Hybrid PSO-ABC & Hybrid Swarm Engineering ---
-    ("beed2020hybrid",         "10.1111/coin.12276"),             # [19] Comput Intell 2020 Hybrid PSO-ABC multi-objective
-    ("kilicarslan2023hybrid",  "10.1007/s11042-023-17234-4"),     # [20] Multimedia Tools Appl 2023 Hybrid adaptive PSO-ABC
-    ("zhao2024hybrid",         "10.32604/cmc.2024.045660"),       # [21] CMC 2024 Hybrid hierarchical PSO + evolutionary ABC
-    ("shaikh2025gwopso",       "10.1038/s41598-025-02154-0"),     # [22] Scientific Reports 2025 Hybrid GWO-PSO engineering design
-    # --- Related Work & Method: Aerial CV Detection, ByteTrack, Calibration, Queuing, Stats ---
-    ("ding2022dota",           "10.1109/tpami.2021.3117983"),     # [23] IEEE TPAMI 2022 DOTA aerial OBB object detection
-    ("zhang2022bytetrack",     "10.1007/978-3-031-20047-2_1"),    # [24] ECCV 2022 ByteTrack multi-object tracking
-    ("othmani2022tracking",    "10.1007/s11042-022-12715-4"),     # [25] Multimedia Tools Appl 2022 traffic video detection/tracking
-    ("harth2022calib",         "10.52825/scp.v2i.120"),           # [26] SUMO Conf Proc 2022 Automated real-world traffic & signal calibration
-    ("jithender2022queue",     "10.3311/pptr.17454"),             # [27] Period Polytech Transp Eng 2022 Non-lane based queue estimation
-    ("little1961queuing",      "10.1287/opre.9.3.383"),           # [28] Operations Research 1961 Little's Law L = lambda W
-    ("wilcoxon1945rank",       "10.2307/3001968"),                # [29] Biometrics Bulletin 1945 Wilcoxon signed-rank test
-    ("derrac2011stats",        "10.1016/j.swevo.2011.02.002"),    # [30] Swarm & Evol Comput 2011 Nonparametric stats for swarm
+    ("maddu2025pcu",           "10.1007/s41062-025-02188-3"),     # [4] Innov Infrastruct Solut 2025 mixed dynamic PCU saturation
+    ("kim2023webster",         "10.3390/su15097637"),             # [5] Sustainability 2023 TSC comparing Webster/TRANSYT/SUMO
+    ("drl2025survey",          "10.1186/s40537-025-01104-x"),     # [6] J Big Data 2025 Deep RL traffic signal control survey
+    ("barmpounakis2020pneuma", "10.1016/j.trc.2019.11.023"),      # [7] TR-C 2020 pNEUMA massive drone urban traffic monitoring
+    ("kim2023pneuma",          "10.1016/j.trc.2022.103966"),      # [8] TR-C 2023 visual extensions pNEUMA drone swarm
+    ("barmpounakis2025drones", "10.3390/drones9090637"),          # [9] Drones 2025 large-scale drone urban mobility
+    ("lopez2018sumo",          "10.1109/itsc.2018.8569938"),      # [10] IEEE ITSC 2018 Microscopic Traffic Simulation using SUMO
+    # --- Foundational Bio-Inspired & Evolutionary Benchmarks ---
+    ("kennedy1995pso",         "10.1109/icnn.1995.488968"),       # [11] IEEE ICNN 1995 PSO original
+    ("clerc2002pso",           "10.1109/4235.985692"),            # [12] IEEE TEVC 2002 PSO constriction stability
+    ("karaboga2007abc",        "10.1007/s10898-007-9149-x"),      # [13] J Global Optim 2007 ABC algorithm
+    ("karaboga2009abc",        "10.1016/j.amc.2009.03.090"),      # [14] Appl Math Comput 2009 ABC comparative study
+    ("radtke2020de",           "10.21105/joss.01701"),            # [15] JOSS 2020 Differential Evolution (Storn-Price DE/rand/1)
+    ("deb2002nsga",            "10.1109/4235.996017"),            # [16] IEEE TEVC 2002 Real-coded GA (SBX + Polynomial mutation)
+    ("wolpert1997nfl",         "10.1109/4235.585893"),            # [17] IEEE TEVC 1997 No Free Lunch theorems
+    # --- Related Work: Swarm & Hybrid Metaheuristics in TSC ---
+    ("garcianieto2013pso",     "10.1109/tevc.2013.2260755"),      # [18] IEEE TEVC 2013 PSO optimal cycle traffic lights
+    ("celtek2020swarm",        "10.1016/j.measurement.2020.108206"), # [19] Measurement 2020 real-time traffic signal swarm
+    ("fu2021swarm",            "10.3390/s21082631"),              # [20] Sensors 2021 Swarm intelligence urban traffic optimization
+    ("lukic2026hybrid",        "10.3390/su18073514"),             # [21] Sustainability 2026 Integrated hybrid metaheuristic traffic
+    ("beed2020hybrid",         "10.1111/coin.12276"),             # [22] Comput Intell 2020 Hybrid PSO-ABC multi-objective
+    ("kilicarslan2023hybrid",  "10.1007/s11042-023-17234-4"),     # [23] Multimedia Tools Appl 2024 Hybrid adaptive PSO-ABC
+    ("zhao2024hybrid",         "10.32604/cmc.2024.045660"),       # [24] CMC 2024 Hybrid hierarchical PSO + evolutionary ABC
+    # --- Method: Aerial CV Detection (OBB + YOLO11), ByteTrack, Calibration, Queuing, Stats ---
+    ("ding2022dota",           "10.1109/tpami.2021.3117983"),     # [25] IEEE TPAMI 2022 DOTA aerial OBB object detection
+    ("yolo11obb2026",          "10.3390/s26206634"),              # [26] Sensors 2026 YOLO11-OBB aerial oriented vehicle detection
+    ("zhang2022bytetrack",     "10.1007/978-3-031-20047-2_1"),    # [27] ECCV 2022 ByteTrack multi-object tracking
+    ("othmani2022tracking",    "10.1007/s11042-022-12715-4"),     # [28] Multimedia Tools Appl 2022 traffic video tracking
+    ("harth2022calib",         "10.52825/scp.v2i.120"),           # [29] SUMO Conf Proc 2022 Automated real-world traffic calibration
+    ("jithender2022queue",     "10.3311/pptr.17454"),             # [30] Period Polytech Transp Eng 2023 Non-lane queue estimation
+    ("little1961queuing",      "10.1287/opre.9.3.383"),           # [31] Operations Research 1961 Little's Law L = lambda W
+    ("wilcoxon1945rank",       "10.2307/3001968"),                # [32] Biometrics Bulletin 1945 Wilcoxon signed-rank test
+    ("derrac2011stats",        "10.1016/j.swevo.2011.02.002"),    # [33] Swarm & Evol Comput 2011 Nonparametric stats (Friedman/Holm)
 ]
 
 
@@ -289,9 +291,9 @@ def main():
         print(f"  [{idx:02d}] OK ({year}) {plain_ieee[:115]}...")
         time.sleep(0.12)
 
-    json_path = os.path.join(OUT_DIR, "verified_references_30.json")
-    bib_path = os.path.join(OUT_DIR, "references_mendeley_30.bib")
-    ris_path = os.path.join(OUT_DIR, "references_mendeley_30.ris")
+    json_path = os.path.join(OUT_DIR, "verified_references_33.json")
+    bib_path = os.path.join(OUT_DIR, "references_mendeley_33.bib")
+    ris_path = os.path.join(OUT_DIR, "references_mendeley_33.ris")
 
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(refs, f, indent=2, ensure_ascii=False)
@@ -300,7 +302,7 @@ def main():
     with open(ris_path, "w", encoding="utf-8") as f:
         f.write("\n\n".join(ris_entries) + "\n")
 
-    print(f"\n[SUCCESS] Verified & exported ALL {len(refs)}/30 peer-reviewed DOI references:")
+    print(f"\n[SUCCESS] Verified & exported ALL {len(refs)}/33 peer-reviewed DOI references:")
     print(f"  -> {json_path}")
     print(f"  -> {bib_path}")
     print(f"  -> {ris_path}")

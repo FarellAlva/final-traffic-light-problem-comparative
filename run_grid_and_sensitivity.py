@@ -42,6 +42,13 @@ def _eval_grid_batch(args):
     return out
 
 
+def _eval_fine_batch(args):
+    comp, pts, seeds = args
+    ev_l = TrafficFitnessEvaluator(complexity=comp, horizon_sec=275.0, eval_seed=seeds[0])
+    ev_l.simulator.dt = 0.5
+    return [ev_l.evaluate_out_of_sample(p, seeds) for p in pts]
+
+
 def run_coarse_to_fine_grid(max_workers: int = 12):
     print("\n[*] Running 4-D Coarse-to-Fine Brute-Force Landscape Verification...")
     grid_report = {}
@@ -88,23 +95,11 @@ def run_coarse_to_fine_grid(max_workers: int = 12):
         fine_cands = [list(c) for c in sorted(fine_set)]
 
         # Evaluate fine grid over 100 unseen test seeds at dt=0.5s
-        ev_full = TrafficFitnessEvaluator(complexity=comp, horizon_sec=275.0, eval_seed=5000)
-        ev_full.simulator.dt = 0.5
-
-        def eval_fine_batch(pts):
-            ev_l = TrafficFitnessEvaluator(complexity=comp, horizon_sec=275.0, eval_seed=5000)
-            ev_l.simulator.dt = 0.5
-            r = []
-            for p in pts:
-                oos = ev_l.evaluate_out_of_sample(p, TEST_SEEDS_100)
-                r.append(oos)
-            return r
-
         f_chunk = max(20, len(fine_cands) // max_workers + 1)
-        f_batches = [fine_cands[i:i + f_chunk] for i in range(0, len(fine_cands), f_chunk)]
+        f_batches = [(comp, fine_cands[i:i + f_chunk], TEST_SEEDS_100) for i in range(0, len(fine_cands), f_chunk)]
         fine_res = []
         with ProcessPoolExecutor(max_workers=max_workers) as ex:
-            for fb in ex.map(eval_fine_batch, f_batches):
+            for fb in ex.map(_eval_fine_batch, f_batches):
                 fine_res.extend(fb)
         fine_res.sort(key=lambda z: z["oos_mean_J"])
 

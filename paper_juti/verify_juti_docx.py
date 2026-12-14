@@ -13,8 +13,8 @@ from lxml import etree
 
 BASE = Path(r"d:\biocomputing-7\final-traffic-light-problem-comparative")
 DOCX = Path(sys.argv[1]) if len(sys.argv) > 1 else (BASE / "paper_juti" / "JUTI_Theriono_Hybrid_PSO_ABC_Drone_Traffic_Light.docx")
-BIB = BASE / "paper_juti" / "references_mendeley_30.bib"
-RIS = BASE / "paper_juti" / "references_mendeley_30.ris"
+BIB = BASE / "paper_juti" / "references_mendeley_33.bib"
+RIS = BASE / "paper_juti" / "references_mendeley_33.ris"
 
 W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 M = "http://schemas.openxmlformats.org/officeDocument/2006/math"
@@ -135,9 +135,9 @@ with zipfile.ZipFile(DOCX, "r") as z:
         except Exception as e:
             errors.append(f"Invalid JSON/schema in CSL_CITATION #{i}: {e}")
 
-    print(f"[9] All {len(csl_fields)} inline CSL_CITATION JSON payloads valid; {len(dois_cited)}/30 unique DOIs embedded.")
-    if len(dois_cited) != 30:
-        errors.append(f"Expected 30 unique DOIs in inline citations, found {len(dois_cited)}")
+    print(f"[9] All {len(csl_fields)} inline CSL_CITATION JSON payloads valid; {len(dois_cited)}/33 unique DOIs embedded.")
+    if len(dois_cited) != 33:
+        errors.append(f"Expected 33 unique DOIs in inline citations, found {len(dois_cited)}")
 
     # Check balanced fldChar begin / separate / end
     flds = [el.get(f"{{{W}}}fldCharType") for el in doc_root.findall(f".//{{{W}}}fldChar")]
@@ -156,7 +156,7 @@ with zipfile.ZipFile(DOCX, "r") as z:
     bib_entries = len(re.findall(r"^@\w+\{", BIB.read_text(encoding="utf-8"), re.M))
     ris_entries = len(re.findall(r"^TY  - ", RIS.read_text(encoding="utf-8"), re.M))
     print(f"[12] Companion Mendeley files: BibTeX={bib_entries} entries, RIS={ris_entries} entries.")
-    if bib_entries != 30 or ris_entries != 30:
+    if bib_entries != 33 or ris_entries != 33:
         errors.append(f"Companion bibliography mismatch: bib={bib_entries}, ris={ris_entries}")
 
 print("-" * 78)
