@@ -38,8 +38,8 @@ CURATED_DOIS = [
     # --- Related Work: Swarm Traffic Signal Control ---
     ("garcianieto2013pso",     "10.1109/tevc.2013.2260755"),      # [13] IEEE TEVC 2013 PSO optimal cycle traffic lights
     ("celtek2020swarm",        "10.1016/j.measurement.2020.108206"), # [14] Measurement 2020 real-time traffic signal swarm
-    ("jovanovic2022bco",       "10.1016/j.engappai.2022.105262"), # [15] Eng Appl AI 2022 Bee Colony traffic network control
-    ("wei2026queue",           "10.1109/tits.2026.3724288"),      # [16] IEEE T-ITS 2026 Queue-based delay balancing signal
+    ("fu2021swarm",            "10.3390/s21082631"),              # [15] Sensors 2021 Swarm intelligence urban traffic signal optimization
+    ("comert2021queue",        "10.1016/j.eswa.2021.115618"),     # [16] Expert Syst Appl 2021 Short-term queue prediction adaptive TSC
     ("lukic2026hybrid",        "10.3390/su18073514"),             # [17] Sustainability 2026 Integrated hybrid metaheuristic traffic
     ("keyvan2021perimeter",    "10.1016/j.conengprac.2021.104762"), # [18] Control Eng Practice 2021 Queue & delay balancing
     # --- Related Work: Hybrid PSO-ABC & Hybrid Swarm Engineering ---
@@ -51,8 +51,8 @@ CURATED_DOIS = [
     ("ding2022dota",           "10.1109/tpami.2021.3117983"),     # [23] IEEE TPAMI 2022 DOTA aerial OBB object detection
     ("zhang2022bytetrack",     "10.1007/978-3-031-20047-2_1"),    # [24] ECCV 2022 ByteTrack multi-object tracking
     ("othmani2022tracking",    "10.1007/s11042-022-12715-4"),     # [25] Multimedia Tools Appl 2022 traffic video detection/tracking
-    ("chowdhury2024calib",     "10.1016/j.treng.2024.100281"),    # [26] Transportation Eng 2024 heterogeneous traffic simulation calib
-    ("liu2025calib",           "10.1177/00375497241268740"),      # [27] SIMULATION 2025 microscopic calibration lane differences
+    ("harth2022calib",         "10.52825/scp.v2i.120"),           # [26] SUMO Conf Proc 2022 Automated real-world traffic & signal calibration
+    ("jithender2022queue",     "10.3311/pptr.17454"),             # [27] Period Polytech Transp Eng 2022 Non-lane based queue estimation
     ("little1961queuing",      "10.1287/opre.9.3.383"),           # [28] Operations Research 1961 Little's Law L = lambda W
     ("wilcoxon1945rank",       "10.2307/3001968"),                # [29] Biometrics Bulletin 1945 Wilcoxon signed-rank test
     ("derrac2011stats",        "10.1016/j.swevo.2011.02.002"),    # [30] Swarm & Evol Comput 2011 Nonparametric stats for swarm

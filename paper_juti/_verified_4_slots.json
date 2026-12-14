@@ -1,0 +1,83 @@
+{
+  "15": {
+    "doi": "10.3390/s21082631",
+    "title": "How to Improve Urban Intelligent Traffic? A Case Study Using Traffic Signal Timing Optimization Model Based on Swarm Intelligence Algorithm",
+    "journal": "Sensors",
+    "year": 2021,
+    "authors": [
+      "Xiancheng Fu",
+      "Hengqiang Gao",
+      "Hongjuan Cai",
+      "Zhihao Wang",
+      "Weiming Chen"
+    ],
+    "pdf_url": "https://www.mdpi.com/1424-8220/21/8/2631/pdf",
+    "pages": 12,
+    "size_kb": 7043,
+    "tmp_file": "_test_slot_15.pdf",
+    "has_swarm_bee": true
+  },
+  "152": {
+    "doi": "10.3390/electronics12244968",
+    "title": "Intelligent Meta-Heuristic-Based Optimization of Traffic Light Timing Using Artificial Intelligence Techniques",
+    "journal": "Electronics",
+    "year": 2023,
+    "authors": [
+      "Mohammed A. Khasawneh",
+      "Anjali Awasthi"
+    ],
+    "pdf_url": "https://www.mdpi.com/2079-9292/12/24/4968/pdf",
+    "pages": 26,
+    "size_kb": 1682,
+    "tmp_file": "_test_slot_152.pdf",
+    "has_swarm_bee": true
+  },
+  "16": {
+    "doi": "10.1016/j.eswa.2021.115618",
+    "title": "Grey models for short-term queue length predictions for adaptive traffic signal control",
+    "journal": "Expert Systems with Applications",
+    "year": 2021,
+    "authors": [
+      "Gurcan Comert",
+      "Zadid Khan",
+      "Mizanur Rahman",
+      "Mashrur Chowdhury"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/1912.12676.pdf",
+    "pages": 16,
+    "size_kb": 473,
+    "tmp_file": "_test_slot_16.pdf",
+    "has_swarm_bee": false
+  },
+  "26": {
+    "doi": "10.52825/scp.v2i.120",
+    "title": "Automated Calibration of Traffic Demand and Traffic Lights in SUMO Using Real-World Observations",
+    "journal": "SUMO Conference Proceedings",
+    "year": 2022,
+    "authors": [
+      "Michael Harth",
+      "Marcel Langer",
+      "Klaus Bogenberger"
+    ],
+    "pdf_url": "https://www.tib-op.org/ojs/index.php/scp/article/download/120/279",
+    "pages": 16,
+    "size_kb": 4864,
+    "tmp_file": "_test_slot_26.pdf",
+    "has_swarm_bee": false
+  },
+  "27": {
+    "doi": "10.3311/pptr.17454",
+    "title": "Estimation of Queue Length at Signalized Intersection Under Non-Lane Based Traffic Conditions",
+    "journal": "Periodica Polytechnica Transportation Engineering",
+    "year": 2022,
+    "authors": [
+      "Jatoth Jithender",
+      "Arpan Mehar"
+    ],
+    "pdf_url": "https://pp.bme.hu/tr/article/download/17454/9521",
+    "pages": 9,
+    "size_kb": 1721,
+    "tmp_file": "_test_slot_27.pdf",
+    "has_swarm_bee": false
+  }
+}

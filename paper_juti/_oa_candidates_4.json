@@ -1,0 +1,145 @@
+{
+  "15": [
+    {
+      "doi": "10.12928/telkomnika.v20i4.23757",
+      "title": "Compare between PSO and artificial bee colony optimization algorithm in detecting DoS attacks from network traffic",
+      "journal": "TELKOMNIKA (Telecommunication Computing Electronics and Control)",
+      "year": 2022,
+      "author0": "A. Mohammad",
+      "pdf_url": "https://telkomnika.uad.ac.id/index.php/TELKOMNIKA/article/download/23757/11436",
+      "oa_status": "gold"
+    },
+    {
+      "doi": "10.3991/ijim.v14i02.10332",
+      "title": "Ant Colony Optimization for Real Time Traffic Lights Control on a Single Intersection",
+      "journal": "International Journal of Interactive Mobile Technologies (iJIM)",
+      "year": 2020,
+      "author0": "Rida",
+      "pdf_url": "https://online-journals.org/index.php/i-jim/article/download/10332/6467",
+      "oa_status": "gold"
+    },
+    {
+      "doi": "10.22247/ijcna/2023/223694",
+      "title": "Efficacy Artificial Bee Colony Optimization-Based Gaussian AOMDV (EABCO-GAOMDV) Routing Protocol for Seamless Traffic Rerouting in Stochastic Vehicular Ad Hoc Network",
+      "journal": "International Journal of Computer Networks and Applications",
+      "year": 2023,
+      "author0": "Kayalvizhi",
+      "pdf_url": "https://doi.org/10.22247/ijcna/2023/223694",
+      "oa_status": "gold"
+    }
+  ],
+  "16": [
+    {
+      "doi": "10.55041/ijsrem52705",
+      "title": "Optimization of Traffic Signal Timing to Minimize Queue Length at Tatarpur Intersection, Bhagalpur, Bihar",
+      "journal": "INTERNATIONAL JOURNAL OF SCIENTIFIC RESEARCH IN ENGINEERING AND MANAGEMENT",
+      "year": 2025,
+      "author0": "",
+      "pdf_url": "https://ijsrem.com/download/optimization-of-traffic-signal-timing-to-minimize-queue-length-at-tatarpur-intersection-bhagalpur-bihar/fulltext.pdf",
+      "oa_status": "hybrid"
+    },
+    {
+      "doi": "10.3390/futuretransp6020092",
+      "title": "Queue-Responsive Adaptive Signal Control vs. Webster Optimization: A Multi-Criteria Simulation Assessment at a Signalized Intersection",
+      "journal": "Future Transportation",
+      "year": 2026,
+      "author0": "Albdairi",
+      "pdf_url": "https://www.mdpi.com/2673-7590/6/2/92/pdf?version=1776765836",
+      "oa_status": "gold"
+    },
+    {
+      "doi": "10.18520/cs/v116/i3/437-444",
+      "title": "Assessment of Vehicles Headway during Queue Dissipation at Signal-Controlled Intersection under Mixed Traffic",
+      "journal": "Current Science",
+      "year": 2019,
+      "author0": "Mondal",
+      "pdf_url": "https://doi.org/10.18520/cs/v116/i3/437-444",
+      "oa_status": "gold"
+    },
+    {
+      "doi": "10.1016/j.eswa.2021.115618",
+      "title": "Grey models for short-term queue length predictions for adaptive traffic signal control",
+      "journal": "Expert Systems with Applications",
+      "year": 2021,
+      "author0": "Comert",
+      "pdf_url": "https://arxiv.org/pdf/1912.12676",
+      "oa_status": "bronze"
+    }
+  ],
+  "26": [
+    {
+      "doi": "10.52825/scp.v5i.1099",
+      "title": "Calibration of Microscopic Traffic Simulation in an Urban Environment Using GPS-Data",
+      "journal": "SUMO Conference Proceedings",
+      "year": 2024,
+      "author0": "Stang",
+      "pdf_url": "https://www.tib-op.org/ojs/index.php/scp/article/download/1099/1236",
+      "oa_status": "gold"
+    },
+    {
+      "doi": "10.52825/scp.v4i.223",
+      "title": "Calibration of a Microscopic Traffic Simulation in an Urban Scenario Using Loop Detector Data",
+      "journal": "SUMO Conference Proceedings",
+      "year": 2023,
+      "author0": "Keler",
+      "pdf_url": "https://www.tib-op.org/ojs/index.php/scp/article/download/153-163/427",
+      "oa_status": "gold"
+    },
+    {
+      "doi": "10.52825/scp.v5i.1030",
+      "title": "hybridPy: The Simulation Suite for Mesoscopic and Microscopic Traffic Simulations",
+      "journal": "SUMO Conference Proceedings",
+      "year": 2024,
+      "author0": "Schweizer",
+      "pdf_url": "https://www.tib-op.org/ojs/index.php/scp/article/download/1030/1234",
+      "oa_status": "gold"
+    },
+    {
+      "doi": "10.52825/scp.v2i.120",
+      "title": "Automated Calibration of Traffic Demand and Traffic Lights in SUMO Using Real-World Observations",
+      "journal": "SUMO Conference Proceedings",
+      "year": 2022,
+      "author0": "Harth",
+      "pdf_url": "https://www.tib-op.org/ojs/index.php/scp/article/download/120/279",
+      "oa_status": "gold"
+    }
+  ],
+  "27": [
+    {
+      "doi": "10.46465/endustrimuhendisligi.1398935",
+      "title": "Traffic Simulation of a Signalized Intersection During Rush Hours: A Case Study",
+      "journal": "Endüstri Mühendisliği",
+      "year": 2024,
+      "author0": "Özkan",
+      "pdf_url": "https://dergipark.org.tr/tr/download/article-file/3572580",
+      "oa_status": "gold"
+    },
+    {
+      "doi": "10.20858/sjsutst.2024.122.17",
+      "title": "CALIBRATION OF MICROSCOPIC TRAFFIC SIMULATION OF URBAN ROAD NETWORK INCLUDING MINI-ROUNDABOUTS AND UNSIGNALIZED INTERSECTION USING OPEN-SOURCE SIMULATION TOOL",
+      "journal": "Scientific Journal of Silesian University of Technology. Series Transport",
+      "year": 2024,
+      "author0": "YAVUZ",
+      "pdf_url": "https://doi.org/10.20858/sjsutst.2024.122.17",
+      "oa_status": "gold"
+    },
+    {
+      "doi": "10.3311/pptr.17454",
+      "title": "Estimation of Queue Length at Signalized Intersection Under Non-Lane Based Traffic Conditions",
+      "journal": "Periodica Polytechnica Transportation Engineering",
+      "year": 2022,
+      "author0": "Jithender",
+      "pdf_url": "https://pp.bme.hu/tr/article/download/17454/9521",
+      "oa_status": "gold"
+    },
+    {
+      "doi": "10.28991/cej-2024-010-07-010",
+      "title": "Evaluating the Performance of Right Turn Lanes at Signalized Intersection Using Traffic Simulation Model",
+      "journal": "Civil Engineering Journal",
+      "year": 2024,
+      "author0": "Alkaissi",
+      "pdf_url": "https://www.civilejournal.org/index.php/cej/article/download/4902/pdf",
+      "oa_status": "gold"
+    }
+  ]
+}
