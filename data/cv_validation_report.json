@@ -1,0 +1,513 @@
+{
+  "validation_scope": "12 stratified ORB-aligned 1080p frames (6 pagi_1100 + 6 siang_1200) inside white road_mask boundary",
+  "detector": "YOLO11m-OBB (4-wheelers) + Ghost-Free OBB-Masked BG-Residual (motorcycles) + Dual ByteTrack",
+  "raw_logged_detector": {
+    "car": {
+      "n_frames": 12,
+      "gt_total": 240,
+      "det_total": 234,
+      "tp": 223,
+      "fp": 11,
+      "fn": 17,
+      "precision": 0.953,
+      "recall": 0.9292,
+      "f1_score": 0.9409,
+      "count_mae_per_frame": 1.17,
+      "count_rmse_per_frame": 1.58,
+      "mean_gt_per_frame": 20.0,
+      "mean_det_per_frame": 19.5,
+      "count_bias_pct": -2.5
+    },
+    "truck_bus": {
+      "n_frames": 12,
+      "gt_total": 7,
+      "det_total": 6,
+      "tp": 6,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.8571,
+      "f1_score": 0.9231,
+      "count_mae_per_frame": 0.08,
+      "count_rmse_per_frame": 0.29,
+      "mean_gt_per_frame": 0.58,
+      "mean_det_per_frame": 0.5,
+      "count_bias_pct": -14.29
+    },
+    "four_wheeler_all": {
+      "n_frames": 12,
+      "gt_total": 247,
+      "det_total": 240,
+      "tp": 229,
+      "fp": 11,
+      "fn": 18,
+      "precision": 0.9542,
+      "recall": 0.9271,
+      "f1_score": 0.9405,
+      "count_mae_per_frame": 1.25,
+      "count_rmse_per_frame": 1.66,
+      "mean_gt_per_frame": 20.58,
+      "mean_det_per_frame": 20.0,
+      "count_bias_pct": -2.83
+    },
+    "moto": {
+      "n_frames": 12,
+      "gt_total": 180,
+      "det_total": 147,
+      "tp": 135,
+      "fp": 12,
+      "fn": 45,
+      "precision": 0.9184,
+      "recall": 0.75,
+      "f1_score": 0.8257,
+      "count_mae_per_frame": 2.92,
+      "count_rmse_per_frame": 3.86,
+      "mean_gt_per_frame": 15.0,
+      "mean_det_per_frame": 12.25,
+      "count_bias_pct": -18.33
+    },
+    "all_vehicles": {
+      "n_frames": 12,
+      "gt_total": 427,
+      "det_total": 387,
+      "tp": 364,
+      "fp": 23,
+      "fn": 63,
+      "precision": 0.9406,
+      "recall": 0.8525,
+      "f1_score": 0.8943,
+      "count_mae_per_frame": 3.33,
+      "count_rmse_per_frame": 4.55,
+      "mean_gt_per_frame": 35.58,
+      "mean_det_per_frame": 32.25,
+      "count_bias_pct": -9.37
+    }
+  },
+  "post_18px_nms_dedup": {
+    "car": {
+      "n_frames": 12,
+      "gt_total": 240,
+      "det_total": 225,
+      "tp": 223,
+      "fp": 2,
+      "fn": 17,
+      "precision": 0.9911,
+      "recall": 0.9292,
+      "f1_score": 0.9591,
+      "count_mae_per_frame": 1.25,
+      "count_rmse_per_frame": 1.66,
+      "mean_gt_per_frame": 20.0,
+      "mean_det_per_frame": 18.75,
+      "count_bias_pct": -6.25
+    },
+    "truck_bus": {
+      "n_frames": 12,
+      "gt_total": 7,
+      "det_total": 6,
+      "tp": 6,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.8571,
+      "f1_score": 0.9231,
+      "count_mae_per_frame": 0.08,
+      "count_rmse_per_frame": 0.29,
+      "mean_gt_per_frame": 0.58,
+      "mean_det_per_frame": 0.5,
+      "count_bias_pct": -14.29
+    },
+    "four_wheeler_all": {
+      "n_frames": 12,
+      "gt_total": 247,
+      "det_total": 231,
+      "tp": 229,
+      "fp": 2,
+      "fn": 18,
+      "precision": 0.9913,
+      "recall": 0.9271,
+      "f1_score": 0.9582,
+      "count_mae_per_frame": 1.33,
+      "count_rmse_per_frame": 1.78,
+      "mean_gt_per_frame": 20.58,
+      "mean_det_per_frame": 19.25,
+      "count_bias_pct": -6.48
+    },
+    "moto": {
+      "n_frames": 12,
+      "gt_total": 180,
+      "det_total": 147,
+      "tp": 135,
+      "fp": 12,
+      "fn": 45,
+      "precision": 0.9184,
+      "recall": 0.75,
+      "f1_score": 0.8257,
+      "count_mae_per_frame": 2.92,
+      "count_rmse_per_frame": 3.86,
+      "mean_gt_per_frame": 15.0,
+      "mean_det_per_frame": 12.25,
+      "count_bias_pct": -18.33
+    },
+    "all_vehicles": {
+      "n_frames": 12,
+      "gt_total": 427,
+      "det_total": 378,
+      "tp": 364,
+      "fp": 14,
+      "fn": 63,
+      "precision": 0.963,
+      "recall": 0.8525,
+      "f1_score": 0.9043,
+      "count_mae_per_frame": 4.08,
+      "count_rmse_per_frame": 4.91,
+      "mean_gt_per_frame": 35.58,
+      "mean_det_per_frame": 31.5,
+      "count_bias_pct": -11.48
+    }
+  },
+  "full_csv_duplication_audit": {
+    "pagi_1100": {
+      "total_4w_frame_dets": 33370,
+      "duplicate_4w_dets_within_18px": 1210,
+      "duplicate_4w_rate_pct": 3.63,
+      "total_moto_frame_dets": 21647
+    },
+    "siang_1200": {
+      "total_4w_frame_dets": 32006,
+      "duplicate_4w_dets_within_18px": 1698,
+      "duplicate_4w_rate_pct": 5.31,
+      "total_moto_frame_dets": 19298
+    }
+  },
+  "failure_mode_diagnosis": [
+    "1. Same-frame duplicate OBB tracks (3.63%-5.31% of 4W frame rows) occur when overlapping rotated boxes pass ByteTrack without post-track spatial NMS; deduplication improves 4-wheeler precision from 95.4% to 99.1% (F1 = 0.958).",
+    "2. Motorcycle BG-residual recall (75.0%, precision 91.8%, F1 = 0.826) undercounts densely queued stationary bikes inside the East red RHK box where adjacent shadows merge or sit adjacent to OBB dilation masks.",
+    "3. Crucially for downstream traffic flow estimation, arrivals/departures are extracted sequentially along moving Line-A and Line-B screenlines (where moving bikes separate longitudinally) rather than stationary RHK snapshot occupancy."
+  ],
+  "frame_by_frame": [
+    {
+      "frame_id": "pagi_1100_step0090",
+      "session": "pagi_1100",
+      "time_abs_sec": 15.0,
+      "car": {
+        "raw_det": 21,
+        "tp": 19,
+        "fp": 2,
+        "fn": 1,
+        "dup_fp": 2
+      },
+      "truck_bus": {
+        "raw_det": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "dup_fp": 0
+      },
+      "moto": {
+        "raw_det": 4,
+        "tp": 3,
+        "fp": 1,
+        "fn": 2,
+        "dup_fp": 0
+      },
+      "notes": "2 dup car OBBs (C21, C22); 1 FN car North outbound edge; M25 false edge glow; 2 FN moving motos."
+    },
+    {
+      "frame_id": "pagi_1100_step0330",
+      "session": "pagi_1100",
+      "time_abs_sec": 55.0,
+      "car": {
+        "raw_det": 18,
+        "tp": 17,
+        "fp": 1,
+        "fn": 2,
+        "dup_fp": 0
+      },
+      "truck_bus": {
+        "raw_det": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "dup_fp": 0
+      },
+      "moto": {
+        "raw_det": 11,
+        "tp": 9,
+        "fp": 2,
+        "fn": 1,
+        "dup_fp": 0
+      },
+      "notes": "C18 FP on South tree branch; 2 FN edge cars; M21 roadside blue cart FP & M28 RHK corner FP; 1 FN moto South."
+    },
+    {
+      "frame_id": "pagi_1100_step0630",
+      "session": "pagi_1100",
+      "time_abs_sec": 105.1,
+      "car": {
+        "raw_det": 24,
+        "tp": 22,
+        "fp": 2,
+        "fn": 2,
+        "dup_fp": 1
+      },
+      "truck_bus": {
+        "raw_det": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "dup_fp": 0
+      },
+      "moto": {
+        "raw_det": 9,
+        "tp": 8,
+        "fp": 1,
+        "fn": 7,
+        "dup_fp": 0
+      },
+      "notes": "C22 dup car FP + C23 South tree FP; 2 FN West canopy/edge cars; M25 blue cart FP; M27 merged 2 RHK bikes + 5 FN motos."
+    },
+    {
+      "frame_id": "pagi_1100_step0870",
+      "session": "pagi_1100",
+      "time_abs_sec": 145.2,
+      "car": {
+        "raw_det": 21,
+        "tp": 21,
+        "fp": 0,
+        "fn": 4,
+        "dup_fp": 0
+      },
+      "truck_bus": {
+        "raw_det": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "dup_fp": 0
+      },
+      "moto": {
+        "raw_det": 15,
+        "tp": 14,
+        "fp": 1,
+        "fn": 2,
+        "dup_fp": 0
+      },
+      "notes": "2 FN West cars near tree shadow + 2 edge cars; M26 East bike-box FP; 2 FN moving motos East."
+    },
+    {
+      "frame_id": "pagi_1100_step1170",
+      "session": "pagi_1100",
+      "time_abs_sec": 195.2,
+      "car": {
+        "raw_det": 13,
+        "tp": 13,
+        "fp": 0,
+        "fn": 2,
+        "dup_fp": 0
+      },
+      "truck_bus": {
+        "raw_det": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "dup_fp": 0
+      },
+      "moto": {
+        "raw_det": 21,
+        "tp": 20,
+        "fp": 1,
+        "fn": 10,
+        "dup_fp": 0
+      },
+      "notes": "1 FN West white car under canopy edge + 1 FN East exit MPV; M21 cart FP; 8 FN dense stationary motos in East RHK + 2 FN East."
+    },
+    {
+      "frame_id": "pagi_1100_step1440",
+      "session": "pagi_1100",
+      "time_abs_sec": 240.2,
+      "car": {
+        "raw_det": 21,
+        "tp": 20,
+        "fp": 1,
+        "fn": 2,
+        "dup_fp": 1
+      },
+      "truck_bus": {
+        "raw_det": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "dup_fp": 0
+      },
+      "moto": {
+        "raw_det": 29,
+        "tp": 26,
+        "fp": 3,
+        "fn": 4,
+        "dup_fp": 0
+      },
+      "notes": "C21 dup FP + 2 FN West canopy cars; M33 FP on dark car rear, M30 cart FP, M28 pole FP; M31 merged 2 bikes + 3 FN motos."
+    },
+    {
+      "frame_id": "siang_1200_step0120",
+      "session": "siang_1200",
+      "time_abs_sec": 365.0,
+      "car": {
+        "raw_det": 22,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "dup_fp": 0
+      },
+      "truck_bus": {
+        "raw_det": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "dup_fp": 0
+      },
+      "moto": {
+        "raw_det": 8,
+        "tp": 8,
+        "fp": 0,
+        "fn": 5,
+        "dup_fp": 0
+      },
+      "notes": "100% 4-wheeler & truck detection; M26 merged 2 bikes + 4 FN moving motos."
+    },
+    {
+      "frame_id": "siang_1200_step0360",
+      "session": "siang_1200",
+      "time_abs_sec": 405.1,
+      "car": {
+        "raw_det": 16,
+        "tp": 16,
+        "fp": 0,
+        "fn": 0,
+        "dup_fp": 0
+      },
+      "truck_bus": {
+        "raw_det": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "dup_fp": 0
+      },
+      "moto": {
+        "raw_det": 14,
+        "tp": 14,
+        "fp": 0,
+        "fn": 2,
+        "dup_fp": 0
+      },
+      "notes": "100% 4-wheeler detection; 2 FN moving motos (center yellow box & East zebra)."
+    },
+    {
+      "frame_id": "siang_1200_step0660",
+      "session": "siang_1200",
+      "time_abs_sec": 455.1,
+      "car": {
+        "raw_det": 23,
+        "tp": 23,
+        "fp": 0,
+        "fn": 1,
+        "dup_fp": 0
+      },
+      "truck_bus": {
+        "raw_det": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "dup_fp": 0
+      },
+      "moto": {
+        "raw_det": 8,
+        "tp": 8,
+        "fp": 0,
+        "fn": 4,
+        "dup_fp": 0
+      },
+      "notes": "1 FN white car under West tree overhang; East RHK cluster merged/missed 4 motos."
+    },
+    {
+      "frame_id": "siang_1200_step0930",
+      "session": "siang_1200",
+      "time_abs_sec": 500.1,
+      "car": {
+        "raw_det": 17,
+        "tp": 14,
+        "fp": 3,
+        "fn": 1,
+        "dup_fp": 3
+      },
+      "truck_bus": {
+        "raw_det": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "dup_fp": 0
+      },
+      "moto": {
+        "raw_det": 3,
+        "tp": 3,
+        "fp": 0,
+        "fn": 2,
+        "dup_fp": 0
+      },
+      "notes": "3 dup car OBBs on West (C16, C17, C18); 1 FN canopy-edge car; 2 FN stationary bikes South RHK."
+    },
+    {
+      "frame_id": "siang_1200_step1200",
+      "session": "siang_1200",
+      "time_abs_sec": 545.2,
+      "car": {
+        "raw_det": 19,
+        "tp": 18,
+        "fp": 1,
+        "fn": 2,
+        "dup_fp": 1
+      },
+      "truck_bus": {
+        "raw_det": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "dup_fp": 0
+      },
+      "moto": {
+        "raw_det": 11,
+        "tp": 9,
+        "fp": 2,
+        "fn": 2,
+        "dup_fp": 0
+      },
+      "notes": "C19 dup FP; 1 FN top edge car + 1 FN clipped East car (false M21); 1 FN yellow dump truck in center; M21/M23 edge-car FPs."
+    },
+    {
+      "frame_id": "siang_1200_step1470",
+      "session": "siang_1200",
+      "time_abs_sec": 590.2,
+      "car": {
+        "raw_det": 19,
+        "tp": 18,
+        "fp": 1,
+        "fn": 0,
+        "dup_fp": 1
+      },
+      "truck_bus": {
+        "raw_det": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "dup_fp": 0
+      },
+      "moto": {
+        "raw_det": 14,
+        "tp": 13,
+        "fp": 1,
+        "fn": 4,
+        "dup_fp": 0
+      },
+      "notes": "C18 dup FP; M24 border line artifact FP; 4 FN moving motos."
+    }
+  ]
+}
