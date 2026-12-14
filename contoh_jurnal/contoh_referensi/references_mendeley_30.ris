@@ -1,0 +1,471 @@
+TY  - CONF
+ID  - REF01
+AU  - Neupane, Subash
+AU  - Hossain, Elias
+AU  - Keith, Jason
+AU  - Tripathi, Himanshu
+AU  - Ghiasi, Farbod
+AU  - Golilarz, Noorbakhsh Amiri
+AU  - Amirlatifi, Amin
+AU  - Mittal, Sudip
+AU  - Rahimi, Shahram
+TI  - From Questions to Insightful Answers: Building an Informed Chatbot for University Resources
+T2  - Proceedings of the IEEE Frontiers in Education Conference (FIE)
+SP  - 1
+EP  - 9
+PY  - 2024
+DO  - 10.1109/FIE61694.2024.10892994
+ER  - 
+
+TY  - JOUR
+ID  - REF02
+AU  - Lijaya, Hendra
+AU  - Ho, Patricia
+AU  - Santoso, Handri
+TI  - Comparative Analysis of RAG-Based Open-Source LLMs for Indonesian Banking Customer Service Optimization Using Simulated Data
+JO  - Jurnal Sisfokom (Sistem Informasi dan Komputer)
+VL  - 14
+IS  - 3
+SP  - 330
+EP  - 341
+PY  - 2025
+DO  - 10.32736/sisfokom.v14i3.2383
+ER  - 
+
+TY  - JOUR
+ID  - REF03
+AU  - Wang, Fali
+AU  - Zhang, Zhiwei
+AU  - Zhang, Xianren
+AU  - Wu, Zongyu
+AU  - Mo, Tzuhao
+AU  - Lu, Qiuhao
+AU  - Wang, Wanjing
+AU  - Li, Rui
+AU  - Xu, Junjie
+AU  - Tang, Xianfeng
+AU  - He, Qi
+AU  - Ma, Yao
+AU  - Huang, Ming
+AU  - Wang, Suhang
+TI  - A Comprehensive Survey of Small Language Models in the Era of Large Language Models: Techniques, Enhancements, Applications, Collaboration with LLMs, and Trustworthiness
+JO  - ACM Transactions on Intelligent Systems and Technology
+VL  - 16
+IS  - 6
+SP  - 145:1
+EP  - 145:87
+PY  - 2025
+DO  - 10.1145/3768165
+ER  - 
+
+TY  - STAT
+ID  - REF04
+AU  - Republic of Indonesia
+TI  - Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi, Lembaran Negara Republik Indonesia Tahun 2022 Nomor 196
+PY  - 2022
+UR  - https://peraturan.bpk.go.id/Details/229798
+N1  - Accessed: Oct. 16, 2026
+ER  - 
+
+TY  - JOUR
+ID  - REF05
+AU  - Sriram, Suthir
+AU  - Karthikeya, C. H.
+AU  - Kishore Kumar, K. P.
+AU  - Vijayaraj, Nivethitha
+AU  - Murugan, Thangavel
+TI  - Leveraging Local LLMs for Secure In-System Task Automation with Prompt-Based Agent Classification
+JO  - IEEE Access
+VL  - 12
+SP  - 177038
+EP  - 177049
+PY  - 2024
+DO  - 10.1109/ACCESS.2024.3505298
+ER  - 
+
+TY  - CONF
+ID  - REF06
+AU  - Lewis, Patrick
+AU  - Perez, Ethan
+AU  - Piktus, Aleksandra
+AU  - Petroni, Fabio
+AU  - Karpukhin, Vladimir
+AU  - Goyal, Naman
+AU  - Küttler, Heinrich
+AU  - Lewis, Mike
+AU  - Yih, Wen-tau
+AU  - Rocktäschel, Tim
+AU  - Riedel, Sebastian
+AU  - Kiela, Douwe
+TI  - Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks
+T2  - Advances in Neural Information Processing Systems
+VL  - 33
+SP  - 9459
+EP  - 9474
+PY  - 2020
+ER  - 
+
+TY  - CONF
+ID  - REF07
+AU  - Karpukhin, Vladimir
+AU  - Oğuz, Barlas
+AU  - Min, Sewon
+AU  - Lewis, Patrick
+AU  - Wu, Ledell
+AU  - Edunov, Sergey
+AU  - Chen, Danqi
+AU  - Yih, Wen-tau
+TI  - Dense Passage Retrieval for Open-Domain Question Answering
+T2  - Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)
+SP  - 6769
+EP  - 6781
+PY  - 2020
+DO  - 10.18653/v1/2020.emnlp-main.550
+ER  - 
+
+TY  - CONF
+ID  - REF08
+AU  - Kim, Sejong
+AU  - Song, Hyunseo
+AU  - Seo, Hyunwoo
+AU  - Kim, Hyunjun
+TI  - Optimizing Retrieval Strategies for Financial Question Answering Documents in Retrieval-Augmented Generation Systems
+T2  - Proceedings of the ICLR 2025 Workshop on Advances in Financial AI
+PY  - 2025
+ER  - 
+
+TY  - JOUR
+ID  - REF09
+AU  - Saiful, Muhammad
+AU  - Samsu, L. M.
+AU  - Fathurrahman, Imam
+AU  - Nur, Amri Muliawan
+TI  - Implementasi Retrieval-Augmented Generation dan Semantic Search pada Chatbot Artificial Intelligence Berbasis Web untuk Optimalisasi Layanan Akademik
+JO  - Infotek: Jurnal Informatika dan Teknologi
+VL  - 9
+IS  - 2
+SP  - 604
+EP  - 614
+PY  - 2026
+DO  - 10.29408/jit.v9i2.35253
+ER  - 
+
+TY  - JOUR
+ID  - REF10
+AU  - Dong, Runkai
+TI  - Optimizing Retrieval-Augmented Generation for Small Language Models via Output Alignment
+JO  - ITM Web of Conferences
+VL  - 84
+SP  - 03023
+PY  - 2026
+DO  - 10.1051/itmconf/20268403023
+ER  - 
+
+TY  - ELEC
+ID  - REF11
+AU  - Ollama
+TI  - Ollama: The easiest way to build with open models
+PY  - 2026
+UR  - https://ollama.com/
+N1  - Accessed: May 20, 2026
+ER  - 
+
+TY  - RPRT
+ID  - REF12
+AU  - Gemma Team
+TI  - Gemma 2: Improving Open Language Models at a Practical Size
+T2  - arXiv preprint arXiv:2408.00118
+PY  - 2024
+UR  - https://arxiv.org/abs/2408.00118
+ER  - 
+
+TY  - RPRT
+ID  - REF13
+AU  - Yang, An
+AU  - Li, Anfeng
+AU  - Yang, Baosong
+AU  - Zhang, Beichen
+AU  - Hui, Binyuan
+AU  - Zheng, Bo
+AU  - Yu, Bowen
+TI  - Qwen3 Technical Report
+T2  - arXiv preprint arXiv:2505.09388
+PY  - 2025
+UR  - https://arxiv.org/abs/2505.09388
+ER  - 
+
+TY  - ELEC
+ID  - REF14
+AU  - Meta
+TI  - Llama 3.2: Revolutionizing edge AI and vision with open, customizable models
+PY  - 2024
+UR  - https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/
+N1  - Accessed: May 20, 2026
+ER  - 
+
+TY  - JOUR
+ID  - REF15
+AU  - Pribadi, Teguh
+AU  - Iman, Arif Noor
+TI  - Pengembangan Chatbot Retrieval-Augmented Generation (RAG) untuk Layanan Informasi Akademik dan Pemerintahan
+JO  - JITTER (Jurnal Ilmiah Teknologi Informasi Terapan)
+VL  - 12
+IS  - 3
+SP  - 122
+EP  - 134
+PY  - 2026
+DO  - 10.33197/jitter.vol12.iss3.2026.3533
+ER  - 
+
+TY  - JOUR
+ID  - REF16
+AU  - Wada, Akihiko
+AU  - Tanaka, Yuya
+AU  - Nishizawa, Mitsuo
+AU  - Yamamoto, Akira
+AU  - Akashi, Toshiaki
+AU  - Hagiwara, Akifumi
+AU  - Hayakawa, Yayoi
+AU  - Kikuta, Junko
+AU  - Shimoji, Keigo
+AU  - Sano, Katsuhiro
+AU  - Kamagata, Koji
+AU  - Nakanishi, Atsushi
+AU  - Aoki, Shigeki
+TI  - Retrieval-augmented generation elevates local LLM quality in radiology contrast media consultation
+JO  - npj Digital Medicine
+VL  - 8
+SP  - 395
+PY  - 2025
+DO  - 10.1038/s41746-025-01802-z
+ER  - 
+
+TY  - JOUR
+ID  - REF17
+AU  - Malkov, Yu. A.
+AU  - Yashunin, D. A.
+TI  - Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs
+JO  - IEEE Transactions on Pattern Analysis and Machine Intelligence
+VL  - 42
+IS  - 4
+SP  - 824
+EP  - 836
+PY  - 2020
+DO  - 10.1109/TPAMI.2018.2889473
+ER  - 
+
+TY  - JOUR
+ID  - REF18
+AU  - Liu, Nelson F.
+AU  - Lin, Kevin
+AU  - Hewitt, John
+AU  - Paranjape, Ashwin
+AU  - Bevilacqua, Michele
+AU  - Petroni, Fabio
+AU  - Liang, Percy
+TI  - Lost in the Middle: How Language Models Use Long Contexts
+JO  - Transactions of the Association for Computational Linguistics
+VL  - 12
+SP  - 157
+EP  - 173
+PY  - 2024
+DO  - 10.1162/tacl_a_00638
+ER  - 
+
+TY  - CONF
+ID  - REF19
+AU  - Zheng, Lianmin
+AU  - Chiang, Wei-Lin
+AU  - Sheng, Ying
+AU  - Zhuang, Siyuan
+AU  - Wu, Zhanghao
+AU  - Zhuang, Yonghao
+AU  - Lin, Zi
+AU  - Li, Zhuohan
+AU  - Li, Dacheng
+AU  - Xing, Eric P.
+AU  - Zhang, Hao
+AU  - Gonzalez, Joseph E.
+AU  - Stoica, Ion
+TI  - Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena
+T2  - Advances in Neural Information Processing Systems
+VL  - 36
+SP  - 46595
+EP  - 46623
+PY  - 2023
+ER  - 
+
+TY  - JOUR
+ID  - REF20
+AU  - Gu, Jiawei
+AU  - Jiang, Xuhui
+AU  - Shi, Zhichao
+AU  - Tan, Hexiang
+AU  - Zhai, Xuehao
+AU  - Xu, Chengjin
+AU  - Li, Wei
+AU  - Shen, Yinghan
+AU  - Ma, Shengjie
+AU  - Liu, Honghao
+AU  - Wang, Saizhuo
+AU  - Zhang, Kun
+AU  - Lin, Zhouchi
+AU  - Zhang, Bowen
+AU  - Ni, Lionel
+AU  - Gao, Wen
+AU  - Wang, Yuanzhuo
+AU  - Guo, Jian
+TI  - A survey on LLM-as-a-judge
+JO  - The Innovation
+VL  - 7
+IS  - 6
+SP  - 101253
+PY  - 2026
+DO  - 10.1016/j.xinn.2025.101253
+ER  - 
+
+TY  - CONF
+ID  - REF21
+AU  - Huang, Hui
+AU  - Bu, Xingyuan
+AU  - Zhou, Hongli
+AU  - Qu, Yingqi
+AU  - Liu, Jing
+AU  - Yang, Muyun
+AU  - Xu, Bing Liang
+AU  - Zhao, Tiejun
+TI  - An Empirical Study of LLM-as-a-Judge for LLM Evaluation: Fine-tuned Judge Model is not a General Substitute for GPT-4
+T2  - Findings of the Association for Computational Linguistics: ACL 2025
+SP  - 5880
+EP  - 5895
+PY  - 2025
+DO  - 10.18653/v1/2025.findings-acl.306
+ER  - 
+
+TY  - CONF
+ID  - REF22
+AU  - Renze, Matthew
+AU  - Guven, Erhan
+TI  - The Effect of Sampling Temperature on Problem Solving in Large Language Models
+T2  - Findings of the Association for Computational Linguistics: EMNLP 2024
+SP  - 7346
+EP  - 7356
+PY  - 2024
+DO  - 10.18653/v1/2024.findings-emnlp.432
+ER  - 
+
+TY  - RPRT
+ID  - REF23
+AU  - Wang, Liang
+AU  - Yang, Nan
+AU  - Huang, Xiaolong
+AU  - Yang, Linjun
+AU  - Majumder, Rangan
+AU  - Wei, Furu
+TI  - Multilingual E5 Text Embeddings: A Technical Report
+T2  - arXiv preprint arXiv:2402.05672
+PY  - 2024
+UR  - https://arxiv.org/abs/2402.05672
+ER  - 
+
+TY  - ELEC
+ID  - REF24
+AU  - Chroma
+TI  - Chroma: Open-source search infrastructure for AI
+PY  - 2026
+UR  - https://www.trychroma.com/
+N1  - Accessed: May 20, 2026
+ER  - 
+
+TY  - CONF
+ID  - REF25
+AU  - Wang, Wenhui
+AU  - Wei, Furu
+AU  - Dong, Li
+AU  - Bao, Hangbo
+AU  - Yang, Nan
+AU  - Zhou, Ming
+TI  - MiniLM: Deep Self-Attention Distillation for Task-Agnostic Compression of Pre-Trained Transformers
+T2  - Advances in Neural Information Processing Systems
+VL  - 33
+SP  - 5776
+EP  - 5788
+PY  - 2020
+ER  - 
+
+TY  - CONF
+ID  - REF26
+AU  - Nguyen, Tri
+AU  - Rosenberg, Mir
+AU  - Song, Xia
+AU  - Gao, Jianfeng
+AU  - Tiwary, Saurabh
+AU  - Majumder, Rangan
+AU  - Deng, Li
+TI  - MS MARCO: A Human Generated MAchine Reading COmprehension Dataset
+T2  - Proceedings of the Workshop on Cognitive Computation: Integrating Neural and Symbolic Approaches (CoCo@NIPS 2016), CEUR Workshop Proceedings
+VL  - 1773
+PY  - 2016
+UR  - https://ceur-ws.org/Vol-1773/CoCoNIPS_2016_paper9.pdf
+ER  - 
+
+TY  - CONF
+ID  - REF27
+AU  - Reimers, Nils
+AU  - Gurevych, Iryna
+TI  - Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks
+T2  - Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)
+SP  - 3982
+EP  - 3992
+PY  - 2019
+DO  - 10.18653/v1/D19-1410
+ER  - 
+
+TY  - JOUR
+ID  - REF28
+AU  - Chandrasekaran, Dhivya
+AU  - Mago, Vijay
+TI  - Evolution of Semantic Similarity—A Survey
+JO  - ACM Computing Surveys
+VL  - 54
+IS  - 2
+SP  - 1
+EP  - 35
+PY  - 2022
+DO  - 10.1145/3440755
+ER  - 
+
+TY  - CONF
+ID  - REF29
+AU  - Atıl, Berk
+AU  - Aykent, Sarp
+AU  - Chittams, Alexa
+AU  - Fu, Lisheng
+AU  - Passonneau, Rebecca J.
+AU  - Radcliffe, Evan
+AU  - Rajagopal, Guru Rajan
+AU  - Sloan, Adam
+AU  - Tudrej, Tomasz
+AU  - Ture, Ferhan
+AU  - Wu, Zhe
+AU  - Xu, Lixinyu
+AU  - Baldwin, Breck
+TI  - Non-Determinism of “Deterministic” LLM System Settings in Hosted Environments
+T2  - Proceedings of the 5th Workshop on Evaluation and Comparison of NLP Systems (Eval4NLP)
+SP  - 135
+EP  - 148
+PY  - 2025
+DO  - 10.18653/v1/2025.eval4nlp-1.12
+ER  - 
+
+TY  - CONF
+ID  - REF30
+AU  - Haldar, Rajarshi
+AU  - Hockenmaier, Julia
+TI  - Rating Roulette: Self-Inconsistency in LLM-As-A-Judge Frameworks
+T2  - Findings of the Association for Computational Linguistics: EMNLP 2025
+SP  - 24986
+EP  - 25004
+PY  - 2025
+DO  - 10.18653/v1/2025.findings-emnlp.1361
+ER  - 
