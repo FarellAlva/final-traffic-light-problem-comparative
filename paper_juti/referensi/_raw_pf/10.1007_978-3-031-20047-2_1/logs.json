@@ -1,0 +1,3 @@
+[
+{"pmcid":null,"doi":"10.1007/978-3-031-20047-2_1","pmid":null,"arxiv":"2110.06864","openalex":"W4286904999","title":"ByteTrack: Multi-object Tracking by Associating Every Detection Box","dirname":"10.1007_978-3-031-20047-2_1","oa_status":"green","found":{"fulltext_any":{"source":"arxiv_gcp","license":"Most arXiv papers are distributed under http://arxiv.org/licenses/nonexclusive-distrib/1.0/. Use arXiv's OAI-PMH API to confirm.","filenames":["main.pdf"]},"fulltext_pdf":{"source":"arxiv_gcp","license":"Most arXiv papers are distributed under http://arxiv.org/licenses/nonexclusive-distrib/1.0/. Use arXiv's OAI-PMH API to confirm.","filenames":["main.pdf"]}},"logs":{"openalex_unpaywall_metadata":["Completed"],"arxiv_gcp":["Completed"]}}
+]
