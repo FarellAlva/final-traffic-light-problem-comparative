@@ -1,0 +1,486 @@
+TY  - JOUR
+TI  - A Review on Swarm Intelligence and Evolutionary Algorithms for Solving the Traffic Signal Control Problem
+AU  - Shaikh, Palwasha W.
+AU  - El-Abd, Mohammed
+AU  - Khanafer, Mounib
+AU  - Gao, Kaizhou
+T2  - IEEE Transactions on Intelligent Transportation Systems
+PY  - 2022
+VL  - 23
+IS  - 1
+SP  - 48
+EP  - 63
+PB  - Institute of Electrical and Electronics Engineers (IEEE)
+DO  - 10.1109/tits.2020.3014296
+UR  - https://doi.org/10.1109/tits.2020.3014296
+ER  - 
+
+TY  - JOUR
+TI  - A systematic review of evolutionary and swarm intelligence approaches for traffic signal control optimization
+AU  - Bhattacharyya, Rishika
+AU  - Gupta, Sumit
+AU  - Marisha
+AU  - Kumar, Awadhesh
+AU  - Mishra, Deepti
+AU  - Gupta, Manjari
+T2  - Artificial Intelligence Review
+PY  - 2026
+VL  - 59
+IS  - 2
+SP  - 85
+PB  - Springer Science and Business Media LLC
+DO  - 10.1007/s10462-026-11497-7
+UR  - https://doi.org/10.1007/s10462-026-11497-7
+ER  - 
+
+TY  - JOUR
+TI  - Base saturation flow rate (BSFR) and its effect on performance of pretimed signalized intersection with non-lane based urban heterogeneous traffic
+AU  - Sugiarto, Sugiarto
+AU  - Saleh, Sofyan M.
+AU  - Darma, Yusria
+AU  - Rusdi, Muhammad
+AU  - A’yuni, Qurrata
+AU  - Fazila, Teuku Syahrul
+AU  - Rahma, Roudhia
+T2  - PLOS ONE
+PY  - 2024
+VL  - 19
+IS  - 7
+SP  - e0306112
+PB  - Public Library of Science (PLoS)
+DO  - 10.1371/journal.pone.0306112
+UR  - https://doi.org/10.1371/journal.pone.0306112
+ER  - 
+
+TY  - JOUR
+TI  - Empirical assessment of saturation flow rate with dynamic PCUs at signalized intersections under mixed traffic conditions
+AU  - Maddu, Kamalnath
+AU  - Potdar, Pratik
+AU  - Deb, Momi
+AU  - Jena, Suprava
+T2  - Innovative Infrastructure Solutions
+PY  - 2025
+VL  - 10
+IS  - 8
+SP  - 379
+PB  - Springer Science and Business Media LLC
+DO  - 10.1007/s41062-025-02188-3
+UR  - https://doi.org/10.1007/s41062-025-02188-3
+ER  - 
+
+TY  - JOUR
+TI  - On the new era of urban traffic monitoring with massive drone data: The pNEUMA large-scale field experiment
+AU  - Barmpounakis, Emmanouil
+AU  - Geroliminis, Nikolas
+T2  - Transportation Research Part C: Emerging Technologies
+PY  - 2020
+VL  - 111
+SP  - 50
+EP  - 71
+PB  - Elsevier BV
+DO  - 10.1016/j.trc.2019.11.023
+UR  - https://doi.org/10.1016/j.trc.2019.11.023
+ER  - 
+
+TY  - JOUR
+TI  - Visual extensions and anomaly detection in the pNEUMA experiment with a swarm of drones
+AU  - Kim, Sohyeong
+AU  - Anagnostopoulos, Georg
+AU  - Barmpounakis, Emmanouil
+AU  - Geroliminis, Nikolas
+T2  - Transportation Research Part C: Emerging Technologies
+PY  - 2023
+VL  - 147
+SP  - 103966
+PB  - Elsevier BV
+DO  - 10.1016/j.trc.2022.103966
+UR  - https://doi.org/10.1016/j.trc.2022.103966
+ER  - 
+
+TY  - JOUR
+TI  - A New Perspective on Urban Mobility Through Large-Scale Drone Experiments for Smarter, Sustainable Cities
+AU  - Barmpounakis, Manos
+AU  - Espadaler-Clapés, Jasso
+AU  - Tsitsokas, Dimitrios
+AU  - Mordan, Taylor
+AU  - Geroliminis, Nikolas
+T2  - Drones
+PY  - 2025
+VL  - 9
+IS  - 9
+SP  - 637
+PB  - MDPI AG
+DO  - 10.3390/drones9090637
+UR  - https://doi.org/10.3390/drones9090637
+ER  - 
+
+TY  - CONF
+TI  - Particle swarm optimization
+AU  - Kennedy, J.
+AU  - Eberhart, R.
+T2  - Proceedings of ICNN'95 - International Conference on Neural Networks
+PY  - 1995
+VL  - 4
+SP  - 1942
+EP  - 1948
+PB  - IEEE
+DO  - 10.1109/icnn.1995.488968
+UR  - https://doi.org/10.1109/icnn.1995.488968
+ER  - 
+
+TY  - JOUR
+TI  - The particle swarm - explosion, stability, and convergence in a multidimensional complex space
+AU  - Clerc, M.
+AU  - Kennedy, J.
+T2  - IEEE Transactions on Evolutionary Computation
+PY  - 2002
+VL  - 6
+IS  - 1
+SP  - 58
+EP  - 73
+PB  - Institute of Electrical and Electronics Engineers (IEEE)
+DO  - 10.1109/4235.985692
+UR  - https://doi.org/10.1109/4235.985692
+ER  - 
+
+TY  - JOUR
+TI  - A powerful and efficient algorithm for numerical function optimization: artificial bee colony (ABC) algorithm
+AU  - Karaboga, Dervis
+AU  - Basturk, Bahriye
+T2  - Journal of Global Optimization
+PY  - 2007
+VL  - 39
+IS  - 3
+SP  - 459
+EP  - 471
+PB  - Springer Science and Business Media LLC
+DO  - 10.1007/s10898-007-9149-x
+UR  - https://doi.org/10.1007/s10898-007-9149-x
+ER  - 
+
+TY  - JOUR
+TI  - A comparative study of Artificial Bee Colony algorithm
+AU  - Karaboga, Dervis
+AU  - Akay, Bahriye
+T2  - Applied Mathematics and Computation
+PY  - 2009
+VL  - 214
+IS  - 1
+SP  - 108
+EP  - 132
+PB  - Elsevier BV
+DO  - 10.1016/j.amc.2009.03.090
+UR  - https://doi.org/10.1016/j.amc.2009.03.090
+ER  - 
+
+TY  - JOUR
+TI  - No free lunch theorems for optimization
+AU  - Wolpert, D.H.
+AU  - Macready, W.G.
+T2  - IEEE Transactions on Evolutionary Computation
+PY  - 1997
+VL  - 1
+IS  - 1
+SP  - 67
+EP  - 82
+PB  - Institute of Electrical and Electronics Engineers (IEEE)
+DO  - 10.1109/4235.585893
+UR  - https://doi.org/10.1109/4235.585893
+ER  - 
+
+TY  - JOUR
+TI  - Optimal Cycle Program of Traffic Lights With Particle Swarm Optimization
+AU  - Garcia-Nieto, Jose
+AU  - Olivera, Ana Carolina
+AU  - Alba, Enrique
+T2  - IEEE Transactions on Evolutionary Computation
+PY  - 2013
+VL  - 17
+IS  - 6
+SP  - 823
+EP  - 839
+PB  - Institute of Electrical and Electronics Engineers (IEEE)
+DO  - 10.1109/tevc.2013.2260755
+UR  - https://doi.org/10.1109/tevc.2013.2260755
+ER  - 
+
+TY  - JOUR
+TI  - Real-time traffic signal control with swarm optimization methods
+AU  - Celtek, Seyit Alperen
+AU  - Durdu, Akif
+AU  - Alı, Muzamil Eltejani Mohammed
+T2  - Measurement
+PY  - 2020
+VL  - 166
+SP  - 108206
+PB  - Elsevier BV
+DO  - 10.1016/j.measurement.2020.108206
+UR  - https://doi.org/10.1016/j.measurement.2020.108206
+ER  - 
+
+TY  - JOUR
+TI  - Ecology based network traffic control: A bee colony optimization approach
+AU  - Jovanović, Aleksandar
+AU  - Stevanović, Aleksandar
+AU  - Dobrota, Nemanja
+AU  - Teodorović, Dušan
+T2  - Engineering Applications of Artificial Intelligence
+PY  - 2022
+VL  - 115
+SP  - 105262
+PB  - Elsevier BV
+DO  - 10.1016/j.engappai.2022.105262
+UR  - https://doi.org/10.1016/j.engappai.2022.105262
+ER  - 
+
+TY  - JOUR
+TI  - Queue-Based Traffic Signal Control Considering Vehicle Delay Balancing for Urban Road Networks
+AU  - Wei, Lei
+AU  - Mei, Yu
+AU  - Chen, Peng
+T2  - IEEE Transactions on Intelligent Transportation Systems
+PY  - 2026
+VL  - 27
+IS  - 11
+SP  - 14382
+EP  - 14395
+PB  - Institute of Electrical and Electronics Engineers (IEEE)
+DO  - 10.1109/tits.2026.3724288
+UR  - https://doi.org/10.1109/tits.2026.3724288
+ER  - 
+
+TY  - JOUR
+TI  - Integrated Hybrid Framework for Urban Traffic Signal Optimization Based on Metaheuristic Algorithm and Fuzzy Multi-Criteria Decision-Making
+AU  - Lukić, Bratislav
+AU  - Petrović, Goran
+AU  - Trpković, Ana
+AU  - Ljubojević, Srđan
+AU  - Dimić, Srđan
+T2  - Sustainability
+PY  - 2026
+VL  - 18
+IS  - 7
+SP  - 3514
+PB  - MDPI AG
+DO  - 10.3390/su18073514
+UR  - https://doi.org/10.3390/su18073514
+ER  - 
+
+TY  - JOUR
+TI  - Optimizing distribution of metered traffic flow in perimeter control: Queue and delay balancing approaches
+AU  - Keyvan-Ekbatani, Mehdi
+AU  - Carlson, Rodrigo Castelan
+AU  - Knoop, Victor L.
+AU  - Papageorgiou, Markos
+T2  - Control Engineering Practice
+PY  - 2021
+VL  - 110
+SP  - 104762
+PB  - Elsevier BV
+DO  - 10.1016/j.conengprac.2021.104762
+UR  - https://doi.org/10.1016/j.conengprac.2021.104762
+ER  - 
+
+TY  - JOUR
+TI  - A hybrid multi‐objective tour route optimization algorithm based on particle swarm optimization and artificial bee colony optimization
+AU  - Beed, Romit
+AU  - Roy, Arindam
+AU  - Sarkar, Sunita
+AU  - Bhattacharya, Durba
+T2  - Computational Intelligence
+PY  - 2020
+VL  - 36
+IS  - 3
+SP  - 884
+EP  - 909
+PB  - Wiley
+DO  - 10.1111/coin.12276
+UR  - https://doi.org/10.1111/coin.12276
+ER  - 
+
+TY  - JOUR
+TI  - Improved multi-layer hybrid adaptive particle swarm optimization based artificial bee colony for optimizing feature selection and classification of microarray data
+AU  - Kiliçarslan, Serhat
+AU  - Dönmez, Emrah
+T2  - Multimedia Tools and Applications
+PY  - 2023
+VL  - 83
+IS  - 26
+SP  - 67259
+EP  - 67281
+PB  - Springer Science and Business Media LLC
+DO  - 10.1007/s11042-023-17234-4
+UR  - https://doi.org/10.1007/s11042-023-17234-4
+ER  - 
+
+TY  - JOUR
+TI  - Hybrid Hierarchical Particle Swarm Optimization with Evolutionary Artificial Bee Colony Algorithm for Task Scheduling in Cloud Computing
+AU  - Zhao, Shasha
+AU  - Yan, Huanwen
+AU  - Lin, Qifeng
+AU  - Feng, Xiangnan
+AU  - Chen, He
+AU  - Zhang, Dengyin
+T2  - Computers, Materials & Continua
+PY  - 2024
+VL  - 78
+IS  - 1
+SP  - 1135
+EP  - 1156
+PB  - Tech Science Press
+DO  - 10.32604/cmc.2024.045660
+UR  - https://doi.org/10.32604/cmc.2024.045660
+ER  - 
+
+TY  - JOUR
+TI  - An intelligent hybrid grey wolf-particle swarm optimizer for optimization in complex engineering design problem
+AU  - Shaikh, Muhammad Suhail
+AU  - Lin, Haoyue
+AU  - Xie, Senlin
+AU  - Dong, Xiaoqing
+AU  - Lin, Yifan
+AU  - Shiva, Chandan Kumar
+AU  - Mbasso, Wulfran Fendzi
+T2  - Scientific Reports
+PY  - 2025
+VL  - 15
+IS  - 1
+SP  - 18313
+PB  - Springer Science and Business Media LLC
+DO  - 10.1038/s41598-025-02154-0
+UR  - https://doi.org/10.1038/s41598-025-02154-0
+ER  - 
+
+TY  - JOUR
+TI  - Object Detection in Aerial Images: A Large-Scale Benchmark and Challenges
+AU  - Ding, Jian
+AU  - Xue, Nan
+AU  - Xia, Gui-Song
+AU  - Bai, Xiang
+AU  - Yang, Wen
+AU  - Yang, Michael Ying
+AU  - Belongie, Serge
+AU  - Luo, Jiebo
+AU  - Datcu, Mihai
+AU  - Pelillo, Marcello
+AU  - Zhang, Liangpei
+T2  - IEEE Transactions on Pattern Analysis and Machine Intelligence
+PY  - 2022
+VL  - 44
+IS  - 11
+SP  - 7778
+EP  - 7796
+PB  - Institute of Electrical and Electronics Engineers (IEEE)
+DO  - 10.1109/tpami.2021.3117983
+UR  - https://doi.org/10.1109/tpami.2021.3117983
+ER  - 
+
+TY  - CONF
+TI  - ByteTrack: Multi-object Tracking by Associating Every Detection Box
+AU  - Zhang, Yifu
+AU  - Sun, Peize
+AU  - Jiang, Yi
+AU  - Yu, Dongdong
+AU  - Weng, Fucheng
+AU  - Yuan, Zehuan
+AU  - Luo, Ping
+AU  - Liu, Wenyu
+AU  - Wang, Xinggang
+T2  - Computer Vision – ECCV 2022 (Lecture Notes in Computer Science)
+PY  - 2022
+SP  - 1
+EP  - 21
+PB  - Springer Nature Switzerland
+DO  - 10.1007/978-3-031-20047-2_1
+UR  - https://doi.org/10.1007/978-3-031-20047-2_1
+ER  - 
+
+TY  - JOUR
+TI  - A vehicle detection and tracking method for traffic video based on faster R-CNN
+AU  - Othmani, Mohamed
+T2  - Multimedia Tools and Applications
+PY  - 2022
+VL  - 81
+IS  - 20
+SP  - 28347
+EP  - 28365
+PB  - Springer Science and Business Media LLC
+DO  - 10.1007/s11042-022-12715-4
+UR  - https://doi.org/10.1007/s11042-022-12715-4
+ER  - 
+
+TY  - JOUR
+TI  - Calibration of SUMO Microscopic Simulation for Heterogeneous Traffic Condition: The Case of the City of Khulna, Bangladesh
+AU  - Chowdhury, Md. Mynul Hossain
+AU  - Chakraborty, Tanmoy
+T2  - Transportation Engineering
+PY  - 2024
+VL  - 18
+SP  - 100281
+PB  - Elsevier BV
+DO  - 10.1016/j.treng.2024.100281
+UR  - https://doi.org/10.1016/j.treng.2024.100281
+ER  - 
+
+TY  - JOUR
+TI  - Calibration method for microscopic traffic simulation considering lane difference
+AU  - Liu, Huasheng
+AU  - Deng, Haoran
+AU  - Li, Jin
+AU  - Yang, Sha
+AU  - Dong, Kui
+AU  - Zhao, Yuqi
+T2  - SIMULATION
+PY  - 2025
+VL  - 101
+IS  - 6
+SP  - 625
+EP  - 644
+PB  - SAGE Publications
+DO  - 10.1177/00375497241268740
+UR  - https://doi.org/10.1177/00375497241268740
+ER  - 
+
+TY  - JOUR
+TI  - A Proof for the Queuing Formula: L = λW
+AU  - Little, John D. C.
+T2  - Operations Research
+PY  - 1961
+VL  - 9
+IS  - 3
+SP  - 383
+EP  - 387
+PB  - Institute for Operations Research and the Management Sciences (INFORMS)
+DO  - 10.1287/opre.9.3.383
+UR  - https://doi.org/10.1287/opre.9.3.383
+ER  - 
+
+TY  - JOUR
+TI  - Individual Comparisons by Ranking Methods
+AU  - Wilcoxon, Frank
+T2  - Biometrics Bulletin
+PY  - 1945
+VL  - 1
+IS  - 6
+SP  - 80
+PB  - JSTOR
+DO  - 10.2307/3001968
+UR  - https://doi.org/10.2307/3001968
+ER  - 
+
+TY  - JOUR
+TI  - A practical tutorial on the use of nonparametric statistical tests as a methodology for comparing evolutionary and swarm intelligence algorithms
+AU  - Derrac, Joaquín
+AU  - García, Salvador
+AU  - Molina, Daniel
+AU  - Herrera, Francisco
+T2  - Swarm and Evolutionary Computation
+PY  - 2011
+VL  - 1
+IS  - 1
+SP  - 3
+EP  - 18
+PB  - Elsevier BV
+DO  - 10.1016/j.swevo.2011.02.002
+UR  - https://doi.org/10.1016/j.swevo.2011.02.002
+ER  - 
