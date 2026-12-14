@@ -88,6 +88,8 @@ class FastIntersectionSimulator:
         Runs the calibrated discrete-time stochastic queuing simulation with x = [g_N, g_E, g_S, g_W].
         """
         rng = random.Random(seed if seed is not None else 42)
+        rand_fn = rng.random
+        dt = self.dt
         g_map = {
             "NORTH": float(green_times[0]),
             "EAST":  float(green_times[1]),
@@ -97,92 +99,163 @@ class FastIntersectionSimulator:
 
         # Build effective discharge windows in cycle time [0, cycle_time) so sub-step changes
         # in green_times integrate smoothly without discrete dt staircase plateaus.
-        eff_windows = []
+        eff_windows = []  # (idx, w_start, w_end, rate_per_sec)
+        dir_to_idx = {"NORTH": 0, "EAST": 1, "SOUTH": 2, "WEST": 3}
         cursor = 0.0
+        eg_usable = min(self.end_gain_t, self.yellow_t)
+        headway = self.headway_s
         for arm in REAL_PHASE_ORDER:
             g_dur = g_map[arm]
             eff_start = cursor + self.startup_lost_t
-            eff_end = cursor + g_dur + min(self.end_gain_t, self.yellow_t)
+            eff_end = cursor + g_dur + eg_usable
             if eff_end > eff_start:
-                eff_windows.append((arm, eff_start, eff_end))
+                eff_windows.append((dir_to_idx[arm], eff_start, eff_end, LANES_COUNT[arm] / headway))
             cursor += g_dur + self.yellow_t + self.all_red_t
 
         cycle_time = cursor
-        effective_lost_time = 4.0 * max(0.0, self.yellow_t + self.all_red_t + self.startup_lost_t - min(self.end_gain_t, self.yellow_t))
+        effective_lost_time = 4.0 * max(0.0, self.yellow_t + self.all_red_t + self.startup_lost_t - eg_usable)
 
-        # Warm-up >= 1 full cycle or 60s to eliminate zero-initial-queue startup bias
         warmup_sec = max(cycle_time, 60.0)
         total_sim_sec = warmup_sec + self.horizon_sec
 
-        queues = {d: 0.0 for d in DIRECTIONS}
-        total_wait_time = {d: 0.0 for d in DIRECTIONS}
-        total_arrivals = {d: 0 for d in DIRECTIONS}
-        total_passed = {d: 0.0 for d in DIRECTIONS}
-        q_samples_total = []
-        q_samples_per_dir = {d: [] for d in DIRECTIONS}
+        # Precompute exact Poisson thinning thresholds per arm index 0..3: N, E, S, W
+        exp_q = []
+        exp_ltor = []
+        for d in DIRECTIONS:
+            rate = 1.0 / max(0.25, self.arrival_intervals[d])
+            lf = self.ltor_bypass[d]
+            exp_q.append(math.exp(-rate * (1.0 - lf) * dt))
+            exp_ltor.append(math.exp(-rate * lf * dt) if lf > 0.0 else 1.0)
 
-        arrival_rates = {
-            d: 1.0 / max(0.25, self.arrival_intervals[d]) for d in DIRECTIONS
-        }
+        eq0, eq1, eq2, eq3 = exp_q
+        el0, el1, el2, el3 = exp_ltor
 
-        n_steps = int(round(total_sim_sec / self.dt))
-        dt = self.dt
+        q0 = q1 = q2 = q3 = 0.0
+        w0 = w1 = w2 = w3 = 0.0
+        a0 = a1 = a2 = a3 = 0
+        p0 = p1 = p2 = p3 = 0.0
+        qs0 = qs1 = qs2 = qs3 = 0.0
+        max_q_tot = 0.0
+        n_rec = 0
+
+        n_steps = int(round(total_sim_sec / dt))
+        warmup_steps = int(round(warmup_sec / dt))
+
         for step_idx in range(n_steps):
-            t0 = step_idx * dt
-            recording = (t0 >= warmup_sec - 1e-9)
+            recording = (step_idx >= warmup_steps)
 
-            # 1. Genuine stochastic Poisson arrivals
-            for d in DIRECTIONS:
-                new_veh = _sample_poisson(arrival_rates[d] * dt, rng)
-                if recording:
-                    total_arrivals[d] += new_veh
-
-                ltor_f = self.ltor_bypass[d]
-                if ltor_f > 0.0 and new_veh > 0:
-                    bypassed = sum(1 for _ in range(new_veh) if rng.random() < ltor_f)
-                    queued_in = new_veh - bypassed
+            # 1. Exact Poisson arrivals (thinning queued vs LTOR bypass without inner loop)
+            for idx, eq_val, el_val in ((0, eq0, el0), (1, eq1, el1), (2, eq2, el2), (3, eq3, el3)):
+                k = 0
+                pr = 1.0
+                while True:
+                    pr *= rand_fn()
+                    if pr <= eq_val:
+                        break
+                    k += 1
+                byp = 0
+                if el_val < 1.0:
+                    pr2 = 1.0
+                    while True:
+                        pr2 *= rand_fn()
+                        if pr2 <= el_val:
+                            break
+                        byp += 1
+                if idx == 0:
+                    q0 += k
                     if recording:
-                        total_passed[d] += bypassed
+                        a0 += k + byp; p0 += byp
+                elif idx == 1:
+                    q1 += k
+                    if recording:
+                        a1 += k + byp; p1 += byp
+                elif idx == 2:
+                    q2 += k
+                    if recording:
+                        a2 += k + byp; p2 += byp
                 else:
-                    queued_in = new_veh
-
-                queues[d] += queued_in
+                    q3 += k
+                    if recording:
+                        a3 += k + byp; p3 += byp
 
             # 2. Continuous sub-step overlap saturation discharge
+            t0 = step_idx * dt
             c0 = t0 % cycle_time
             c1 = c0 + dt
-            segs = [(c0, c1)] if c1 <= cycle_time else [(c0, cycle_time), (0.0, c1 - cycle_time)]
-            for sa, sb in segs:
-                for arm, ws, we in eff_windows:
-                    ov = min(sb, we) - max(sa, ws)
+            if c1 <= cycle_time:
+                for arm_i, ws, we, cap_rate in eff_windows:
+                    ov = (c1 if c1 < we else we) - (c0 if c0 > ws else ws)
                     if ov > 0.0:
-                        discharge_cap = (LANES_COUNT[arm] * ov) / self.headway_s
-                        discharged = min(queues[arm], discharge_cap)
-                        queues[arm] -= discharged
-                        if recording:
-                            total_passed[arm] += discharged
+                        cap = cap_rate * ov
+                        if arm_i == 0:
+                            dis = q0 if q0 < cap else cap
+                            q0 -= dis
+                            if recording: p0 += dis
+                        elif arm_i == 1:
+                            dis = q1 if q1 < cap else cap
+                            q1 -= dis
+                            if recording: p1 += dis
+                        elif arm_i == 2:
+                            dis = q2 if q2 < cap else cap
+                            q2 -= dis
+                            if recording: p2 += dis
+                        else:
+                            dis = q3 if q3 < cap else cap
+                            q3 -= dis
+                            if recording: p3 += dis
+            else:
+                for sa, sb in ((c0, cycle_time), (0.0, c1 - cycle_time)):
+                    for arm_i, ws, we, cap_rate in eff_windows:
+                        hi = sb if sb < we else we
+                        lo = sa if sa > ws else ws
+                        ov = hi - lo
+                        if ov > 0.0:
+                            cap = cap_rate * ov
+                            if arm_i == 0:
+                                dis = q0 if q0 < cap else cap
+                                q0 -= dis
+                                if recording: p0 += dis
+                            elif arm_i == 1:
+                                dis = q1 if q1 < cap else cap
+                                q1 -= dis
+                                if recording: p1 += dis
+                            elif arm_i == 2:
+                                dis = q2 if q2 < cap else cap
+                                q2 -= dis
+                                if recording: p2 += dis
+                            else:
+                                dis = q3 if q3 < cap else cap
+                                q3 -= dis
+                                if recording: p3 += dis
 
             # 3. Accumulate waiting time & queue length strictly during post-warmup recording window
             if recording:
-                cur_tot_q = 0.0
-                for d in DIRECTIONS:
-                    q = queues[d]
-                    total_wait_time[d] += q * dt
-                    q_samples_per_dir[d].append(q)
-                    cur_tot_q += q
-                q_samples_total.append(cur_tot_q)
+                w0 += q0 * dt; w1 += q1 * dt; w2 += q2 * dt; w3 += q3 * dt
+                qs0 += q0; qs1 += q1; qs2 += q2; qs3 += q3
+                tot_q = q0 + q1 + q2 + q3
+                if tot_q > max_q_tot:
+                    max_q_tot = tot_q
+                n_rec += 1
 
-        sum_arr = sum(total_arrivals.values())
-        sum_pass = int(round(sum(total_passed.values())))
-        sum_wait = sum(total_wait_time.values())
+        queues = {"NORTH": q0, "EAST": q1, "SOUTH": q2, "WEST": q3}
+        total_wait_time = {"NORTH": w0, "EAST": w1, "SOUTH": w2, "WEST": w3}
+        total_arrivals = {"NORTH": a0, "EAST": a1, "SOUTH": a2, "WEST": a3}
+        total_passed = {"NORTH": p0, "EAST": p1, "SOUTH": p2, "WEST": p3}
+
+        sum_arr = a0 + a1 + a2 + a3
+        sum_pass = int(round(p0 + p1 + p2 + p3))
+        sum_wait = w0 + w1 + w2 + w3
 
         avg_wait_sec = sum_wait / max(1.0, float(sum_arr))
-        avg_queue_veh = sum(q_samples_total) / max(1.0, len(q_samples_total))
-        max_queue_veh = max(q_samples_total) if q_samples_total else 0.0
+        denom_rec = max(1.0, float(n_rec))
+        avg_queue_veh = (qs0 + qs1 + qs2 + qs3) / denom_rec
+        max_queue_veh = max_q_tot
 
         avg_q_dir = {
-            d: round(sum(q_samples_per_dir[d]) / max(1.0, len(q_samples_per_dir[d])), 2)
-            for d in DIRECTIONS
+            "NORTH": round(qs0 / denom_rec, 2),
+            "EAST":  round(qs1 / denom_rec, 2),
+            "SOUTH": round(qs2 / denom_rec, 2),
+            "WEST":  round(qs3 / denom_rec, 2),
         }
         avg_w_dir = {
             d: round(total_wait_time[d] / max(1.0, float(total_arrivals[d])), 2)

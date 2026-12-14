@@ -1,24 +1,25 @@
 """
 statistical_analysis.py
-Comprehensive Statistical and Graphical Analysis for Comparative & Hybrid Optimization:
-- Evaluates 300 runs across PSO, ABC, and Hybrid_PSO_ABC across 3 Complexity Levels
-- Computes Parametric (Mean, Std, Min, Max) & Non-Parametric (Median, IQR, Feasibility) metrics
-- Conducts Paired Wilcoxon Signed-Rank Tests (p-values) and Cohen's d Effect Sizes
-- Generates 5 Publication-Quality Figures (300 DPI, IEEE Academic Standards):
-  1. fig1_convergence_curves.png (Mean trajectory with shaded std band)
-  2. fig2_boxplot_complexities.png (Grouped boxplot across Easy, Medium, Hard)
-  3. fig3_ablation_comparison.png (Ablation study: Hybrid vs Hybrid without Scout)
-  4. fig4_radar_tradeoffs.png (5-dimension normalized radar chart)
-  5. fig5_domain_metrics_barchart.png (Real-world traffic delay & queue metrics)
+Comprehensive Inferential, Omnibus, Post-Hoc, Effect-Size, and Graphical Analysis Suite:
+  - Evaluates all iterative methods (PSO, ABC, Hybrid_PSO_ABC, DE, GA, RandomSearch),
+    both unconfounded ablations (Hybrid_NoScout, Hybrid_NoBee on Medium & Hard), and
+    baselines (Webster_Optimal, CurrentPractice_RealExisting, Static25s)
+  - Analyzes BOTH In-Sample Training J (900s CRN) AND Strict Out-of-Sample 100-Seed Mean J_OOS (275s)
+  - Computes:
+      * Friedman Chi-Square + Iman-Davenport F-test + Average Friedman Ranks + Holm post-hoc
+      * Paired Wilcoxon Signed-Rank W, exact non-tie count n_nz, Win/Tie/Loss, Holm-adjusted p
+      * Paired Cohen's d_z = mean(diff) / sd(diff) AND Hodges-Lehmann shift with 95% bootstrap CI
+      * Brown-Forsythe (median-centered Levene) equality-of-variance test
 """
 
 import os
-import sys
 import json
 import csv
 import math
 import numpy as np
 import scipy.stats as stats
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -29,536 +30,442 @@ os.makedirs(FIGURES_DIR, exist_ok=True)
 COMP_CSV = os.path.join(RESULTS_DIR, "comparative_experiments.csv")
 CONV_JSON = os.path.join(RESULTS_DIR, "comparative_convergence.json")
 STATS_JSON = os.path.join(RESULTS_DIR, "statistical_summary.json")
+OMNIBUS_JSON = os.path.join(RESULTS_DIR, "friedman_omnibus.json")
 WILCOX_JSON = os.path.join(RESULTS_DIR, "wilcoxon_tests.json")
 SUMMARY_MD = os.path.join(RESULTS_DIR, "statistical_summary.md")
 
-# IEEE Publication Color Palette
-COLOR_PSO = "#2563EB"       # Royal Blue
-COLOR_ABC = "#D97706"       # Amber / Orange
-COLOR_HYBRID = "#059669"    # Emerald Green
-COLOR_ABLATION = "#DC2626"  # Crimson Red
-COLOR_CP = "#475569"        # Slate Gray
+COLOR_PSO = "#2563EB"
+COLOR_ABC = "#D97706"
+COLOR_HYBRID = "#059669"
+COLOR_DE = "#7C3AED"
+COLOR_GA = "#0891B2"
+COLOR_RS = "#94A3B8"
+COLOR_ABL = "#DC2626"
+COLOR_WEB = "#0F172A"
+COLOR_CP = "#475569"
 
 
 def load_experiment_data():
-    """Loads CSV rows and convergence JSON."""
     rows = []
     with open(COMP_CSV, "r", encoding="utf-8") as f:
-        reader = csv.DictReader(f)
-        for r in reader:
+        for r in csv.DictReader(f):
             parsed = {
                 "run_id": r["run_id"],
                 "method": r["method"],
                 "complexity": r["complexity"],
                 "seed": int(r["seed"]),
+                "train_eval_seed": int(r["train_eval_seed"]),
                 "evaluations": int(r["evaluations"]),
                 "runtime_sec": float(r["runtime_sec"]),
                 "is_feasible": r["is_feasible"].lower() in ("true", "1"),
-                "best_cost": float(r["best_cost"]) if r["best_cost"] else None,
-                "g_north": float(r["g_north"]) if r["g_north"] else None,
-                "g_east": float(r["g_east"]) if r["g_east"] else None,
-                "g_south": float(r["g_south"]) if r["g_south"] else None,
-                "g_west": float(r["g_west"]) if r["g_west"] else None,
-                "cycle_time": float(r["cycle_time"]) if r["cycle_time"] else None,
-                "avg_wait_sec": float(r["avg_wait_sec"]) if r["avg_wait_sec"] else None,
-                "avg_queue_veh": float(r["avg_queue_veh"]) if r["avg_queue_veh"] else None,
-                "penalty": float(r["penalty"]) if r["penalty"] else 0.0,
-                "scout_activations": int(r["scout_activations"]) if r["scout_activations"] else 0,
-                "bee_improvements": int(r["bee_improvements"]) if r["bee_improvements"] else 0
+                "best_cost": float(r["best_cost"]),
+                "g_north": float(r["g_north"]),
+                "g_east": float(r["g_east"]),
+                "g_south": float(r["g_south"]),
+                "g_west": float(r["g_west"]),
+                "cycle_time": float(r["cycle_time"]),
+                "avg_wait_sec": float(r["avg_wait_sec"]),
+                "max_arm_wait_sec": float(r["max_arm_wait_sec"]),
+                "avg_queue_veh": float(r["avg_queue_veh"]),
+                "max_queue_veh": float(r["max_queue_veh"]),
+                "penalty": float(r["penalty"]),
+                "oos_mean_J": float(r["oos_mean_J"]),
+                "oos_sd_J": float(r["oos_sd_J"]),
+                "oos_median_J": float(r["oos_median_J"]),
+                "oos_iqr_J": float(r["oos_iqr_J"]),
+                "oos_mean_W": float(r["oos_mean_W"]),
+                "oos_mean_max_arm_W": float(r["oos_mean_max_arm_W"]),
+                "oos_mean_Q": float(r["oos_mean_Q"]),
+                "oos_mean_Q_peak": float(r["oos_mean_Q_peak"]),
+                "scout_activations": int(r["scout_activations"]),
+                "bee_improvements": int(r["bee_improvements"]),
             }
             rows.append(parsed)
-
     with open(CONV_JSON, "r", encoding="utf-8") as f:
         conv_hist = json.load(f)
-
     return rows, conv_hist
 
 
+def _vec_stats(vals):
+    arr = np.asarray(vals, dtype=float)
+    q25, q75 = float(np.percentile(arr, 25)), float(np.percentile(arr, 75))
+    return {
+        "mean": round(float(np.mean(arr)), 4),
+        "std": round(float(np.std(arr, ddof=1)) if len(arr) > 1 else 0.0, 4),
+        "median": round(float(np.median(arr)), 4),
+        "q25": round(q25, 4),
+        "q75": round(q75, 4),
+        "iqr": round(q75 - q25, 4),
+        "min": round(float(np.min(arr)), 4),
+        "max": round(float(np.max(arr)), 4),
+    }
+
+
 def compute_group_statistics(rows: list) -> dict:
-    """Computes descriptive statistics for each (method, complexity) group."""
     groups = {}
     for r in rows:
-        key = f"{r['method']}_{r['complexity']}"
-        groups.setdefault(key, []).append(r)
+        groups.setdefault(f"{r['method']}_{r['complexity']}", []).append(r)
 
-    stats_summary = {}
-
+    out = {}
     for key, items in groups.items():
-        costs = [it["best_cost"] for it in items if it["best_cost"] is not None]
-        waits = [it["avg_wait_sec"] for it in items if it["avg_wait_sec"] is not None]
-        queues = [it["avg_queue_veh"] for it in items if it["avg_queue_veh"] is not None]
-        cycles = [it["cycle_time"] for it in items if it["cycle_time"] is not None]
-        runtimes = [it["runtime_sec"] for it in items]
-        scouts = [it["scout_activations"] for it in items]
-        bee_imps = [it["bee_improvements"] for it in items]
-        feas_count = sum(1 for it in items if it["is_feasible"])
-
         n = len(items)
-        feas_pct = round((feas_count / n) * 100.0, 1)
-
-        if costs:
-            mean_c = float(np.mean(costs))
-            std_c = float(np.std(costs, ddof=1)) if len(costs) > 1 else 0.0
-            med_c = float(np.median(costs))
-            q25_c = float(np.percentile(costs, 25))
-            q75_c = float(np.percentile(costs, 75))
-            iqr_c = round(q75_c - q25_c, 4)
-            min_c = float(np.min(costs))
-            max_c = float(np.max(costs))
-        else:
-            mean_c = std_c = med_c = q25_c = q75_c = iqr_c = min_c = max_c = None
-
-        stats_summary[key] = {
+        feas_pct = round(sum(1 for it in items if it["is_feasible"]) / n * 100.0, 1)
+        tr_s = _vec_stats([it["best_cost"] for it in items])
+        oos_s = _vec_stats([it["oos_mean_J"] for it in items])
+        out[key] = {
             "group_key": key,
             "method": items[0]["method"],
             "complexity": items[0]["complexity"],
             "sample_size": n,
             "feasibility_rate_pct": feas_pct,
-            "mean_cost": round(mean_c, 4) if mean_c is not None else None,
-            "std_cost": round(std_c, 4) if std_c is not None else None,
-            "median_cost": round(med_c, 4) if med_c is not None else None,
-            "q25_cost": round(q25_c, 4) if q25_c is not None else None,
-            "q75_cost": round(q75_c, 4) if q75_c is not None else None,
-            "iqr_cost": iqr_c,
-            "min_cost": round(min_c, 4) if min_c is not None else None,
-            "max_cost": round(max_c, 4) if max_c is not None else None,
-            "mean_wait_sec": round(float(np.mean(waits)), 2) if waits else None,
-            "mean_queue_veh": round(float(np.mean(queues)), 2) if queues else None,
-            "mean_cycle_sec": round(float(np.mean(cycles)), 1) if cycles else None,
-            "mean_runtime_sec": round(float(np.mean(runtimes)), 3),
-            "mean_scout_activations": round(float(np.mean(scouts)), 1),
-            "mean_bee_improvements": round(float(np.mean(bee_imps)), 1)
+            # Primary out-of-sample (100 unseen seeds) distribution
+            "oos_mean_cost": oos_s["mean"],
+            "oos_std_cost": oos_s["std"],
+            "oos_median_cost": oos_s["median"],
+            "oos_iqr_cost": oos_s["iqr"],
+            "oos_min_cost": oos_s["min"],
+            "oos_max_cost": oos_s["max"],
+            "oos_mean_wait_sec": round(float(np.mean([it["oos_mean_W"] for it in items])), 3),
+            "oos_mean_max_arm_wait_sec": round(float(np.mean([it["oos_mean_max_arm_W"] for it in items])), 3),
+            "oos_mean_queue_veh": round(float(np.mean([it["oos_mean_Q"] for it in items])), 3),
+            "oos_mean_peak_queue_veh": round(float(np.mean([it["oos_mean_Q_peak"] for it in items])), 2),
+            # Training objective distribution (900s CRN)
+            "mean_cost": tr_s["mean"],
+            "std_cost": tr_s["std"],
+            "median_cost": tr_s["median"],
+            "iqr_cost": tr_s["iqr"],
+            "min_cost": tr_s["min"],
+            "max_cost": tr_s["max"],
+            "mean_wait_sec": round(float(np.mean([it["avg_wait_sec"] for it in items])), 3),
+            "mean_max_arm_wait_sec": round(float(np.mean([it["max_arm_wait_sec"] for it in items])), 3),
+            "mean_queue_veh": round(float(np.mean([it["avg_queue_veh"] for it in items])), 3),
+            "mean_cycle_sec": round(float(np.mean([it["cycle_time"] for it in items])), 2),
+            "mean_g_north": round(float(np.mean([it["g_north"] for it in items])), 2),
+            "mean_g_east": round(float(np.mean([it["g_east"] for it in items])), 2),
+            "mean_g_south": round(float(np.mean([it["g_south"] for it in items])), 2),
+            "mean_g_west": round(float(np.mean([it["g_west"] for it in items])), 2),
+            "mean_runtime_sec": round(float(np.mean([it["runtime_sec"] for it in items])), 3),
+            "mean_scout_activations": round(float(np.mean([it["scout_activations"] for it in items])), 1),
+            "mean_bee_improvements": round(float(np.mean([it["bee_improvements"] for it in items])), 1),
         }
-
-    return stats_summary
-
-
-def compute_wilcoxon_tests(rows: list) -> list:
-    """Computes paired Wilcoxon signed-rank tests and Cohen's d effect sizes."""
-    # Build dictionary (method, complexity, seed) -> best_cost
-    lookup = {}
-    for r in rows:
-        lookup[(r["method"], r["complexity"], r["seed"])] = r["best_cost"]
-
-    test_pairs = [
-        # Easy
-        ("easy", "Hybrid_PSO_ABC", "PSO", "Hybrid vs PSO (Easy)"),
-        ("easy", "Hybrid_PSO_ABC", "ABC", "Hybrid vs ABC (Easy)"),
-        # Medium
-        ("medium", "Hybrid_PSO_ABC", "PSO", "Hybrid vs PSO (Medium)"),
-        ("medium", "Hybrid_PSO_ABC", "ABC", "Hybrid vs ABC (Medium)"),
-        ("medium", "Hybrid_PSO_ABC", "Hybrid_NoScout_Ablation", "Hybrid vs Ablation_NoScout (Medium)"),
-        # Hard
-        ("hard", "Hybrid_PSO_ABC", "PSO", "Hybrid vs PSO (Hard)"),
-        ("hard", "Hybrid_PSO_ABC", "ABC", "Hybrid vs ABC (Hard)"),
-    ]
-
-    SEEDS = list(range(1, 31))
-    test_results = []
-
-    for comp, m1, m2, label in test_pairs:
-        arr1 = [lookup.get((m1, comp, s)) for s in SEEDS if lookup.get((m1, comp, s)) is not None]
-        arr2 = [lookup.get((m2, comp, s)) for s in SEEDS if lookup.get((m2, comp, s)) is not None]
-
-        if len(arr1) == len(arr2) and len(arr1) >= 10:
-            diffs = np.array(arr1) - np.array(arr2)
-
-            # Check if all differences are zero
-            if np.all(diffs == 0):
-                w_stat, p_val = 0.0, 1.0
-            else:
-                try:
-                    res_w = stats.wilcoxon(arr1, arr2, alternative="two-sided")
-                    w_stat = float(res_w.statistic)
-                    p_val = float(res_w.pvalue)
-                except Exception as e:
-                    w_stat, p_val = None, None
-
-            # Cohen's d effect size
-            s1 = np.std(arr1, ddof=1)
-            s2 = np.std(arr2, ddof=1)
-            s_pooled = math.sqrt((s1**2 + s2**2) / 2.0)
-            if s_pooled > 1e-9:
-                cohen_d = (np.mean(arr1) - np.mean(arr2)) / s_pooled
-            else:
-                cohen_d = 0.0
-
-            # Sign interpretation: negative cohen_d means m1 has lower cost (better)
-            if p_val is not None:
-                if p_val < 0.001:
-                    sig_str = "*** (p < 0.001)"
-                elif p_val < 0.01:
-                    sig_str = "** (p < 0.01)"
-                elif p_val < 0.05:
-                    sig_str = "* (p < 0.05)"
-                else:
-                    sig_str = "ns (p >= 0.05)"
-            else:
-                sig_str = "N/A"
-
-            test_results.append({
-                "comparison": label,
-                "complexity": comp,
-                "method_1": m1,
-                "method_2": m2,
-                "sample_size": len(arr1),
-                "mean_1": round(float(np.mean(arr1)), 4),
-                "mean_2": round(float(np.mean(arr2)), 4),
-                "median_1": round(float(np.median(arr1)), 4),
-                "median_2": round(float(np.median(arr2)), 4),
-                "wilcoxon_stat": round(w_stat, 2) if w_stat is not None else None,
-                "p_value": round(p_val, 6) if p_val is not None else None,
-                "significance": sig_str,
-                "cohens_d": round(cohen_d, 4),
-                "effect_size_magnitude": "Large" if abs(cohen_d) >= 0.8 else ("Medium" if abs(cohen_d) >= 0.5 else ("Small" if abs(cohen_d) >= 0.2 else "Negligible"))
-            })
-
-    return test_results
-
-
-def plot_figure_1_convergence(conv_hist: dict, stats_dict: dict):
-    """Figure 1: Mean convergence curves with shaded ±1 std ribbon on Medium complexity (Real Pagi 11:00)."""
-    print("[*] Generating Figure 1: Convergence Curves (Medium - Real Pagi 11:00)...")
-    methods = [("PSO", COLOR_PSO, "PSO"),
-               ("ABC", COLOR_ABC, "ABC"),
-               ("Hybrid_PSO_ABC", COLOR_HYBRID, "Hybrid PSO-ABC")]
-
-    eval_grid = np.linspace(30, 3000, 100)
-
-    plt.figure(figsize=(8.8, 5.2), dpi=300)
-    y_min_all, y_max_all = 1e9, -1e9
-
-    for meth, color, lbl in methods:
-        interpolated_runs = []
-        for s in range(1, 31):
-            key = f"{meth}_medium_seed_{s}"
-            if key in conv_hist:
-                evals = conv_hist[key]["evals"]
-                costs = conv_hist[key]["costs"]
-                if len(evals) >= 2:
-                    y_interp = np.interp(eval_grid, evals, costs)
-                    interpolated_runs.append(y_interp)
-
-        if interpolated_runs:
-            mat = np.array(interpolated_runs)
-            mean_curve = np.mean(mat, axis=0)
-            std_curve = np.std(mat, axis=0)
-            y_min_all = min(y_min_all, float(np.min(mean_curve - std_curve)))
-            y_max_all = max(y_max_all, float(np.max(mean_curve + std_curve)))
-
-            plt.plot(eval_grid, mean_curve, label=lbl, color=color, linewidth=2.4)
-            plt.fill_between(eval_grid, mean_curve - std_curve, mean_curve + std_curve, color=color, alpha=0.18)
-
-    # Reference baseline line: Real Existing Drone Signal Plan (C = 115.1s)
-    cp_cost = stats_dict.get("CurrentPractice_RealExisting_medium", {}).get("mean_cost")
-    if cp_cost is not None:
-        plt.axhline(y=cp_cost, color=COLOR_CP, linestyle="--", linewidth=1.6,
-                    label=f"Real Existing Controller (C=115.1s, Cost: {cp_cost:.2f})")
-        y_max_all = max(y_max_all, cp_cost)
-
-    plt.title("Convergence Trajectories on Medium Complexity (Real Drone Pagi 11:00, 30 Runs)\nMean Objective Cost J(x) ± 1 Standard Deviation", fontsize=11, fontweight="bold", pad=12)
-    plt.xlabel("Number of Objective Function Evaluations", fontsize=10, fontweight="bold")
-    plt.ylabel("Objective Cost J(x) [Lower is Better]", fontsize=10, fontweight="bold")
-    plt.xlim(0, 3000)
-    plt.ylim(max(0.0, y_min_all - 5.0), y_max_all + 8.0)
-    plt.grid(True, linestyle=":", alpha=0.6)
-    plt.legend(fontsize=9, loc="upper right", framealpha=0.95)
-    plt.tight_layout()
-
-    out_file = os.path.join(FIGURES_DIR, "fig1_convergence_curves.png")
-    plt.savefig(out_file)
-    plt.close()
-    print(f"  -> Saved {out_file}")
-
-
-def plot_figure_2_boxplots(rows: list):
-    """Figure 2: Grouped boxplots comparing Best Cost across Easy, Medium, Hard."""
-    print("[*] Generating Figure 2: Boxplots across Complexities...")
-    complexities = ["easy", "medium", "hard"]
-    methods = ["PSO", "ABC", "Hybrid_PSO_ABC"]
-    colors = [COLOR_PSO, COLOR_ABC, COLOR_HYBRID]
-    labels = ["PSO", "ABC", "Hybrid PSO-ABC"]
-
-    data_by_comp = {comp: {} for comp in complexities}
-    for r in rows:
-        if r["method"] in methods and r["complexity"] in complexities and r["best_cost"] is not None:
-            data_by_comp[r["complexity"]].setdefault(r["method"], []).append(r["best_cost"])
-
-    fig, ax = plt.subplots(figsize=(9.2, 5.5), dpi=300)
-
-    pos_base = [1, 2, 3]
-    offsets = [-0.25, 0.0, 0.25]
-    box_width = 0.20
-
-    for idx, (meth, col, lbl) in enumerate(zip(methods, colors, labels)):
-        box_data = [data_by_comp[c].get(meth, []) for c in complexities]
-        positions = [p + offsets[idx] for p in pos_base]
-        bp = ax.boxplot(box_data, positions=positions, widths=box_width, patch_artist=True,
-                        showmeans=True, meanline=True,
-                        boxprops=dict(facecolor=col, color=col, alpha=0.65),
-                        medianprops=dict(color="black", linewidth=1.8),
-                        meanprops=dict(color="red", linestyle="--", linewidth=1.5),
-                        whiskerprops=dict(color=col, linewidth=1.3),
-                        capprops=dict(color=col, linewidth=1.3),
-                        flierprops=dict(marker='o', markersize=4, markerfacecolor=col, alpha=0.6))
-        # Dummy plot for legend
-        ax.plot([], [], color=col, linewidth=3, label=lbl)
-
-    ax.plot([], [], color="black", linewidth=1.8, label="Median")
-    ax.plot([], [], color="red", linestyle="--", linewidth=1.5, label="Mean")
-
-    ax.set_xticks(pos_base)
-    ax.set_xticklabels(["Easy\n(Siang 12:00 Real)", "Medium\n(Pagi 11:00 Real)", "Hard\n(Sore 17:00 Proj. + C ≤ 120s)"], fontsize=9.5, fontweight="bold")
-    ax.set_ylabel("Best Objective Cost J(x) [Lower is Better]", fontsize=10, fontweight="bold")
-    ax.set_title("Performance Distribution Across 3 Problem Complexity Levels\n(30 Independent Runs per Configuration, Budget: 3,000 Evaluations)", fontsize=11, fontweight="bold", pad=12)
-    ax.grid(axis="y", linestyle=":", alpha=0.6)
-    ax.legend(fontsize=9, loc="upper left", framealpha=0.95)
-    plt.tight_layout()
-
-    out_file = os.path.join(FIGURES_DIR, "fig2_boxplot_complexities.png")
-    plt.savefig(out_file)
-    plt.close()
-    print(f"  -> Saved {out_file}")
-
-
-def plot_figure_3_ablation(rows: list, conv_hist: dict):
-    """Figure 3: Ablation study showing contribution of Scout Diversity Reset on Medium complexity."""
-    print("[*] Generating Figure 3: Ablation Study Comparison...")
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.8), dpi=300)
-
-    # Subplot 1: Boxplot Hybrid vs Ablation
-    hybrid_costs = [r["best_cost"] for r in rows if r["method"] == "Hybrid_PSO_ABC" and r["complexity"] == "medium"]
-    ablation_costs = [r["best_cost"] for r in rows if r["method"] == "Hybrid_NoScout_Ablation" and r["complexity"] == "medium"]
-
-    bp = ax1.boxplot([hybrid_costs, ablation_costs], widths=0.45, patch_artist=True,
-                     showmeans=True, meanline=True,
-                     labels=["Hybrid PSO-ABC\n(Complete)", "Ablation\n(No Scout Reset)"])
-    colors = [COLOR_HYBRID, COLOR_ABLATION]
-    for patch, col in zip(bp['boxes'], colors):
-        patch.set_facecolor(col)
-        patch.set_alpha(0.65)
-        patch.set_edgecolor(col)
-    for median in bp['medians']:
-        median.set(color="black", linewidth=2.0)
-    for mean in bp['means']:
-        mean.set(color="blue", linestyle="--", linewidth=1.6)
-
-    ax1.set_ylabel("Best Objective Cost J(x)", fontsize=10, fontweight="bold")
-    ax1.set_title("Ablation Study: Distribution\n(Medium Complexity, 30 Runs)", fontsize=10, fontweight="bold")
-    ax1.grid(axis="y", linestyle=":", alpha=0.6)
-
-    # Subplot 2: Convergence comparison
-    eval_grid = np.linspace(30, 3000, 100)
-    for meth, col, lbl in [("Hybrid_PSO_ABC", COLOR_HYBRID, "Hybrid (With Scout Reset)"),
-                           ("Hybrid_NoScout_Ablation", COLOR_ABLATION, "Ablation (No Scout Reset)")]:
-        mat = []
-        for s in range(1, 31):
-            key = f"{meth}_medium_seed_{s}"
-            if key in conv_hist:
-                evals = conv_hist[key]["evals"]
-                costs = conv_hist[key]["costs"]
-                if len(evals) >= 2:
-                    mat.append(np.interp(eval_grid, evals, costs))
-        if mat:
-            mean_y = np.mean(mat, axis=0)
-            std_y = np.std(mat, axis=0)
-            ax2.plot(eval_grid, mean_y, color=col, linewidth=2.2, label=lbl)
-            ax2.fill_between(eval_grid, mean_y - std_y, mean_y + std_y, color=col, alpha=0.15)
-
-    ax2.set_xlabel("Evaluations", fontsize=10, fontweight="bold")
-    ax2.set_ylabel("Mean Cost J(x) ± Std", fontsize=10, fontweight="bold")
-    ax2.set_title("Ablation Trajectory: Premature Convergence vs Diversity", fontsize=10, fontweight="bold")
-    ax2.set_xlim(0, 3000)
-    ax2.grid(True, linestyle=":", alpha=0.6)
-    ax2.legend(fontsize=8.5, loc="upper right")
-
-    plt.tight_layout()
-    out_file = os.path.join(FIGURES_DIR, "fig3_ablation_comparison.png")
-    plt.savefig(out_file)
-    plt.close()
-    print(f"  -> Saved {out_file}")
-
-
-def plot_figure_4_radar_tradeoffs(stats_dict: dict):
-    """Figure 4: 5-dimension normalized radar chart comparing PSO, ABC, and Hybrid on Medium complexity."""
-    print("[*] Generating Figure 4: Multi-Criteria Radar Chart...")
-    categories = [
-        "Solution Quality\n(1 / Median Cost)",
-        "Convergence Speed\n(1 / Mean Wait)",
-        "Search Stability\n(1 / Std Dev)",
-        "Feasibility Rate\n(%)",
-        "Computational Speed\n(1 / Runtime)"
-    ]
-    N = len(categories)
-
-    # Medium complexity items
-    pso = stats_dict["PSO_medium"]
-    abc = stats_dict["ABC_medium"]
-    hyb = stats_dict["Hybrid_PSO_ABC_medium"]
-
-    # Raw metrics
-    raw_pso = [1.0 / pso["median_cost"], 1.0 / pso["mean_wait_sec"], 1.0 / max(0.01, pso["std_cost"]), pso["feasibility_rate_pct"], 1.0 / pso["mean_runtime_sec"]]
-    raw_abc = [1.0 / abc["median_cost"], 1.0 / abc["mean_wait_sec"], 1.0 / max(0.01, abc["std_cost"]), abc["feasibility_rate_pct"], 1.0 / abc["mean_runtime_sec"]]
-    raw_hyb = [1.0 / hyb["median_cost"], 1.0 / hyb["mean_wait_sec"], 1.0 / max(0.01, hyb["std_cost"]), hyb["feasibility_rate_pct"], 1.0 / hyb["mean_runtime_sec"]]
-
-    # Normalize each dimension to [0.3, 1.0] for radar visibility
-    norm_pso, norm_abc, norm_hyb = [], [], []
-    for dim_idx in range(N):
-        vals = [raw_pso[dim_idx], raw_abc[dim_idx], raw_hyb[dim_idx]]
-        min_v, max_v = min(vals), max(vals)
-        span = max_v - min_v if max_v != min_v else 1.0
-        norm_pso.append(0.3 + 0.7 * (raw_pso[dim_idx] - min_v) / span)
-        norm_abc.append(0.3 + 0.7 * (raw_abc[dim_idx] - min_v) / span)
-        norm_hyb.append(0.3 + 0.7 * (raw_hyb[dim_idx] - min_v) / span)
-
-    angles = [n / float(N) * 2 * math.pi for n in range(N)]
-    angles += angles[:1]
-    norm_pso += norm_pso[:1]
-    norm_abc += norm_abc[:1]
-    norm_hyb += norm_hyb[:1]
-
-    fig, ax = plt.subplots(figsize=(7.5, 6.5), subplot_kw=dict(polar=True), dpi=300)
-
-    plt.xticks(angles[:-1], categories, fontsize=9.5, fontweight="bold")
-    ax.set_rlabel_position(30)
-    plt.yticks([0.4, 0.6, 0.8, 1.0], ["0.4", "0.6", "0.8", "1.0 (Best)"], color="grey", size=7.5)
-    plt.ylim(0.2, 1.05)
-
-    ax.plot(angles, norm_pso, linewidth=2.2, color=COLOR_PSO, label="PSO")
-    ax.fill(angles, norm_pso, color=COLOR_PSO, alpha=0.15)
-
-    ax.plot(angles, norm_abc, linewidth=2.2, color=COLOR_ABC, label="ABC")
-    ax.fill(angles, norm_abc, color=COLOR_ABC, alpha=0.15)
-
-    ax.plot(angles, norm_hyb, linewidth=2.4, color=COLOR_HYBRID, label="Hybrid PSO-ABC")
-    ax.fill(angles, norm_hyb, color=COLOR_HYBRID, alpha=0.22)
-
-    plt.title("Multi-Criteria Optimization Trade-Off Radar Analysis\n(Normalized Performance Dimensions on Medium Complexity)", fontsize=11, fontweight="bold", pad=20)
-    plt.legend(loc="upper right", bbox_to_anchor=(1.25, 1.1), fontsize=9.5)
-    plt.tight_layout()
-
-    out_file = os.path.join(FIGURES_DIR, "fig4_radar_tradeoffs.png")
-    plt.savefig(out_file)
-    plt.close()
-    print(f"  -> Saved {out_file}")
-
-
-def plot_figure_5_domain_metrics(stats_dict: dict):
-    """Figure 5: Real-world delay (seconds) and queue length (vehicles) bar chart vs Real Existing Controller."""
-    print("[*] Generating Figure 5: Domain Traffic Metrics...")
-    complexities = ["easy", "medium", "hard"]
-    comp_labels = ["Easy\n(Siang 12:00 Real)", "Medium\n(Pagi 11:00 Real)", "Hard\n(Sore 17:00 Proj.+C≤120s)"]
-    methods = ["CurrentPractice_RealExisting", "PSO", "ABC", "Hybrid_PSO_ABC"]
-    mlabs = ["Eksisting Riil (115.1s)", "PSO", "ABC", "Hybrid PSO-ABC"]
-    colors = [COLOR_CP, COLOR_PSO, COLOR_ABC, COLOR_HYBRID]
-
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 5.0), dpi=300)
-
-    x = np.arange(len(complexities))
-    width = 0.20
-
-    for idx, (m, ml, col) in enumerate(zip(methods, mlabs, colors)):
-        wait_vals = [stats_dict[f"{m}_{c}"]["mean_wait_sec"] for c in complexities]
-        queue_vals = [stats_dict[f"{m}_{c}"]["mean_queue_veh"] for c in complexities]
-
-        offset = (idx - 1.5) * width
-        rects1 = ax1.bar(x + offset, wait_vals, width, label=ml, color=col, alpha=0.82, edgecolor="black", linewidth=0.5)
-        rects2 = ax2.bar(x + offset, queue_vals, width, label=ml, color=col, alpha=0.82, edgecolor="black", linewidth=0.5)
-
-        for r in rects1:
-            h = r.get_height()
-            ax1.text(r.get_x() + r.get_width()/2, h + 0.4, f"{h:.1f}s", ha="center", va="bottom", fontsize=7, fontweight="bold")
-        for r in rects2:
-            h = r.get_height()
-            ax2.text(r.get_x() + r.get_width()/2, h + 0.4, f"{h:.1f}", ha="center", va="bottom", fontsize=7, fontweight="bold")
-
-    ax1.set_ylabel("Rata-rata Tundaan per Kendaraan (detik)", fontsize=9.5, fontweight="bold")
-    ax1.set_title("(a) Perbandingan Waktu Tunggu W_avg (Data Drone Riil)", fontsize=10.5, fontweight="bold")
-    ax1.set_xticks(x)
-    ax1.set_xticklabels(comp_labels, fontsize=8.5)
-    ax1.grid(axis="y", linestyle=":", alpha=0.6)
-    ax1.legend(fontsize=8)
-
-    ax2.set_ylabel("Rata-rata Panjang Antrean Simpang (kendaraan)", fontsize=9.5, fontweight="bold")
-    ax2.set_title("(b) Perbandingan Antrean Q_avg (Data Drone Riil)", fontsize=10.5, fontweight="bold")
-    ax2.set_xticks(x)
-    ax2.set_xticklabels(comp_labels, fontsize=8.5)
-    ax2.grid(axis="y", linestyle=":", alpha=0.6)
-    ax2.legend(fontsize=8)
-
-    plt.tight_layout()
-    out_file = os.path.join(FIGURES_DIR, "fig5_domain_metrics_barchart.png")
-    plt.savefig(out_file)
-    plt.close()
-    print(f"  -> Saved {out_file}")
-
-
-def generate_markdown_summary_report(stats_dict: dict, wilcoxon_tests: list):
-    """Generates formatted Markdown summary tables."""
-    lines = []
-    lines.append("# STATISTICAL ANALYSIS REPORT: COMPARATIVE & HYBRID OPTIMIZATION (PSO vs ABC vs HYBRID PSO-ABC)\n")
-    lines.append("## 1. Descriptive Statistics per Method and Complexity (30 Independent Runs, Budget: 3,000 Evaluations)\n")
-    lines.append("| Method | Complexity | Feas (%) | Mean Cost ± Std | Median Cost | IQR | Min Cost | Max Cost | Delay W (s) | Queue Q (veh) | Runtime (s) |")
-    lines.append("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
-
-    for key, s in stats_dict.items():
-        if s["method"] == "CurrentPractice_Static25s":
+    return out
+
+
+def compute_friedman_omnibus(rows: list, metric_key: str = "oos_mean_J") -> dict:
+    """
+    Runs Friedman test + Iman-Davenport F-correction + Holm post-hoc step-down across
+    the 6 iterative algorithms (Hybrid_PSO_ABC, PSO, ABC, DE, GA, RandomSearch).
+    """
+    methods = ["Hybrid_PSO_ABC", "PSO", "ABC", "DE", "GA", "RandomSearch"]
+    lookup = {(r["method"], r["complexity"], r["seed"]): r[metric_key] for r in rows}
+    seeds = list(range(1, 31))
+    out = {}
+
+    for comp in ["easy", "medium", "hard"]:
+        mat = np.array([[lookup[(m, comp, s)] for m in methods] for s in seeds], dtype=float)
+        n, k = mat.shape
+        # Compute average ranks per block (1 = lowest/best cost)
+        ranks = np.array([stats.rankdata(row) for row in mat])
+        mean_ranks = {m: round(float(np.mean(ranks[:, i])), 3) for i, m in enumerate(methods)}
+
+        # Friedman chi-square with ties
+        chi2_f, p_f = stats.friedmanchisquare(*[mat[:, i] for i in range(k)])
+        # Iman-Davenport F-statistic distributed F(k-1, (k-1)*(n-1))
+        denom = max(1e-9, n * (k - 1) - float(chi2_f))
+        f_id = ((n - 1) * float(chi2_f)) / denom
+        p_id = float(1.0 - stats.f.cdf(f_id, k - 1, (k - 1) * (n - 1)))
+
+        # Holm post-hoc vs best-ranked control method using normal rank z-test (Derrac et al. 2011)
+        ctrl_m = min(mean_ranks, key=mean_ranks.get)
+        se = math.sqrt(k * (k + 1) / (6.0 * n))
+        raw_post = []
+        for m in methods:
+            if m == ctrl_m:
+                continue
+            z = abs(mean_ranks[m] - mean_ranks[ctrl_m]) / se
+            p_raw = float(2.0 * (1.0 - stats.norm.cdf(z)))
+            raw_post.append({"method_vs_control": m, "control": ctrl_m, "rank_diff": round(mean_ranks[m] - mean_ranks[ctrl_m], 3), "z": round(z, 3), "p_raw": p_raw})
+        raw_post.sort(key=lambda d: d["p_raw"])
+        m_cmp = len(raw_post)
+        prev_adj = 0.0
+        for idx, item in enumerate(raw_post):
+            adj = min(1.0, max(prev_adj, item["p_raw"] * (m_cmp - idx)))
+            prev_adj = adj
+            item["p_raw"] = round(item["p_raw"], 6)
+            item["p_holm"] = round(adj, 6)
+
+        out[comp] = {
+            "metric": metric_key,
+            "n_blocks": n,
+            "k_methods": k,
+            "mean_ranks": mean_ranks,
+            "control_method": ctrl_m,
+            "friedman_chi2": round(float(chi2_f), 4),
+            "friedman_p": float(p_f),
+            "iman_davenport_F": round(float(f_id), 4),
+            "iman_davenport_p": p_id,
+            "holm_posthoc": raw_post,
+        }
+    return out
+
+
+def _hodges_lehmann_and_ci(diffs: np.ndarray, n_boot: int = 2000, seed: int = 2026):
+    """Exact pairwise Walsh-average Hodges-Lehmann pseudomedian shift with 95% bootstrap CI."""
+    n = len(diffs)
+    walsh = []
+    for i in range(n):
+        for j in range(i, n):
+            walsh.append(0.5 * (diffs[i] + diffs[j]))
+    hl = float(np.median(walsh))
+    rng = np.random.default_rng(seed)
+    boot_hl = []
+    for _ in range(n_boot):
+        sub = diffs[rng.integers(0, n, size=n)]
+        # Fast median of sample means/walsh subset
+        w_b = [0.5 * (sub[i] + sub[j]) for i in range(n) for j in range(i, n)]
+        boot_hl.append(float(np.median(w_b)))
+    lo, hi = float(np.percentile(boot_hl, 2.5)), float(np.percentile(boot_hl, 97.5))
+    return round(hl, 4), [round(lo, 4), round(hi, 4)]
+
+
+def compute_wilcoxon_tests(rows: list, metric_key: str = "oos_mean_J") -> list:
+    lookup = {(r["method"], r["complexity"], r["seed"]): r[metric_key] for r in rows}
+    seeds = list(range(1, 31))
+
+    test_pairs = []
+    for comp in ["easy", "medium", "hard"]:
+        test_pairs.extend([
+            (comp, "Hybrid_PSO_ABC", "PSO", f"Hybrid vs PSO ({comp.capitalize()})", "main"),
+            (comp, "Hybrid_PSO_ABC", "ABC", f"Hybrid vs ABC ({comp.capitalize()})", "main"),
+            (comp, "Hybrid_PSO_ABC", "DE", f"Hybrid vs DE ({comp.capitalize()})", "main"),
+            (comp, "Hybrid_PSO_ABC", "GA", f"Hybrid vs GA ({comp.capitalize()})", "main"),
+            (comp, "Hybrid_PSO_ABC", "RandomSearch", f"Hybrid vs RandomSearch ({comp.capitalize()})", "main"),
+            (comp, "PSO", "ABC", f"PSO vs ABC ({comp.capitalize()})", "main"),
+            (comp, "Hybrid_PSO_ABC", "Webster_Optimal", f"Hybrid vs Webster ({comp.capitalize()})", "baseline"),
+            (comp, "Hybrid_PSO_ABC", "CurrentPractice_RealExisting", f"Hybrid vs RealExisting ({comp.capitalize()})", "baseline"),
+        ])
+    for comp in ["medium", "hard"]:
+        test_pairs.extend([
+            (comp, "Hybrid_PSO_ABC", "Hybrid_NoScout_Ablation", f"Hybrid vs NoScout ({comp.capitalize()})", "ablation"),
+            (comp, "Hybrid_PSO_ABC", "Hybrid_NoBee_Ablation", f"Hybrid vs NoBee ({comp.capitalize()})", "ablation"),
+        ])
+
+    results = []
+    for comp, m1, m2, label, fam in test_pairs:
+        a1 = np.array([lookup[(m1, comp, s)] for s in seeds if (m1, comp, s) in lookup], dtype=float)
+        a2 = np.array([lookup[(m2, comp, s)] for s in seeds if (m2, comp, s) in lookup], dtype=float)
+        if len(a1) != len(a2) or len(a1) < 10:
             continue
-        m_str = f"{s['mean_cost']:.2f} ± {s['std_cost']:.2f}" if s["mean_cost"] else "-"
-        med_str = f"**{s['median_cost']:.2f}**" if s["median_cost"] else "-"
-        iqr_str = f"{s['iqr_cost']:.2f}" if s["iqr_cost"] else "-"
-        min_str = f"{s['min_cost']:.2f}" if s["min_cost"] else "-"
-        max_str = f"{s['max_cost']:.2f}" if s["max_cost"] else "-"
-        lines.append(f"| **{s['method']}** | {s['complexity'].capitalize()} | {s['feasibility_rate_pct']}% | {m_str} | {med_str} | {iqr_str} | {min_str} | {max_str} | {s['mean_wait_sec']}s | {s['mean_queue_veh']} | {s['mean_runtime_sec']}s |")
 
-    lines.append("\n## 2. Inferential Statistics: Paired Wilcoxon Signed-Rank Test & Cohen's d Effect Size (N = 30 Runs)\n")
-    lines.append("| Comparison Hypothesis | Complexity | Median (M1 vs M2) | Wilcoxon W | p-value | Significance | Cohen's d | Effect Size |")
-    lines.append("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
+        diffs = a1 - a2  # negative means m1 has lower (better) cost than m2
+        tol = 1e-4
+        wins_m1 = int(np.sum(diffs < -tol))
+        losses_m1 = int(np.sum(diffs > tol))
+        ties = int(len(diffs) - wins_m1 - losses_m1)
+        n_nz = int(wins_m1 + losses_m1)
 
-    for t in wilcoxon_tests:
-        w_val = f"{t['wilcoxon_stat']:.1f}" if t['wilcoxon_stat'] is not None else "-"
-        p_val = f"{t['p_value']:.4e}" if t['p_value'] is not None else "-"
-        med_comp = f"{t['median_1']:.2f} vs {t['median_2']:.2f}"
-        lines.append(f"| **{t['comparison']}** | {t['complexity'].capitalize()} | {med_comp} | {w_val} | {p_val} | {t['significance']} | {t['cohens_d']:.3f} | **{t['effect_size_magnitude']}** |")
+        if n_nz == 0:
+            w_stat, p_val = 0.0, 1.0
+        else:
+            nz_diffs = diffs[np.abs(diffs) > tol]
+            res_w = stats.wilcoxon(nz_diffs, alternative="two-sided")
+            w_stat, p_val = float(res_w.statistic), float(res_w.pvalue)
+
+        # Paired Cohen's d_z
+        sd_diff = float(np.std(diffs, ddof=1))
+        d_z = float(np.mean(diffs) / sd_diff) if sd_diff > 1e-9 else 0.0
+        hl_est, hl_ci = _hodges_lehmann_and_ci(diffs)
+
+        # Brown-Forsythe equality of variance (median-centered Levene)
+        if np.std(a1) > 1e-9 or np.std(a2) > 1e-9:
+            bf_f, bf_p = stats.levene(a1, a2, center="median")
+            bf_f, bf_p = float(bf_f), float(bf_p)
+        else:
+            bf_f, bf_p = 0.0, 1.0
+
+        results.append({
+            "metric": metric_key,
+            "family": fam,
+            "comparison": label,
+            "complexity": comp,
+            "method_1": m1,
+            "method_2": m2,
+            "n_pairs": len(a1),
+            "n_non_ties": n_nz,
+            "win_tie_loss_m1": f"{wins_m1}/{ties}/{losses_m1}",
+            "mean_1": round(float(np.mean(a1)), 4),
+            "sd_1": round(float(np.std(a1, ddof=1)), 4),
+            "mean_2": round(float(np.mean(a2)), 4),
+            "sd_2": round(float(np.std(a2, ddof=1)), 4),
+            "median_1": round(float(np.median(a1)), 4),
+            "median_2": round(float(np.median(a2)), 4),
+            "hodges_lehmann_shift": hl_est,
+            "hl_ci95": hl_ci,
+            "wilcoxon_W": round(w_stat, 2),
+            "p_value": round(p_val, 6),
+            "paired_cohens_dz": round(d_z, 4),
+            "brown_forsythe_F": round(bf_f, 3),
+            "brown_forsythe_p": round(bf_p, 6),
+        })
+
+    # Holm-Bonferroni correction within each (complexity, family)
+    by_cf = {}
+    for idx, r in enumerate(results):
+        by_cf.setdefault((r["complexity"], r["family"]), []).append((idx, r["p_value"]))
+    for _, pairs in by_cf.items():
+        pairs.sort(key=lambda z: z[1])
+        m_cnt = len(pairs)
+        prev = 0.0
+        for rank_i, (r_idx, p_raw) in enumerate(pairs):
+            adj = min(1.0, max(prev, p_raw * (m_cnt - rank_i)))
+            prev = adj
+            results[r_idx]["p_holm"] = round(adj, 6)
+            results[r_idx]["sig_holm"] = "***" if adj < 0.001 else ("**" if adj < 0.01 else ("*" if adj < 0.05 else "ns"))
+
+    return results
+
+
+def plot_summary_figures(rows, conv_hist, stats_dict):
+    # Figure 1: Convergence trajectories (Medium & Hard training CRN)
+    eval_grid = np.linspace(30, 2000, 100)
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.5), dpi=300)
+    styles = [
+        ("PSO", COLOR_PSO, "PSO"),
+        ("ABC", COLOR_ABC, "ABC"),
+        ("DE", COLOR_DE, "DE/rand/1/bin"),
+        ("GA", COLOR_GA, "GA (SBX)"),
+        ("Hybrid_PSO_ABC", COLOR_HYBRID, "Hybrid PSO-ABC"),
+    ]
+    for ax, comp, ttl in zip(axes, ["medium", "hard"], ["Medium (Morning 11:00 Real)", "Hard (Peak Stress + C <= 120s)"]):
+        for m, col, lbl in styles:
+            mats = []
+            for s in range(1, 31):
+                k = f"{m}_{comp}_seed_{s}"
+                if k in conv_hist and len(conv_hist[k]["evals"]) >= 2:
+                    mats.append(np.interp(eval_grid, conv_hist[k]["evals"], conv_hist[k]["costs"]))
+            if mats:
+                arr = np.array(mats)
+                mn, sd = np.mean(arr, axis=0), np.std(arr, axis=0)
+                ax.plot(eval_grid, mn, color=col, lw=2.0, label=lbl)
+                ax.fill_between(eval_grid, mn - sd, mn + sd, color=col, alpha=0.12)
+        w_val = stats_dict.get(f"Webster_Optimal_{comp}", {}).get("mean_cost")
+        if w_val:
+            ax.axhline(w_val, color=COLOR_WEB, ls="--", lw=1.4, label=f"Webster Optimal ({w_val:.2f}s)")
+        ax.set_title(ttl, fontweight="bold")
+        ax.set_xlabel("Objective Function Evaluations")
+        ax.set_ylabel("Training Equity-Delay J(x) [s]")
+        ax.set_xlim(0, 2000)
+        ax.grid(True, ls=":", alpha=0.6)
+        ax.legend(fontsize=8)
+    plt.tight_layout()
+    plt.savefig(os.path.join(FIGURES_DIR, "fig1_convergence_curves.png"))
+    plt.close()
+
+    # Figure 2: OOS Boxplot across Easy/Medium/Hard comparing Metaheuristics vs Webster
+    fig, ax = plt.subplots(figsize=(10.5, 5.0), dpi=300)
+    comp_list = ["easy", "medium", "hard"]
+    m_list = [("PSO", COLOR_PSO, "PSO"), ("ABC", COLOR_ABC, "ABC"), ("DE", COLOR_DE, "DE"),
+              ("GA", COLOR_GA, "GA"), ("Hybrid_PSO_ABC", COLOR_HYBRID, "Hybrid PSO-ABC")]
+    offsets = np.linspace(-0.28, 0.28, len(m_list))
+    for i, (m, col, lbl) in enumerate(m_list):
+        bdata = [[r["oos_mean_J"] for r in rows if r["method"] == m and r["complexity"] == c] for c in comp_list]
+        pos = [p + offsets[i] for p in [1, 2, 3]]
+        ax.boxplot(bdata, positions=pos, widths=0.11, patch_artist=True,
+                   boxprops=dict(facecolor=col, color=col, alpha=0.65),
+                   medianprops=dict(color="black", lw=1.5),
+                   whiskerprops=dict(color=col), capprops=dict(color=col),
+                   flierprops=dict(marker="o", markersize=3, markerfacecolor=col))
+        ax.plot([], [], color=col, lw=3, label=lbl)
+    for idx_c, c in enumerate(comp_list):
+        wv = stats_dict[f"Webster_Optimal_{c}"]["oos_mean_cost"]
+        ax.hlines(wv, idx_c + 0.62, idx_c + 1.38, colors=COLOR_WEB, linestyles="--", lw=1.8,
+                  label="Webster Optimal" if idx_c == 0 else "")
+    ax.set_xticks([1, 2, 3])
+    ax.set_xticklabels(["Easy\n(Midday 12:00 Real)", "Medium\n(Morning 11:00 Real)", "Hard\n(Peak 1.35x + C<=120s)"], fontweight="bold")
+    ax.set_ylabel("Out-of-Sample Expected Cost J_OOS (100 Unseen Seeds) [s]")
+    ax.set_title("100-Seed Out-of-Sample Generalization Across All Optimizers vs. Analytical Webster", fontweight="bold")
+    ax.grid(axis="y", ls=":", alpha=0.6)
+    ax.legend(fontsize=8.5, ncol=3, loc="upper left")
+    plt.tight_layout()
+    plt.savefig(os.path.join(FIGURES_DIR, "fig2_boxplot_complexities.png"))
+    plt.close()
+
+
+def generate_markdown_summary_report(stats_dict: dict, omnibus_oos: dict, wilcox_oos: list, wilcox_tr: list):
+    lines = ["# RE-EXPERIMENT STATISTICAL SUMMARY (PHYSICAL L=20s, EQUITY-DELAY OBJECTIVE, 100-SEED OOS)\n"]
+    lines.append("## 1. Out-of-Sample Generalization Summary (100 Unseen 275s Seeds per Plan, N=30 Runs)\n")
+    lines.append("| Method | Complexity | Feas (%) | Train Mean±SD | **OOS Mean±SD** | **OOS Med (IQR)** | OOS W_avg | OOS W_max | Cycle (s) | Runtime (s) |")
+    lines.append("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
+    order_m = ["CurrentPractice_RealExisting", "CurrentPractice_Static25s", "Webster_Optimal",
+               "RandomSearch", "GA", "DE", "PSO", "ABC", "Hybrid_PSO_ABC",
+               "Hybrid_NoScout_Ablation", "Hybrid_NoBee_Ablation"]
+    for comp in ["easy", "medium", "hard"]:
+        for m in order_m:
+            k = f"{m}_{comp}"
+            if k not in stats_dict:
+                continue
+            s = stats_dict[k]
+            lines.append(
+                f"| **{m}** | {comp.capitalize()} | {s['feasibility_rate_pct']}% | "
+                f"{s['mean_cost']:.2f}±{s['std_cost']:.2f} | **{s['oos_mean_cost']:.2f}±{s['oos_std_cost']:.2f}** | "
+                f"{s['oos_median_cost']:.2f} ({s['oos_iqr_cost']:.2f}) | {s['oos_mean_wait_sec']:.2f}s | "
+                f"{s['oos_mean_max_arm_wait_sec']:.2f}s | {s['mean_cycle_sec']:.1f} | {s['mean_runtime_sec']:.2f} |"
+            )
+
+    lines.append("\n## 2. Friedman Omnibus & Iman-Davenport ANOVA (6 Iterative Optimizers, OOS-100 J)\n")
+    lines.append("| Complexity | Chi2_F | p_Friedman | Iman-Davenport F | p_ID | Control (Best Rank) | Mean Ranks |")
+    lines.append("| :--- | :---: | :---: | :---: | :---: | :--- | :--- |")
+    for comp in ["easy", "medium", "hard"]:
+        om = omnibus_oos[comp]
+        rk_str = ", ".join(f"{k}:{v:.2f}" for k, v in om["mean_ranks"].items())
+        lines.append(f"| {comp.capitalize()} | {om['friedman_chi2']:.2f} | {om['friedman_p']:.3e} | {om['iman_davenport_F']:.2f} | {om['iman_davenport_p']:.3e} | {om['control_method']} | {rk_str} |")
+
+    lines.append("\n## 3. Paired Wilcoxon Tests on 100-Seed Out-of-Sample J_OOS (N=30 Paired Seeds)\n")
+    lines.append("| Comparison | W/T/L (M1) | Non-Ties | Med1 vs Med2 | HL Shift [95% CI] | p_raw | p_Holm | Paired d_z | BF Var p |")
+    lines.append("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
+    for t in wilcox_oos:
+        lines.append(
+            f"| **{t['comparison']}** | {t['win_tie_loss_m1']} | {t['n_non_ties']}/30 | "
+            f"{t['median_1']:.3f} vs {t['median_2']:.3f} | {t['hodges_lehmann_shift']:+.3f} [{t['hl_ci95'][0]:+.3f}, {t['hl_ci95'][1]:+.3f}] | "
+            f"{t['p_value']:.4f} | **{t['p_holm']:.4f} ({t['sig_holm']})** | {t['paired_cohens_dz']:+.3f} | {t['brown_forsythe_p']:.4f} |"
+        )
+
+    lines.append("\n## 4. Paired Wilcoxon Tests on In-Sample CRN Training J (900s)\n")
+    lines.append("| Comparison | W/T/L (M1) | Non-Ties | Med1 vs Med2 | HL Shift | p_Holm | Paired d_z |")
+    lines.append("| :--- | :---: | :---: | :---: | :---: | :---: | :---: |")
+    for t in wilcox_tr:
+        lines.append(
+            f"| **{t['comparison']}** | {t['win_tie_loss_m1']} | {t['n_non_ties']}/30 | "
+            f"{t['median_1']:.3f} vs {t['median_2']:.3f} | {t['hodges_lehmann_shift']:+.3f} | "
+            f"**{t['p_holm']:.4f} ({t['sig_holm']})** | {t['paired_cohens_dz']:+.3f} |"
+        )
 
     with open(SUMMARY_MD, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
-    print(f"[*] Saved Markdown Summary Report to: {SUMMARY_MD}")
+    print(f"[*] Saved full statistical report to: {SUMMARY_MD}")
 
 
 def run_full_analysis():
-    print("================================================================================")
-    print("     STARTING COMPREHENSIVE STATISTICAL ANALYSIS & PLOTTING SUITE              ")
-    print("================================================================================")
-
     rows, conv_hist = load_experiment_data()
     print(f"[*] Loaded {len(rows)} experiment rows and {len(conv_hist)} convergence trajectories.")
-
-    # 1. Descriptive stats
     stats_dict = compute_group_statistics(rows)
     with open(STATS_JSON, "w", encoding="utf-8") as f:
         json.dump(stats_dict, f, indent=2)
-    print(f"[*] Saved Descriptive Stats to: {STATS_JSON}")
 
-    # 2. Wilcoxon tests
-    wilcoxon_tests = compute_wilcoxon_tests(rows)
+    omnibus_oos = compute_friedman_omnibus(rows, metric_key="oos_mean_J")
+    omnibus_tr = compute_friedman_omnibus(rows, metric_key="best_cost")
+    with open(OMNIBUS_JSON, "w", encoding="utf-8") as f:
+        json.dump({"oos_100": omnibus_oos, "train_900s": omnibus_tr}, f, indent=2)
+
+    wilcox_oos = compute_wilcoxon_tests(rows, metric_key="oos_mean_J")
+    wilcox_tr = compute_wilcoxon_tests(rows, metric_key="best_cost")
     with open(WILCOX_JSON, "w", encoding="utf-8") as f:
-        json.dump(wilcoxon_tests, f, indent=2)
-    print(f"[*] Saved Wilcoxon Tests to: {WILCOX_JSON}")
+        json.dump({"oos_100": wilcox_oos, "train_900s": wilcox_tr}, f, indent=2)
 
-    # 3. Generate 5 IEEE publication-quality figures
-    plot_figure_1_convergence(conv_hist, stats_dict)
-    plot_figure_2_boxplots(rows)
-    plot_figure_3_ablation(rows, conv_hist)
-    plot_figure_4_radar_tradeoffs(stats_dict)
-    plot_figure_5_domain_metrics(stats_dict)
-
-    # 4. Markdown summary report
-    generate_markdown_summary_report(stats_dict, wilcoxon_tests)
-
-    print("\n[SUCCESS] Statistical analysis and figure generation completed successfully!")
+    plot_summary_figures(rows, conv_hist, stats_dict)
+    generate_markdown_summary_report(stats_dict, omnibus_oos, wilcox_oos, wilcox_tr)
+    print("[SUCCESS] Full inferential statistical analysis complete!")
 
 
 if __name__ == "__main__":
     run_full_analysis()
-
