@@ -1,6 +1,6 @@
 """
 generate_juti_paper.py
-Generates the publication-ready JUTI (Jurnal Ilmiah Teknologi Informasi, ITS) journal manuscript (v5)
+Generates the publication-ready JUTI (Jurnal Ilmiah Teknologi Informasi, ITS) journal manuscript (v7)
 in English, cloned from the official JUTI template with:
   - Exact JUTI A4 layout, headers/footers, JUTI banner logo, clickable green ORCID badges
   - Three authors: Farell Alvaro Theriono (*), Mickhael Niklas, Handri Santoso (Universitas Pradita)
@@ -8,7 +8,7 @@ in English, cloned from the official JUTI template with:
   - 100% Native Mendeley Word XML bibliography block (ADDIN Mendeley Bibliography CSL_BIBLIOGRAPHY)
   - Preserved docProps/custom.xml Mendeley document metadata (IEEE style)
   - 39 verified references (37 CrossRef/DataCite DOIs + 2 primary manuals MKJI 1997 & Webster 1958) in order [1]..[39]
-  - 8 English 300-DPI figures, 12 JUTI booktabs tables, 12 native OMML equations, Algorithm 1
+  - Streamlined 6 English 300-DPI figures, 7 JUTI booktabs tables, 12 native OMML equations (details in Supplementary Material)
 """
 
 import copy
@@ -27,7 +27,7 @@ BASE = Path(r"d:\biocomputing-7\final-traffic-light-problem-comparative")
 SAMPLE_DOCX = BASE / "contoh_jurnal" / "JUTI_Theriono_SLM_University_Information_Assistants.docx"
 REFS_JSON = BASE / "paper_juti" / "verified_references_39.json"
 FIG_DIR = BASE / "paper_juti" / "figures"
-OUT_DOCX = BASE / "paper_juti" / "JUTI_Theriono_Hybrid_PSO_ABC_Drone_Traffic_Light_v6.docx"
+OUT_DOCX = BASE / "paper_juti" / "JUTI_Theriono_Hybrid_PSO_ABC_Drone_Traffic_Light_v7.docx"
 
 W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 M_NS = "http://schemas.openxmlformats.org/officeDocument/2006/math"
@@ -35,8 +35,8 @@ XML_NS = "http://www.w3.org/XML/1998/namespace"
 R_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 
 PAPER_TITLE = (
-    "Comparative evaluation of hybrid PSO\u2013ABC, metaheuristics, and Webster "
-    "signal optimization via drone-calibrated simulation"
+    "Analytical Webster timing versus bio-inspired metaheuristics for "
+    "mixed-traffic signal optimization: A UAV-based comparative study"
 )
 
 KEYWORDS = [
@@ -51,28 +51,20 @@ KEYWORDS = [
 ]
 
 ABSTRACT_TEXT = (
-    "Fixed-time traffic controllers on motorcycle-dense Southeast Asian arterials experience substantial "
-    "delays under directional asymmetry, yet many metaheuristic signal benchmarks rely on synthetic flows, "
-    "alter operator parameters asymmetrically inside hybrid variants, omit physical lost times, or confuse "
-    "small in-sample margins with practical improvement. We build a 4K nadir unmanned aerial vehicle (UAV) "
-    "extraction pipeline across Morning (3,812 veh/h) and Midday (3,220 veh/h) recordings (106,321 "
-    "detections) audited on development frames, disjoint unseen frames (four-wheeler F1 = 0.981), and 60 "
-    "moving crossings (95.0% recall). Calibrating per-approach Indonesian Highway Capacity Manual (MKJI 1997) "
-    "saturation flows exclusively on Morning sustained waves yields 8.69% blind Midday saturation error "
-    "(1.79% on the dominant eastbound arterial; robust across 1.5\u20132.5 s headway thresholds) and 34.43% "
-    "matched-FOV delayed-queue error (eastbound +52.8%, westbound +16.0%), alongside independent main-lane "
-    "trajectory delay validation with ByteTrack canopy attrition explicitly quantified. Evaluating 50 paired "
-    "common-random-number (CRN) runs over 100 unseen test seeds under relative equivalence margins (\u00b13% "
-    "and \u00b15%) derived from local simulator green-time sensitivity, two one-sided tests show that "
-    "unconfounded Hybrid PSO\u2013ABC with active bee and scout operators is equivalent to canonical PSO and "
-    "Differential Evolution within \u00b13% across all regimes (p \u2264 0.0011). At equal 3,000-call compute "
-    "budgets, R = 5 CRN paired with Top-10 validation re-ranking suppresses stochastic overfitting and narrows "
-    "median PSO equity-delay cost within 0.13 s of a leakage-free 4-D reference grid, cutting simulated field "
-    "equity-delay cost by 17.9%\u201323.7%. Under high cycle-constrained load (cycle \u2264 120 s), "
-    "metaheuristics and clamped Webster occupy distinct non-dominated points on the delay\u2013equity Pareto "
-    "frontier rather than unilateral dominance: equity-penalized PSO lowers worst-arm wait by 6.91 s at "
-    "+0.80 s higher mean delay, whereas delay-only ABC lowers mean delay by 1.43 s (24.56 vs. 25.99 s) while "
-    "raising worst-arm wait by 2.47 s."
+    "Pretimed signals at motorcycle-dense Indonesian intersections face severe directional delays, yet "
+    "metaheuristic studies often omit analytical Webster baselines, alter hybrid operator coefficients, or "
+    "use synthetic flows. We extract traffic dynamics from 4K nadir unmanned aerial vehicle (UAV) video "
+    "across Morning (3,812 veh/h) and Midday (3,220 veh/h) sessions (unseen four-wheeler F1 = 0.981; moving "
+    "crossing recall = 95.0%). Calibrating an Indonesian Highway Capacity Manual (MKJI 1997) point-queue "
+    "simulator on Morning waves and testing on Midday yields saturation errors of 1.8% eastbound and 15.6% "
+    "westbound (mean 8.69%) and 34.4% delayed-queue error (eastbound +52.8%); optimization gains are thus "
+    "simulator-internal estimates. Across 50 paired runs on 100 unseen test seeds under a single \u00b15% "
+    "equivalence margin, Hybrid PSO\u2013ABC offers no gain over standalone PSO or Differential Evolution "
+    "(p < 0.001). Under observed daytime loads, Webster matches or beats raw metaheuristics on mean delay, "
+    "while five-replication sampling with Top-10 validation re-ranking lowers simulated equity-delay by "
+    "19.1%\u201325.1% versus field timing (17.6%\u201325.0% raw). Only under a synthetic 1.35\u00d7 stress "
+    "test (cycle \u2264 120 s) do metaheuristics and clamped Webster separate along a delay\u2013equity "
+    "trade-off."
 )
 
 
@@ -932,106 +924,67 @@ def populate_manuscript(doc, ce):
     add_h1(doc, "1. Introduction")
 
     add_body_p(doc, (
-        "Urban traffic congestion at signalized intersections generates chronic commute delays, excess "
-        "fuel consumption, and localized emissions along rapidly urbanizing arterial corridors. Fixed-time "
-        "municipal controllers repeatedly allocate static green durations regardless of asymmetric directional "
-        "demand, accumulating standing queues on dominant arterials while leaving minor legs over-served or "
-        "delayed under unnecessarily long cycles. Consequently, bio-inspired metaheuristics\u2014particularly "
-        "swarm intelligence and evolutionary computation\u2014have attracted sustained interest as derivative-free "
-        "solvers for traffic signal control (TSC) [[cite:1,2]]."
+        "Fixed-time municipal traffic controllers along asymmetric urban corridors routinely accumulate severe "
+        "standing queues on dominant arterials while imposing long red spans on minor approaches. Consequently, "
+        "bio-inspired metaheuristics\u2014including swarm intelligence and evolutionary algorithms\u2014have been "
+        "widely explored as derivative-free solvers for pretimed traffic signal control (TSC) [[cite:1,2]]. "
+        "In Southeast Asian cities, however, mixed streams dominated by motorcycles diverge markedly from "
+        "lane-disciplined Western traffic: under the Indonesian Highway Capacity Manual (MKJI 1997) [[cite:3]], "
+        "motorcycles filter beside four-wheelers into advanced waiting boxes, altering approach-width saturation "
+        "flows and passenger-car-unit (PCU) equivalences, while classical analytical timing follows Webster's "
+        "critical-flow cycle formula [[cite:4]]. Empirical Asian studies confirm strong local departures in base "
+        "saturation flow and dynamic PCUs [[cite:5,6]], whereas analytical and fuzzy-Webster adaptations adjust "
+        "fixed splits using priority rules [[cite:7,8]]. Although deep reinforcement learning (DRL) enables "
+        "adaptive phase control where live loop or connected-vehicle sensors exist [[cite:9]], isolated municipal "
+        "junctions without real-time telemetry still rely on offline pretimed optimization."
     ), ce)
 
     add_body_p(doc, (
-        "Southeast Asian mixed traffic exhibits physical behaviors fundamentally different from lane-disciplined "
-        "Western streams. Under the Indonesian Highway Capacity Manual (IHCM/MKJI 1997) [[cite:3]], high "
-        "motorcycle shares filter beside stalled four-wheelers into advanced waiting boxes, altering "
-        "approach-width saturation flow rates and passenger-car-unit (PCU) equivalences, while classical "
-        "Webster analytical formulas determine delay-minimizing cycles strictly as functions of critical flow "
-        "ratios and physical lost time [[cite:4]]. Recent Indonesian empirical studies quantify local base "
-        "saturation flow departures and dynamic PCUs [[cite:5,6]], whereas simulation and fuzzy-Webster "
-        "extensions adapt fixed-time splits using priority metrics [[cite:7,8]]. Although deep reinforcement "
-        "learning (DRL) enables step-by-step adaptive signal control where inductive loops or connected "
-        "sensors exist [[cite:9]], isolated municipal intersections lacking real-time telemetry rely on periodic "
-        "pretimed re-optimization over empirically calibrated demand models."
+        "Nadir unmanned aerial vehicle (UAV) video eliminates roadside perspective occlusion, capturing lane "
+        "geometry, modal mix, and stop-line discharge simultaneously as demonstrated by pNEUMA and subsequent "
+        "urban drone surveys [[cite:10,11,12]]. Coupled with simulators ranging from microscopic SUMO [[cite:13]] "
+        "to discrete-time point-queue surrogates, aerial observations ground signal capacity directly in field "
+        "data. On the optimization side, canonical Particle Swarm Optimization (PSO) with Clerc\u2013Kennedy "
+        "constriction [[cite:14,15]], Artificial Bee Colony (ABC) [[cite:16,17]], Differential Evolution "
+        "(DE/rand/1/bin) [[cite:18]], and real-coded Genetic Algorithms (GA) with simulated binary crossover "
+        "(SBX) [[cite:19]] represent contrasting continuous search mechanics. By the No Free Lunch theorem "
+        "[[cite:20]], combining two heuristics yields practical benefit only when problem multimodality or "
+        "constraints exploit complementary operators rather than being equally solved by a single solver\u2014or "
+        "by closed-form analytical timing."
     ), ce)
 
     add_body_p(doc, (
-        "Nadir top-down unmanned aerial vehicles (UAVs) overcome oblique roadside perspective distortion and "
-        "inter-vehicle occlusion, enabling simultaneous geometric, modal, and phase-discharge observation as "
-        "established by the pNEUMA multi-drone dataset and subsequent urban aerial surveys [[cite:10,11,12]]. "
-        "Paired with traffic simulators ranging from microscopic SUMO models [[cite:13]] to discrete-time "
-        "point-queue surrogates, overhead UAV captures can parameterize junction capacity directly from the "
-        "field. Nonetheless, tropical intersections remain challenging for aerial extraction because compact "
-        "motorcycles cluster densely during red phases and overhanging trees obscure mid-block arrival tails."
-    ), ce)
-
-    add_body_p(doc, (
-        "On the optimization front, population-based solvers navigate low- and moderate-dimensional signal "
-        "timing spaces through contrasting search mechanics. Canonical Particle Swarm Optimization (PSO) "
-        "with Clerc\u2013Kennedy constriction updates continuous velocity momentum toward personal and global "
-        "attractors [[cite:14,15]]. Artificial Bee Colony (ABC) applies probabilistic onlookers and single-coordinate "
-        "perturbations paired with abandonment scout resets [[cite:16,17]]. Differential Evolution (DE/rand/1/bin) "
-        "[[cite:18]] exploits vector difference perturbations, whereas real-coded Genetic Algorithms (GA) "
-        "recombine continuous chromosomes via simulated binary crossover (SBX) and polynomial mutation [[cite:19]]. "
-        "In accordance with the No Free Lunch (NFL) theorem [[cite:20]], hybridizing operators only yields "
-        "practical benefit when search landscape multimodality, constraint geometry, and evaluation noise "
-        "exploit distinct strengths of both component heuristics rather than being equally solved by either alone."
-    ), ce)
-
-    add_body_p(doc, (
-        "Scrutinizing swarm TSC, hybrid metaheuristic, and UAV-calibration literature highlights three "
-        "recurrent methodological caveats across empirical signal optimization studies. First, several prior "
-        "swarm TSC benchmarks [[cite:21,22,23,24]] evaluate against static municipal plans or synthetic "
-        "demands without comparing analytical Webster/MKJI timing under its matched objective [[cite:3,4,7,8]], "
-        "optimize over a single noise realization, or combine delay and queue linearly despite near-unit "
-        "Little's Law proportionality. Second, PSO\u2013ABC hybrid variants studied in routing [[cite:25]], "
-        "feature selection [[cite:26]], and task scheduling [[cite:27]] often change swarm inertia weights relative to "
-        "standalone PSO [[cite:15]] or leave scout abandonment inactive, leaving open whether hybridization adds "
-        "value on smooth 4-D green-split optimization [[cite:20]]. Third, aerial pipelines pairing Ultralytics "
-        "YOLO11 OBB [[cite:28,29,30,31]] with ByteTrack trajectory association [[cite:32,33]] rarely verify "
-        "out-of-sample frame accuracy, quantify tree-canopy track attrition, or test cross-session MKJI calibration "
-        "with cyclostationary arterial arrivals [[cite:34,35]]."
-    ), ce)
-
-    add_body_p(doc, "To resolve these gaps with full empirical transparency, this work makes four contributions:", ce, after="40")
+        "Rather than presuming hybrid metaheuristic superiority, this study asks a direct empirical question: "
+        "on a 4-D fixed-time Indonesian intersection parameterized from 4K UAV recordings, when do metaheuristics "
+        "or a matched-parameter Hybrid PSO\u2013ABC actually improve upon analytical Webster timing? We make "
+        "three contributions:"
+    ), ce, after="40")
 
     add_numbered_item(doc, "1.", (
-        "We develop and audit a 4K nadir UAV extraction pipeline combining ORB+RANSAC homography alignment, "
-        "YOLO11m-OBB four-wheeler detection with 18 px spatial deduplication, background-residual motorcycle "
-        "extraction, and Dual-Line input\u2013output (I/O) conservation, validated across three ground-truth "
-        "tiers: 12 development frames (427 vehicles), 12 disjoint unseen frames (424 vehicles), and 60 moving "
-        "stop-line crossings with 95% Wilson confidence intervals, plus explicit ByteTrack survivorship auditing."
+        "We extract and audit traffic dynamics from two daytime 4K nadir UAV sessions using ORB+RANSAC "
+        "stabilization, YOLO11m-OBB four-wheeler detection, background-residual motorcycle extraction, and "
+        "Dual-Line conservation, reporting three-tier accuracy (including unseen frames and 60 moving crossings) "
+        "and cross-session MKJI 1997 capacity and queue validation with explicit attrition disclosure."
     ), ce)
     add_numbered_item(doc, "2.", (
-        "We construct and blindly validate a per-arm MKJI 1997 discrete-time point-queue simulator featuring "
-        "empirically bounded physical lost time (L = 16.0 s/cycle), full dedicated slip-lane LTOR removal "
-        "(EAST 25.4%, NORTH 77.0% aligned to effective width We), Morning-fitted saturation scaling "
-        "(F__calib__ = 0.5800), and a 10-decile Morning-fitted cyclostationary upstream platoon clock evaluated "
-        "blindly on unseen Midday traffic."
+        "We conduct a matched-coefficient comparative study across canonical PSO, ABC, DE, GA, Hybrid PSO\u2013ABC "
+        "(with active bee/scout ablations), analytical Webster timing, and a validation-selected 4-D reference "
+        "grid under both Equity-Penalized Delay (J__eq__) and Webster-aligned Mean Delay (W__avg__), using "
+        "100 unseen test seeds and a single a priori \u00b15% equivalence margin."
     ), ce)
     add_numbered_item(doc, "3.", (
-        "We conduct a unified, unconfounded dual-objective benchmark covering Equity-Penalized Delay "
-        "(J__eq__ = W__avg__ + 0.50\u00b7max__d__ W__d__ + P) and Webster-aligned Mean Delay (W__avg__) at "
-        "matched T = 275.0 s (\u0394t = 0.5 s), R = 5 CRN replications, identical Clerc\u2013Kennedy coefficients, "
-        "active Phase-2/Phase-3 ablations (stagnation threshold 4), equal-compute (3,000 calls/run) overfit "
-        "tests (R = 1, R = 5, R = 5 + Top-10 validation re-ranking, and R = 15), proportional-shedding and "
-        "unclamped Webster references, and a 25,250-evaluation leakage-free validation-to-test 4-D grid."
-    ), ce)
-    add_numbered_item(doc, "4.", (
-        "We execute six separately accounted experimental suites (1,100 primary J__eq__ runs, 750 W__avg__ runs, "
-        "180 compute-matched R = 1 runs, 900 equal-compute re-ranking and R = 15 runs, 1,600 sensitivity runs "
-        "across 40 parameter cells, and 1,120 dual J__eq__/W__avg__ 2-D regime-map runs with 95% confidence "
-        "intervals), deriving relative equivalence margins (\u00b13% and \u00b15%) from local simulator "
-        "|\u2202J/\u2202g| sensitivity and mapping delay\u2013equity Pareto trade-offs against analytical Webster."
+        "We establish a clear neutral-to-conditional empirical finding: Hybrid PSO\u2013ABC is statistically "
+        "equivalent to PSO and DE across all regimes; analytical Webster suffices for mean delay under observed "
+        "daytime loads while five-replication CRN with Top-10 validation re-ranking drives metaheuristic "
+        "generalization; and separation under a synthetic 1.35\u00d7 cycle-capped stress test reflects a "
+        "simulator-internal delay\u2013equity trade-off rather than unilateral dominance."
     ), ce)
 
     add_body_p(doc, (
-        "The remainder of this paper is organized as follows. Section 2 reviews analytical, DRL, swarm, and "
-        "UAV-calibrated TSC literature. Section 3 details the 4K aerial pipeline, three-tier CV accuracy audit, "
-        "per-arm MKJI simulator physics, dual-objective optimizer setup, leakage-free grid protocol, and "
-        "TOST statistical framework. Section 4 analyzes blind cross-session validation, dual-objective OOS "
-        "benchmarks, R = 1 vs. R = 5 generalization, unconfounded ablations, sensitivity sweeps, and limitations. "
-        "Section 5 concludes the study."
+        "Section 2 reviews related literature; Section 3 details aerial extraction, simulator calibration, and "
+        "benchmark design; Section 4 analyzes validation error, comparative performance, and limitations; and "
+        "Section 5 concludes. Supporting audit tables, algorithm pseudocode, and full sensitivity sweeps are "
+        "provided in the companion Supplementary Material."
     ), ce)
 
     # ==========================================================================
@@ -1039,69 +992,56 @@ def populate_manuscript(doc, ce):
     # ==========================================================================
     add_h1(doc, "2. Related work")
 
-    add_h2(doc, "2.1. Analytical, reinforcement learning, and swarm traffic signal control")
+    add_h2(doc, "2.1. Analytical, mixed-traffic, and swarm signal timing")
     add_body_p(doc, (
-        "Classical analytical models remain foundational in isolated fixed-time signal design. Built on "
-        "Webster's critical-flow cycle approximation [[cite:4]] and Indonesian Highway Capacity Manual (IHCM/MKJI "
-        "1997) adjustment procedures [[cite:3]], analytical green splits balance saturation ratios rapidly when "
-        "demand stays comfortably below capacity. Kim et al. [[cite:7]] evaluated Webster-derived fixed plans "
-        "against priority metrics inside SUMO simulation [[cite:13]], while Ali et al. [[cite:8]] modified "
-        "Webster formulations with fuzzy rules for isolated junctions. Where real-time inductive loops or "
-        "V2X infrastructure exist, Saadi et al. [[cite:9]] surveyed RL and DRL agents capable of cycle-free "
-        "phase switching. In contrast, municipal fixed-time corridors lacking live controllers require offline "
-        "simulation-based optimization [[cite:1,2]]."
-    ), ce)
-    add_body_p(doc, (
-        "Within bio-inspired TSC, Garcia-Nieto et al. [[cite:21]] optimized urban cycle programs using PSO "
-        "inside microscopic simulation, outperforming conventional municipal timings. Celtek et al. [[cite:22]] "
-        "explored social-learning swarm controllers, Fu et al. [[cite:23]] applied ant-inspired labor division "
-        "to reduce simulated urban delays, and Luki\u0107 et al. [[cite:24]] integrated hybrid swarm search with "
-        "multi-criteria evaluation for urban signal plans. Because fixed-time splits depend smoothly on critical "
-        "flow ratios while stochastic queueing injects seed noise, testing metaheuristics both without and with "
-        "active scout resets clarifies true hybridization value; many prior swarm TSC benchmarks [[cite:21,22,23,24]] "
-        "also blend delay and queue linearly despite Little's Law proportionality or omit comparisons against "
-        "constrained analytical Webster timing under its native mean-delay criterion."
+        "In Indonesian practice, pretimed signal design relies primarily on MKJI 1997 capacity adjustments "
+        "[[cite:3]] paired with Webster's analytical cycle formulation [[cite:4]], which balances approach "
+        "saturation ratios in closed form whenever flow stays below capacity. Recent Indonesian and South Asian "
+        "field surveys show that non-lane motorcycle filtering and commercial side friction reduce realized base "
+        "saturation flows relative to standard defaults [[cite:5,6]], while analytical simulation benchmarks "
+        "compare Webster timing against priority-based and fuzzy-logic controllers inside SUMO [[cite:7,8,13]]. "
+        "Within swarm TSC, Garcia-Nieto et al. [[cite:21]] optimized urban cycle programs with PSO in SUMO "
+        "against municipal static plans and random search; Celtek et al. [[cite:22]] compared social-learning "
+        "swarm control against fixed-time and actuated controllers; Fu et al. [[cite:23]] applied swarm search "
+        "to a weighted delay\u2013queue\u2013stops objective without an analytical Webster baseline; and "
+        "Luki\u0107 et al. [[cite:24]] combined metaheuristics with fuzzy multi-criteria ranking. Because few "
+        "swarm studies benchmark directly against analytical Webster under its native mean-delay criterion on "
+        "motorcycle-dense Indonesian flows, the practical threshold where metaheuristics become worthwhile "
+        "remains under-characterized."
     ), ce)
 
-    add_h2(doc, "2.2. Hybrid PSO\u2013ABC and unconfounded evolutionary benchmarking")
+    add_h2(doc, "2.2. Hybrid PSO\u2013ABC and fair comparative benchmarking")
     add_body_p(doc, (
-        "Because PSO [[cite:14,15]] provides fast collective velocity tracking toward personal and global best "
-        "positions whereas ABC [[cite:16,17]] performs stochastic coordinate perturbations and abandonment "
-        "restarts, hybrid PSO\u2013ABC variants have been proposed across diverse non-TSC domains, including "
-        "multi-objective tour-route optimization [[cite:25]], adaptive multi-layer feature selection [[cite:26]], "
-        "and hierarchical cloud task scheduling [[cite:27]]. However, gains observed on high-dimensional "
-        "combinatorial or multimodal landscapes do not automatically transfer to smooth, low-dimensional (4-D) "
-        "pretimed green splits [[cite:20]]. Furthermore, omitting competitive continuous baselines such as "
-        "DE/rand/1/bin [[cite:18]] and SBX real-coded GA [[cite:19]]\u2014or altering constriction weights between "
-        "standalone and hybrid PSO\u2013ABC\u2014confounds mechanism attribution. Matched Clerc\u2013Kennedy "
-        "parameters (w = 0.7298, c__1__ = c__2__ = 1.49618) [[cite:15]] paired with operator ablations isolate "
-        "true hybridization value."
+        "Hybrid PSO\u2013ABC architectures combine PSO velocity attraction [[cite:14,15]] with ABC coordinate "
+        "refinement and scout resets [[cite:16,17]] and have shown benefits on high-dimensional combinatorial "
+        "or multimodal tasks, including multi-objective route planning [[cite:25]], microarray feature selection "
+        "[[cite:26]], and cloud task scheduling [[cite:27]]. However, transfer to smooth, low-dimensional (4-D) "
+        "green-split optimization is not guaranteed [[cite:20]], and published PSO\u2013ABC traffic applications "
+        "remain scarce. Isolating true hybridization value requires holding Clerc\u2013Kennedy coefficients "
+        "(w = 0.7298, c__1__ = c__2__ = 1.49618) [[cite:15]] identical across standalone and hybrid PSO, verifying "
+        "that bee and scout operators actively trigger, and including strong continuous baselines such as "
+        "DE/rand/1/bin [[cite:18]] and SBX GA [[cite:19]]."
     ), ce)
 
-    add_h2(doc, "2.3. UAV traffic monitoring, oriented detection, and multi-object tracking")
+    add_h2(doc, "2.3. UAV traffic monitoring and oriented vehicle tracking")
     add_body_p(doc, (
-        "Nadir aerial traffic campaigns pioneered by pNEUMA [[cite:10]] and extended with automated trajectory "
-        "anomaly screening and multimodal urban analytics [[cite:11,12]] capture wide intersection geometry "
-        "without roadside occlusion. Because rotated top-down vehicles poorly align with axis-aligned boxes, "
-        "oriented bounding box (OBB) formulations standardized in DOTA [[cite:29]] and Ultralytics YOLO11 aerial "
-        "vehicle implementations [[cite:28,30,31]] improve localized car and heavy-vehicle orientation. "
-        "Multi-object trackers such as ByteTrack [[cite:32]] and dual detection\u2013tracking pipelines "
-        "[[cite:33]] convert detections into intersection trajectories, yet downstream simulation accuracy "
-        "hinges critically on quantifying frame-level precision\u2013recall, moving crossing recall across tree "
-        "shadows, trajectory ID attrition, and resulting PCU sensitivity."
+        "High-altitude nadir UAV surveys such as pNEUMA [[cite:10,11,12]] enable full-intersection observation "
+        "without roadside occlusion. Because rotated top-down vehicles fit axis-aligned boxes poorly, oriented "
+        "bounding box (OBB) formulations from DOTA [[cite:29]], Ultralytics YOLO11 [[cite:28,30]], and dedicated "
+        "smart-city aerial benchmarks such as UAV-OBB [[cite:31]] tighten four-wheeler localization across "
+        "turning lanes. Pairing OBB detections with multi-object trackers such as ByteTrack [[cite:32]] recovers "
+        "crossing trajectories, though dense tropical motorcycle clusters and roadside tree canopies can still "
+        "induce recall bias and track fragmentation that must be audited quantitatively."
     ), ce)
 
-    add_h2(doc, "2.4. Heterogeneous capacity calibration and queuing consistency")
+    add_h2(doc, "2.4. Mixed-traffic cycle calibration and queuing consistency")
     add_body_p(doc, (
-        "Empirical Indonesian intersection surveys [[cite:5,6]] confirm that commercial side friction, narrow "
-        "effective widths, and heavy motorcycle shares significantly alter base saturation flows relative to "
-        "standardized Western defaults [[cite:3]]. Calibration studies in SUMO [[cite:13,34]] and non-lane mixed "
-        "queuing analyses [[cite:35]] further show that realistic intergreen clearance, start-up lost times, and "
-        "left-turn bypass flows govern cycle stability. Crucially, when validating a point-queue simulator against "
-        "long-segment UAV counts N__in__(t) \u2212 N__out__(t), researchers must strip free-flow moving "
-        "occupancy before comparing against point-queue length [[cite:36]], diagnose ID-loss attrition when paired "
-        "travel times diverge from segment conservation, and calibrate parameters exclusively on one session "
-        "before blind cross-session testing."
+        "Cycle-length optimization for isolated mixed-traffic intersections [[cite:33]] and automated SUMO "
+        "calibration studies [[cite:34]] underscore that empirical saturation flows, physical intergreen lost "
+        "times, and left-turn slip lanes govern delay predictions. Under non-lane mixed queues [[cite:35]], "
+        "comparing point-queue simulators against segment-level UAV counts N__in__(t) \u2212 N__out__(t) "
+        "requires removing free-flow traverse occupancy via Little's Law [[cite:36]], matching camera "
+        "field-of-view truncation, and testing calibrated constants on held-out sessions."
     ), ce)
 
     # ==========================================================================

@@ -470,18 +470,19 @@ DO  - 10.1109/apuavd64488.2024.10765862
 UR  - https://doi.org/10.1109/apuavd64488.2024.10765862
 ER  - 
 
-TY  - CONF
-TI  - Accuracy–Latency Trade-offs and Computational Complexity of Ultralytics YOLOv11 for Real-Time Video Object Detection
-AU  - Masykuroh, Kholidiyah
-AU  - Hendrawan, Hendrawan
-AU  - Mulyana, Eueung
-T2  - 2025 19th International Conference on Telecommunication Systems, Services, and Applications (TSSA)
-PY  - 2025
-SP  - 1
-EP  - 6
-PB  - IEEE
-DO  - 10.1109/tssa68467.2025.11303782
-UR  - https://doi.org/10.1109/tssa68467.2025.11303782
+TY  - JOUR
+TI  - UAV-OBB: An aerial urban vehicle dataset with oriented bounding boxes for remote sensing object detection in smart cities
+AU  - Ahmad, Israr
+AU  - Fengjun, Shang
+AU  - Bibi, Kiran
+AU  - Pathan, Muhammad Salman
+T2  - Data in Brief
+PY  - 2026
+VL  - 66
+SP  - 112710
+PB  - Elsevier BV
+DO  - 10.1016/j.dib.2026.112710
+UR  - https://doi.org/10.1016/j.dib.2026.112710
 ER  - 
 
 TY  - CONF
@@ -505,17 +506,18 @@ UR  - https://doi.org/10.1007/978-3-031-20047-2_1
 ER  - 
 
 TY  - JOUR
-TI  - A vehicle detection and tracking method for traffic video based on faster R-CNN
-AU  - Othmani, Mohamed
-T2  - Multimedia Tools and Applications
-PY  - 2022
-VL  - 81
-IS  - 20
-SP  - 28347
-EP  - 28365
-PB  - Springer Science and Business Media LLC
-DO  - 10.1007/s11042-022-12715-4
-UR  - https://doi.org/10.1007/s11042-022-12715-4
+TI  - Cycle-Length Optimization of Isolated Signalized Intersection with Mixed-Traffic Condition
+AU  - Su, Haowen
+AU  - Ma, Wanjing
+AU  - Zhao, Jing
+T2  - Journal of Transportation Engineering, Part A: Systems
+PY  - 2024
+VL  - 150
+IS  - 1
+SP  - 04023129
+PB  - American Society of Civil Engineers (ASCE)
+DO  - 10.1061/jtepbs.teeng-7871
+UR  - https://doi.org/10.1061/jtepbs.teeng-7871
 ER  - 
 
 TY  - JOUR

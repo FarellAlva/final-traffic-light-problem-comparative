@@ -2285,70 +2285,79 @@
   },
   {
     "index": 31,
-    "citekey": "masykuroh2025yolo11",
-    "uuid": "ff964905-e042-5558-a26b-70681415d8f7",
-    "uri": "http://www.mendeley.com/documents/?uuid=ff964905-e042-5558-a26b-70681415d8f7",
-    "publisher": "IEEE",
+    "citekey": "ahmad2026uavobb",
+    "uuid": "45798363-4b57-5afb-bc92-e2d00b784900",
+    "uri": "http://www.mendeley.com/documents/?uuid=45798363-4b57-5afb-bc92-e2d00b784900",
+    "publisher": "Elsevier BV",
     "itemData": {
       "author": [
         {
           "dropping-particle": "",
-          "family": "Masykuroh",
-          "given": "Kholidiyah",
+          "family": "Ahmad",
+          "given": "Israr",
           "non-dropping-particle": "",
           "parse-names": false,
           "suffix": ""
         },
         {
           "dropping-particle": "",
-          "family": "Hendrawan",
-          "given": "Hendrawan",
+          "family": "Fengjun",
+          "given": "Shang",
           "non-dropping-particle": "",
           "parse-names": false,
           "suffix": ""
         },
         {
           "dropping-particle": "",
-          "family": "Mulyana",
-          "given": "Eueung",
+          "family": "Bibi",
+          "given": "Kiran",
+          "non-dropping-particle": "",
+          "parse-names": false,
+          "suffix": ""
+        },
+        {
+          "dropping-particle": "",
+          "family": "Pathan",
+          "given": "Muhammad Salman",
           "non-dropping-particle": "",
           "parse-names": false,
           "suffix": ""
         }
       ],
-      "container-title": "2025 19th International Conference on Telecommunication Systems, Services, and Applications (TSSA)",
+      "container-title": "Data in Brief",
       "id": "ITEM-31",
       "issued": {
         "date-parts": [
           [
-            "2025"
+            "2026"
           ]
         ]
       },
-      "title": "Accuracy–Latency Trade-offs and Computational Complexity of Ultralytics YOLOv11 for Real-Time Video Object Detection",
-      "type": "paper-conference",
-      "DOI": "10.1109/tssa68467.2025.11303782",
-      "page": "1-6"
+      "title": "UAV-OBB: An aerial urban vehicle dataset with oriented bounding boxes for remote sensing object detection in smart cities",
+      "type": "article-journal",
+      "DOI": "10.1016/j.dib.2026.112710",
+      "volume": "66",
+      "page": "112710"
     },
     "ieee_segments": [
       [
-        "K. Masykuroh, H. Hendrawan, and E. Mulyana, ",
+        "I. Ahmad, S. Fengjun, K. Bibi, and M. S. Pathan, ",
         false
       ],
       [
-        "“Accuracy–Latency Trade-offs and Computational Complexity of Ultralytics YOLOv11 for Real-Time Video Object Detection,” in ",
+        "“UAV-OBB: An aerial urban vehicle dataset with oriented bounding boxes for remote sensing object detection in smart cities,” ",
         false
       ],
       [
-        "2025 19th International Conference on Telecommunication Systems, Services, and Applications (TSSA)",
+        "Data in Brief",
         true
       ],
       [
-        ", pp. 1–6, 2025, doi: 10.1109/tssa68467.2025.11303782.",
+        ", vol. 66, p. 112710, 2026, doi: 10.1016/j.dib.2026.112710.",
         false
       ]
     ],
-    "ieee_plain": "K. Masykuroh, H. Hendrawan, and E. Mulyana, “Accuracy–Latency Trade-offs and Computational Complexity of Ultralytics YOLOv11 for Real-Time Video Object Detection,” in 2025 19th International Conference on Telecommunication Systems, Services, and Applications (TSSA), pp. 1–6, 2025, doi: 10.1109/tssa68467.2025.11303782."
+    "ieee_plain": "I. Ahmad, S. Fengjun, K. Bibi, and M. S. Pathan, “UAV-OBB: An aerial urban vehicle dataset with oriented bounding boxes for remote sensing object detection in smart cities,” Data in Brief, vol. 66, p. 112710, 2026, doi: 10.1016/j.dib.2026.112710."
   },
   {
     "index": 32,
@@ -2475,56 +2484,72 @@
   },
   {
     "index": 33,
-    "citekey": "othmani2022tracking",
-    "uuid": "5d927672-0e4c-5237-bebe-4d7e636c1806",
-    "uri": "http://www.mendeley.com/documents/?uuid=5d927672-0e4c-5237-bebe-4d7e636c1806",
-    "publisher": "Springer Science and Business Media LLC",
+    "citekey": "su2024mixedcycle",
+    "uuid": "50ae5d89-e3bc-5437-ba36-7a3735e18ee8",
+    "uri": "http://www.mendeley.com/documents/?uuid=50ae5d89-e3bc-5437-ba36-7a3735e18ee8",
+    "publisher": "American Society of Civil Engineers (ASCE)",
     "itemData": {
       "author": [
         {
           "dropping-particle": "",
-          "family": "Othmani",
-          "given": "Mohamed",
+          "family": "Su",
+          "given": "Haowen",
+          "non-dropping-particle": "",
+          "parse-names": false,
+          "suffix": ""
+        },
+        {
+          "dropping-particle": "",
+          "family": "Ma",
+          "given": "Wanjing",
+          "non-dropping-particle": "",
+          "parse-names": false,
+          "suffix": ""
+        },
+        {
+          "dropping-particle": "",
+          "family": "Zhao",
+          "given": "Jing",
           "non-dropping-particle": "",
           "parse-names": false,
           "suffix": ""
         }
       ],
-      "container-title": "Multimedia Tools and Applications",
+      "container-title": "Journal of Transportation Engineering, Part A: Systems",
       "id": "ITEM-33",
       "issued": {
         "date-parts": [
           [
-            "2022"
+            "2024"
           ]
         ]
       },
-      "title": "A vehicle detection and tracking method for traffic video based on faster R-CNN",
+      "title": "Cycle-Length Optimization of Isolated Signalized Intersection with Mixed-Traffic Condition",
       "type": "article-journal",
-      "DOI": "10.1007/s11042-022-12715-4",
-      "volume": "81",
-      "issue": "20",
-      "page": "28347-28365"
+      "DOI": "10.1061/jtepbs.teeng-7871",
+      "volume": "150",
+      "issue": "1",
+      "page": "04023129"
     },
     "ieee_segments": [
       [
-        "M. Othmani, ",
+        "H. Su, W. Ma, and J. Zhao, ",
         false
       ],
       [
-        "“A vehicle detection and tracking method for traffic video based on faster R-CNN,” ",
+        "“Cycle-Length Optimization of Isolated Signalized Intersection with Mixed-Traffic Condition,” ",
         false
       ],
       [
-        "Multimedia Tools and Applications",
+        "Journal of Transportation Engineering, Part A: Systems",
         true
       ],
       [
-        ", vol. 81, no. 20, pp. 28347–28365, 2022, doi: 10.1007/s11042-022-12715-4.",
+        ", vol. 150, no. 1, p. 04023129, 2024, doi: 10.1061/jtepbs.teeng-7871.",
         false
       ]
     ],
-    "ieee_plain": "M. Othmani, “A vehicle detection and tracking method for traffic video based on faster R-CNN,” Multimedia Tools and Applications, vol. 81, no. 20, pp. 28347–28365, 2022, doi: 10.1007/s11042-022-12715-4."
+    "ieee_plain": "H. Su, W. Ma, and J. Zhao, “Cycle-Length Optimization of Isolated Signalized Intersection with Mixed-Traffic Condition,” Journal of Transportation Engineering, Part A: Systems, vol. 150, no. 1, p. 04023129, 2024, doi: 10.1061/jtepbs.teeng-7871."
   },
   {
     "index": 34,

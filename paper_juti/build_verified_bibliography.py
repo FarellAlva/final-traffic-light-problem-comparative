@@ -57,9 +57,9 @@ CURATED_REFS = [
     ("jocher2024yolo",         "DATACITE:10.5281/zenodo.13371572"), # [28] DataCite Zenodo 2024 Ultralytics YOLO official release
     ("ding2022dota",           "10.1109/tpami.2021.3117983"),     # [29] IEEE TPAMI 2022 DOTA aerial OBB object detection
     ("bakirci2024yolo11",      "10.1109/apuavd64488.2024.10765862"), # [30] IEEE APUAVD 2024 Multi-Class Vehicle Detection YOLO11 UAV
-    ("masykuroh2025yolo11",    "10.1109/tssa68467.2025.11303782"), # [31] IEEE TSSA 2025 Accuracy-Latency Ultralytics YOLOv11
+    ("ahmad2026uavobb",        "10.1016/j.dib.2026.112710"),      # [31] Data in Brief 2026 UAV-OBB aerial urban vehicle OBB dataset
     ("zhang2022bytetrack",     "10.1007/978-3-031-20047-2_1"),    # [32] ECCV 2022 ByteTrack multi-object tracking
-    ("othmani2022tracking",    "10.1007/s11042-022-12715-4"),     # [33] Multimedia Tools Appl 2022 traffic video tracking
+    ("su2024mixedcycle",       "10.1061/jtepbs.teeng-7871"),      # [33] ASCE JTE-A 2024 Cycle-length optimization mixed-traffic intersection
     ("harth2022calib",         "10.52825/scp.v2i.120"),           # [34] SUMO Conf Proc 2022 Automated real-world traffic calibration
     ("jithender2022queue",     "10.3311/pptr.17454"),             # [35] Period Polytech Transp Eng 2023 Non-lane queue estimation
     ("little1961queuing",      "10.1287/opre.9.3.383"),           # [36] Operations Research 1961 Little's Law L = lambda W

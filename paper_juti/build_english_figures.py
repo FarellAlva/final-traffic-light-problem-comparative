@@ -112,7 +112,7 @@ def make_fig1_framework():
              "ORB+RANSAC + YOLO11m-OBB\nUnseen-12 4W F1=0.981 (Post-NMS)\nBG-Res Moto (Static F1=0.886)\nCrossings: 57/60 (95% [86-98%])\nByteTrack Survivorship Audited",
              "#F8FAFC", "#0F766E", "#0F766E")
     draw_box(xs[2], y_top, w, h, "3. Cyclo MKJI Calibration",
-             "F_calib=0.5800 (gap 1.5–2.5s sens.)\nLTOR (N=77%, E=25.4%), L=16.0 s\n44m FOV Cap + W_paired,main CI95\nBlind Midday Sat MAPE = 8.7%\nBlind FOV Q MAPE = 34.4% (E +53%)",
+             "F_calib=0.5800 (gap 1.5–2.5s sens.)\nLTOR (N=77%, E=25.4%), L=16.0 s\n44m FOV Cap + W_paired,main CI95\nMidday Sat: E 1.8%, W 15.6% (8.7%)\nMidday FOV Q MAPE = 34.4% (E +53%)",
              "#F8FAFC", "#B45309", "#B45309")
     draw_box(xs[3], y_top, w, h, "4. Dual-Objective Regimes",
              "Easy: Midday (3,220 veh/h, Y=0.49)\nMedium: Morning (3,812 veh/h, Y=0.58)\nHard: 1.35x Stress + C<=120s (Y=0.78)\nJ_eq = W_avg + 0.5 W_max & W_avg\nVal->Test Grid (Paired vs Webster)",
@@ -127,13 +127,13 @@ def make_fig1_framework():
     y_bot = 0.14
     hb = 1.65
     draw_box(0.16, y_bot, 3.30, hb, "5. Unconfounded Metaheuristics",
-             "Matched Clerc-Kennedy (w=0.7298, c=1.49618)\nPSO, ABC (SN=15), DE/rand/1/bin, GA (SBX+Poly)\nHybrid PSO-ABC: Active Bee + Scout (stag=4)\nT=275s, dt=0.5s; R=5 CRN + Elite Re-Ranking\nProportional-Shed + Unclamped Webster",
+             "Matched Clerc-Kennedy (w=0.7298, c=1.49618)\nPSO, ABC (SN=15), DE/rand/1/bin, GA (SBX+Poly)\nHybrid PSO-ABC: Active Bee + Scout (stag=4)\n120s Warm-Up + 275s Eval; R=5 + Re-Rank\nClamped & No-Cycle-Cap (G<=60s) Webster",
              "#ECFDF5", "#059669", "#059669")
     draw_box(3.78, y_bot, 3.05, hb, "6. N=50 Benchmarks & Sweeps",
              "1,100 J_eq + 750 W_avg + 180 R=1 Runs\n900 Equal-Cost ReRank & R=15 Runs\n1,600 Sens + 1,120 Dual Regime Runs\n100-Seed Unseen OOS Test (5000..5099)\n25,250-Eval Val->Test Reference Grid",
              "#FEF3C7", "#D97706", "#D97706")
-    draw_box(7.15, y_bot, 3.24, hb, "7. dJ/dg TOST & Pareto Audit",
-             "k=5 Friedman + Holm + Relative TOST\n±3%/±5% & ±1.0/1.5/2.0s Multi-Margin\nHybrid, PSO, DE equiv across all margins\nHard: Non-Dominated Delay-Equity Pareto\nSeparate J_eq & W_avg 2-D Maps (95% CI)",
+    draw_box(7.15, y_bot, 3.24, hb, "7. ±5% TOST & Trade-Off Audit",
+             "k=5 Friedman + Holm + ±5% A Priori TOST\nHybrid, PSO, DE equiv (p_TOST < 0.001)\nDaytime: Webster matches W_avg directly\nHard (C<=120s): Delay–Equity Trade-Off\nSeparate J_eq & W_avg 2-D Maps (95% CI)",
              "#EFF6FF", "#2563EB", "#2563EB")
 
     ax.annotate("", xy=(1.81, y_bot + hb + 0.07), xytext=(5.30, 2.02),
@@ -427,7 +427,7 @@ def make_fig6_boxplots(exp_rows, wait_rows, stats_sum, wait_stats, grid_ref):
 
     handles = [patches.Patch(facecolor=col, edgecolor=col, alpha=0.7, label=lbl) for _, col, lbl in methods] + [
         plt.Line2D([0], [0], color=C_WEB, lw=1.7, ls="--", label="Webster Optimal"),
-        plt.Line2D([0], [0], color="#16A34A", lw=1.7, ls=":", label="Val->Test Grid Best"),
+        plt.Line2D([0], [0], color="#16A34A", lw=1.7, ls=":", label="Val→Test Grid Best"),
     ]
     ax1.legend(handles=handles, loc="upper left", ncol=2, fontsize=6.8, frameon=True)
     ax2.set_xticks([0, 1, 2])
@@ -466,9 +466,9 @@ def make_fig7_ablation_and_sensitivity(exp_rows, sens, r1_r5, regime_map, overfi
                  label="R=15 High-CRN (200 evals, 3k sims)", color="#D97706", ec="#0F172A", lw=0.6)
     for i in range(3):
         ax1.hlines(web_v[i], i - 0.39, i + 0.39, color=C_WEB, ls="--", lw=1.6, label="Webster Clamped" if i == 0 else "")
-        ax1.hlines(grd_v[i], i - 0.39, i + 0.39, color="#DC2626", ls=":", lw=1.6, label="Val->Test Grid Best" if i == 0 else "")
+        ax1.hlines(grd_v[i], i - 0.39, i + 0.39, color="#DC2626", ls=":", lw=1.6, label="Val→Test Grid Best" if i == 0 else "")
         ax1.text(i, rr_med[i] + rr_iqr[i] + 0.7, f"{rr_med[i]:.2f}", ha="center", va="bottom", fontsize=6.8, fontweight="bold", color="#047857")
-    ax1.text(0.02, 0.56, "Active NoScout/NoBee: ±3% TOST (p<0.0001)\nEqual-Cost R=5 vs R=1@3k: Med -3.2s | Hard -1.8s",
+    ax1.text(0.02, 0.56, "Active NoScout/NoBee: ±5% TOST (p<0.0001)\nEqual-Cost R=5 vs R=1@3k: Med -3.2s | Hard -1.8s",
              transform=ax1.transAxes, ha="left", va="top", fontsize=6.3, fontweight="bold",
              bbox=dict(boxstyle="round,pad=0.24", fc="#FEF3C7", ec="#D97706", alpha=0.92))
     ax1.set_xticks(x_l)
@@ -622,4 +622,4 @@ if __name__ == "__main__":
     make_fig6_boxplots(exp_rows, wait_rows, stats_sum, wait_stats, grid_ref)
     make_fig7_ablation_and_sensitivity(exp_rows, sens, r1_r5, regime_map, overfit, grid_ref)
     make_fig8_domain_impact(stats_sum)
-    print(f"\n[SUCCESS] Generated all 8 updated English v6 JUTI figures in {OUT_DIR}")
+    print(f"\n[SUCCESS] Generated all 8 updated English v7 JUTI figures in {OUT_DIR}")
