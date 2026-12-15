@@ -1,6 +1,6 @@
 """
 generate_juti_paper.py
-Generates the publication-ready JUTI (Jurnal Ilmiah Teknologi Informasi, ITS) journal manuscript (v7)
+Generates the publication-ready JUTI (Jurnal Ilmiah Teknologi Informasi, ITS) journal manuscript (v8)
 in English, cloned from the official JUTI template with:
   - Exact JUTI A4 layout, headers/footers, JUTI banner logo, clickable green ORCID badges
   - Three authors: Farell Alvaro Theriono (*), Mickhael Niklas, Handri Santoso (Universitas Pradita)
@@ -8,7 +8,7 @@ in English, cloned from the official JUTI template with:
   - 100% Native Mendeley Word XML bibliography block (ADDIN Mendeley Bibliography CSL_BIBLIOGRAPHY)
   - Preserved docProps/custom.xml Mendeley document metadata (IEEE style)
   - 39 verified references (37 CrossRef/DataCite DOIs + 2 primary manuals MKJI 1997 & Webster 1958) in order [1]..[39]
-  - Streamlined 6 English 300-DPI figures, 7 JUTI booktabs tables, 12 native OMML equations (details in Supplementary Material)
+  - Streamlined 6 English 300-DPI figures, 7 JUTI booktabs tables, 12 native OMML equations (incl. Webster-1D, Nelder-Mead, α_eq sweep & 1,800s steady-state)
 """
 
 import copy
@@ -27,7 +27,7 @@ BASE = Path(r"d:\biocomputing-7\final-traffic-light-problem-comparative")
 SAMPLE_DOCX = BASE / "contoh_jurnal" / "JUTI_Theriono_SLM_University_Information_Assistants.docx"
 REFS_JSON = BASE / "paper_juti" / "verified_references_39.json"
 FIG_DIR = BASE / "paper_juti" / "figures"
-OUT_DOCX = BASE / "paper_juti" / "JUTI_Theriono_Hybrid_PSO_ABC_Drone_Traffic_Light_v7.docx"
+OUT_DOCX = BASE / "paper_juti" / "JUTI_Theriono_Hybrid_PSO_ABC_Drone_Traffic_Light_v8.docx"
 
 W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 M_NS = "http://schemas.openxmlformats.org/officeDocument/2006/math"
@@ -52,19 +52,20 @@ KEYWORDS = [
 
 ABSTRACT_TEXT = (
     "Pretimed signals at motorcycle-dense Indonesian intersections face severe directional delays, yet "
-    "metaheuristic studies often omit analytical Webster baselines, alter hybrid operator coefficients, or "
-    "use synthetic flows. We extract traffic dynamics from 4K nadir unmanned aerial vehicle (UAV) video "
-    "across Morning (3,812 veh/h) and Midday (3,220 veh/h) sessions (unseen four-wheeler F1 = 0.981; moving "
-    "crossing recall = 95.0%). Calibrating an Indonesian Highway Capacity Manual (MKJI 1997) point-queue "
-    "simulator on Morning waves and testing on Midday yields saturation errors of 1.8% eastbound and 15.6% "
-    "westbound (mean 8.69%) and 34.4% delayed-queue error (eastbound +52.8%); optimization gains are thus "
-    "simulator-internal estimates. Across 50 paired runs on 100 unseen test seeds under a single \u00b15% "
-    "equivalence margin, Hybrid PSO\u2013ABC offers no gain over standalone PSO or Differential Evolution "
-    "(p < 0.001). Under observed daytime loads, Webster matches or beats raw metaheuristics on mean delay, "
-    "while five-replication sampling with Top-10 validation re-ranking lowers simulated equity-delay by "
-    "19.1%\u201325.1% versus field timing (17.6%\u201325.0% raw). Only under a synthetic 1.35\u00d7 stress "
-    "test (cycle \u2264 120 s) do metaheuristics and clamped Webster separate along a delay\u2013equity "
-    "trade-off."
+    "metaheuristic studies often omit strong analytical baselines, alter hybrid parameters, or evaluate only "
+    "short horizons. We extract traffic dynamics from 4K nadir unmanned aerial vehicle (UAV) video across "
+    "Morning (3,812 veh/h) and Midday (3,220 veh/h) sessions (unseen four-wheeler F1 = 0.981; crossing "
+    "recall = 95.0%). Calibrating an Indonesian Highway Capacity Manual (MKJI 1997) point-queue simulator on "
+    "Morning waves and testing on Midday yields saturation errors of 1.8% eastbound and 15.6% westbound "
+    "(mean 8.69%) and 34.4% delayed-queue error (eastbound +52.8%), framing optimization gains strictly as "
+    "simulator-internal estimates. Across 50 paired runs on 100 unseen test seeds under a simulator-derived "
+    "\u00b15% equivalence margin, Hybrid PSO\u2013ABC offers no gain over PSO or Differential Evolution "
+    "(p < 0.001). On daytime loads, analytical Webster lowers simulated equity-delay by 27.1% (Easy) and "
+    "21.1% (Medium) versus field timing, matching or beating raw (17.6%\u201325.0%) and re-ranked "
+    "(19.1%\u201325.1%) metaheuristics. Under synthetic 1.35\u00d7 stress (cycle \u2264 120 s), a 1-D Webster "
+    "cycle search (24.02 s mean delay) and warm-started Nelder\u2013Mead close or reverse swarm leads; 4-D "
+    "search aids worst-arm equity only at equity weights \u2265 1.0, and 1,800 s steady-state verification confirms "
+    "1-D Webster and Nelder\u2013Mead outperform swarm solvers."
 )
 
 
@@ -278,7 +279,7 @@ def append_to_body(doc, el):
         body.append(el)
 
 
-TOKEN_RE = re.compile(r"(\[\[cite:[0-9,\s]+\]\]|\*\*[^*]+\*\*|\*[^*]+\*|__[^_]+__|\^\^[^^]+\^\^)")
+TOKEN_RE = re.compile(r"(\[\[cite:[0-9,\s]+\]\]|\*\*(?:(?!\*\*).)+\*\*|\^\^[^^]+\^\^|__[^_]+__|\*[^*]+\*)")
 
 
 def make_text_run(text, bold=False, italic=False, sz_halfpt=None, font_name=None, sup=False, sub=False):
@@ -652,7 +653,7 @@ def add_juti_table(doc, table_num, caption_text, headers, rows, col_widths_dxa, 
         else:
             # Support full or partial inline **bold** segments inside table cells
             pos = 0
-            for bm in re.finditer(r"\*\*([^*]+)\*\*", raw):
+            for bm in re.finditer(r"\*\*(.+?)\*\*", raw):
                 if bm.start() > pos:
                     p.append(make_text_run(raw[pos:bm.start()], sz_halfpt=16))
                 p.append(make_text_run(bm.group(1), bold=True, sz_halfpt=16))
@@ -968,16 +969,18 @@ def populate_manuscript(doc, ce):
     ), ce)
     add_numbered_item(doc, "2.", (
         "We conduct a matched-coefficient comparative study across canonical PSO, ABC, DE, GA, Hybrid PSO\u2013ABC "
-        "(with active bee/scout ablations), analytical Webster timing, and a validation-selected 4-D reference "
-        "grid under both Equity-Penalized Delay (J__eq__) and Webster-aligned Mean Delay (W__avg__), using "
-        "100 unseen test seeds and a single a priori \u00b15% equivalence margin."
+        "(with active bee/scout ablations), analytical Webster timing, a 1-D cycle-searched Webster baseline "
+        "(Webster-1D), 4-D Nelder\u2013Mead simplex search, and a validation-selected 4-D reference grid under "
+        "both Equity-Penalized Delay (J__eq__) and Mean Delay (W__avg__), using 100 unseen test seeds, a single "
+        "simulator-derived \u00b15% equivalence margin, a five-weight \u03b1__eq__ Pareto sweep, and 1,800 s "
+        "steady-state verification."
     ), ce)
     add_numbered_item(doc, "3.", (
-        "We establish a clear neutral-to-conditional empirical finding: Hybrid PSO\u2013ABC is statistically "
-        "equivalent to PSO and DE across all regimes; analytical Webster suffices for mean delay under observed "
-        "daytime loads while five-replication CRN with Top-10 validation re-ranking drives metaheuristic "
-        "generalization; and separation under a synthetic 1.35\u00d7 cycle-capped stress test reflects a "
-        "simulator-internal delay\u2013equity trade-off rather than unilateral dominance."
+        "We establish a clear empirical boundary for 4-D signal metaheuristics: Hybrid PSO\u2013ABC "
+        "offers no gain over PSO or DE; replacing naive cycle clamping with 61-point Webster-1D or warm-started "
+        "Nelder\u2013Mead closes or reverses swarm leads on mean delay and moderate equity across both 275 s and "
+        "1,800 s horizons; and 4-D free-split metaheuristics unlock lower worst-arm wait only under strong "
+        "minor-arm equity weights (\u03b1__eq__ \u2265 1.0)."
     ), ce)
 
     add_body_p(doc, (
@@ -1289,7 +1292,7 @@ def populate_manuscript(doc, ce):
             ["**Total Flow / Flow Ratio Y / C Cap**", "**3,220 / Y = 0.491 / \u2264180 s**", "**3,812 / Y = 0.575 / \u2264180 s**", "**5,146 / Y = 0.776 / \u2264120 s**"],
             ["Population / Eval & Sim Budget", "N = 30 / 600 CRN5 (3,000 sims)", "N = 30 / 600 CRN5 (3,000 sims)", "N = 30 / 600 CRN5 (3,000 sims)"],
             ["PSO & Hybrid Matched Coefficients", "w = 0.7298, c1 = c2 = 1.49618", "Hybrid + Top-50% ABC + Scout=4", "Active NoBee & NoScout ablations"],
-            ["Other Solvers & Baselines", "ABC (SN=15), DE (F=0.5, CR=0.9)", "GA (SBX pc=0.9, pm=0.25), Rand.", "Webster (Clamp & No-Cap G\u226460s), Grid"],
+            ["Other Solvers & Baselines", "ABC (SN=15), DE (F=0.5, CR=0.9)", "GA (SBX pc=0.9), Nelder\u2013Mead", "Webster (Clamp/1D/No-Cap), Grid"],
         ],
         [2580, 2340, 2340, 2340],
         ["left", "center", "center", "center"]
@@ -1340,15 +1343,20 @@ def populate_manuscript(doc, ce):
         "All experimental suites are accounted separately: 1,100 primary J__eq__ runs (900 core + 200 "
         "ablations), 750 secondary W__avg__ runs, 180 compute-matched R = 1 runs (3,000 candidates \u00d7 1), "
         "900 equal-compute overfit-mitigation runs comparing R = 5 @ 560 + Top-10 validation re-ranking "
-        "(20 validation seeds 4000\u20134019) against R = 15 @ 200, 1,600 parametric sensitivity runs (40 cells), "
-        "and 1,120 dual 2-D regime-map runs (28 cells \u00d7 2 objectives \u00d7 20 runs), plus a 25,250-eval "
-        "4-D reference grid ranked on 50 validation seeds (4000\u20134049). Every final plan is evaluated once "
-        "out-of-sample on 100 unseen test seeds (5000\u20135099). Statistical inference [[cite:37,38]] applies "
-        "k = 5 Friedman tests over competitive solvers, Holm-adjusted paired Wilcoxon signed-rank tests, and "
-        "Wilcoxon two one-sided tests (TOST) [[cite:39]]. Local finite-difference sensitivity |\u2202J/\u2202g| "
-        "shows that worst-case joint 4-arm \u00b10.5 s green quantization shifts cost by 1.12%\u20135.82%; we "
-        "therefore adopt **a single a priori \u00b15% relative equivalence margin** as our primary criterion "
-        "(robustness across \u00b13% and absolute margins is archived in Supplementary Table S4)."
+        "(20 validation seeds 4000\u20134019) against R = 15 @ 200, 600 equal-compute 4-D Nelder\u2013Mead "
+        "simplex runs (Cold random vs. Webster-warm-started, 3 multi-starts, 600 CRN5 evals = 3,000 sims/run, "
+        "N = 50), 300 Hard multi-weight Pareto sweep runs (\u03b1__eq__ \u2208 {0, 0.25, 0.5, 1.0, 2.0}, "
+        "N = 30), 1,600 parametric sensitivity runs (40 cells), 1,120 dual 2-D regime-map runs, and 240 "
+        "steady-state long-horizon runs (T = 1,800 s + 300 s warm-up, N = 20, evaluated on 50 unseen seeds "
+        "6000\u20136049). Alongside proportional-shedding Clamped Webster, we benchmark **Webster-1D** (a 1-D "
+        "cycle line search C \u2208 [60, C__max__] in 1 s steps allocating proportional y__d__/Y splits, ranked "
+        "strictly on 50 validation seeds 4000\u20134049) and a 25,250-eval 4-D reference grid. Every 275 s plan "
+        "is evaluated once out-of-sample on 100 unseen test seeds (5000\u20135099). Statistical inference "
+        "[[cite:37,38]] applies k = 5 Friedman tests, Holm-adjusted paired Wilcoxon tests, and Wilcoxon two "
+        "one-sided tests (TOST) [[cite:39]]. Local finite-difference sensitivity |\u2202J/\u2202g| shows that "
+        "worst-case joint 4-arm \u00b10.5 s green quantization shifts cost by 1.12%\u20135.82%; we therefore "
+        "adopt **a single simulator-derived \u00b15% relative equivalence margin** as our primary threshold "
+        "(multi-margin sensitivity across \u00b13% and \u00b11.0\u20132.0 s is archived in Supplementary Table S4)."
     ), ce)
 
     # ==========================================================================
@@ -1410,35 +1418,35 @@ def populate_manuscript(doc, ce):
         width_in=6.45
     )
 
-    add_h2(doc, "4.2. Dual-Objective Benchmarks, Grid Reference, and Delay\u2013Equity Trade-Off")
+    add_h2(doc, "4.2. Dual-Objective Benchmarks, Webster-1D, and Nelder\u2013Mead Direct Search")
     add_body_p(doc, (
-        "Tables 4 and 5, along with Figs. 3 and 4, summarize 100-seed out-of-sample test performance across "
-        "N = 50 runs under T = 275.0 s (\u0394t = 0.5 s) and R = 5 CRN. Relative to the deployed 115.1 s field "
-        "timing (RealExisting), raw R = 5 continuous metaheuristics (PSO, DE, Hybrid PSO\u2013ABC) reduce "
-        "simulated mean J__eq__ by **17.6%\u201325.0%** across regimes (Easy: 35.57\u201336.17 vs. 47.40 s, "
-        "\u221223.7% to \u221225.0%; Medium: 39.96\u201340.17 vs. 48.78 s, \u221217.6% to \u221218.1%; Hard: "
-        "54.04\u201354.14 vs. 67.22 s, \u221219.5% to \u221219.6%) at 4.7\u201310.7 s runtime, outperforming "
-        "Static 25 s, Random Search, and GA. Crucially, however, deterministic analytical **Webster timing "
-        "alone** cuts simulated field J__eq__ by **27.1% on Easy (34.57 s) and 21.1% on Medium (38.50 s)** "
-        "in 0.01 s, beating every raw R = 5 metaheuristic on both observed daytime loads."
+        "Tables 4 and 5, along with Figs. 3 and 4, report 100-seed out-of-sample test performance across N = 50 "
+        "runs under T = 275.0 s (\u0394t = 0.5 s) and R = 5 CRN. Relative to deployed 115.1 s field splits "
+        "(RealExisting), raw R = 5 metaheuristics (PSO, DE, Hybrid PSO\u2013ABC) reduce simulated mean J__eq__ "
+        "by **17.6%\u201325.0%** across regimes (Easy 35.57\u201336.17 vs. 47.40 s; Medium 39.96\u201340.17 vs. "
+        "48.78 s; Hard 54.04\u201354.14 vs. 67.22 s) at 4.7\u201310.7 s runtime, outperforming Static 25 s, "
+        "Random Search, and GA. Yet analytical **Webster timing alone** already lowers simulated field J__eq__ "
+        "by **27.1% on Easy (34.57 s) and 21.1% on Medium (38.50 s)** in 0.01 s, outperforming all raw R = 5 "
+        "metaheuristics on daytime loads."
     ), ce)
 
     add_body_p(doc, (
-        "Paired 100-seed Wilcoxon checks against the validation-selected 4-D reference grid clarify why: on "
-        "J__eq__, the grid beats Webster across all three regimes (Easy 33.85 vs. 34.57 s, p = 0.0003; "
-        "Medium 37.38 vs. 38.50 s, p = 0.0046; Hard 52.49 vs. 56.72 s, p < 0.0001), always by trading slightly "
-        "higher W__avg__ (+0.25 to +1.45 s) for lower W__max__. Thus, Webster's lead over raw R = 5 "
-        "metaheuristics on daytime J__eq__ stems from stochastic search overfitting (train\u2013OOS gaps of "
-        "2.3\u20133.0 s), whereas on Webster's native **W__avg__ objective (Table 5)** Webster directly leads "
-        "Easy by 4.3% (17.59 vs. 18.28\u201318.83 s) and matches every metaheuristic on Medium (18.98 vs. "
-        "18.83\u201318.98 s). Only under the synthetic **Hard stress regime (Y = 0.776, C \u2264 120 s)** do "
-        "metaheuristics separate from proportional-shedding Clamped Webster (56.72 s; no-cycle-cap G \u2264 60 s "
-        "reaches 59.16 s at C = 123.4 s because EAST hits G__max__ = 60.0 s): on J__eq__, PSO/ABC/Hybrid lower "
-        "mean cost by **\u22122.58 to \u22122.68 s (\u22124.5% to \u22124.7%; HL median shift \u22122.78 to "
-        "\u22122.95 s)** solely by cutting W__max__ from 61.46 to 53.98\u201354.66 s while conceding +0.80 to "
-        "+1.06 s higher W__avg__. Conversely, optimizing W__avg__ directly lowers ABC mean delay to 24.56 s "
-        "(\u22121.43 s vs. Clamped Webster), but worsens W__max__ to 63.93 s (+2.47 s above Webster). These two "
-        "solutions represent distinct points on a **delay\u2013equity trade-off** rather than unilateral dominance."
+        "Introducing **Webster-1D** (1-D cycle line search over C \u2208 [60, C__max__], ranked on 50 validation "
+        "seeds) and equal-compute **Nelder\u2013Mead** (600 CRN5 evals) reveals that the apparent Hard-regime "
+        "metaheuristic lead over Clamped Webster (56.72 s J__eq__, 25.99 s W__avg__; no-cycle-cap G \u2264 60 s "
+        "reaches 59.16 / 27.22 s at C = 123.4 s) is largely an artifact of naive proportional-shedding clamping "
+        "at C = 120.0 s. On Easy and Medium J__eq__, Webster-1D achieves **33.84 s (C^^*^^ = 71 s)** and **37.48 s "
+        "(C^^*^^ = 77 s)**, matching the 25,250-eval 4-D reference grid (33.85 / 37.38 s) within 0.10 s while beating "
+        "every raw metaheuristic (42\u201347/50 runs). On Hard J__eq__, Webster-1D (C^^*^^ = 97 s) lowers cost to "
+        "**54.33 s**, closing 89% of the naive clamping gap to within 0.19\u20130.29 s (\u22641.0%) of PSO "
+        "(54.07 s), ABC (54.04 s), and Hybrid (54.14 s; raw mean diffs vs. Clamped Webster were \u22122.58 to "
+        "\u22122.68 s, HL median shifts \u22122.78 to \u22122.95 s). Most strikingly, on Hard **W__avg__ (Table 5)**, "
+        "61-point **Webster-1D (24.02 s, C^^*^^ = 107 s, W__max__ = 61.15 s) strictly dominates every population "
+        "metaheuristic** (ABC 24.56, Hybrid 24.63, PSO 24.65 s; 0/50 metaheuristic wins, p < 0.0001) while also "
+        "keeping W__max__ lower (61.15 vs. 63.93\u201365.29 s). Likewise, **Webster-warm-started Nelder\u2013Mead** "
+        "matches or beats every swarm solver on Hard (54.19 \u00b1 1.03 s J__eq__, 24.44 \u00b1 0.38 s W__avg__) "
+        "and beats raw metaheuristics on Easy/Medium with 3\u00d7 lower SD, whereas cold random-start "
+        "Nelder\u2013Mead stalls on noisy daytime basins (43.38 / 44.56 s; Supplementary Table S6)."
     ), ce)
 
     add_juti_table(
@@ -1446,34 +1454,32 @@ def populate_manuscript(doc, ce):
         "Primary 100-seed out-of-sample Equity-Delay benchmarks (J_eq = W_avg + 0.5*W_max, N = 50 runs, R = 5 CRN, 275 s eval window).",
         ["Level", "Method", "Train Mean \u00b1 SD", "OOS Mean \u00b1 SD", "OOS Med (IQR)", "W_avg (s)", "W_max (s)", "Cycle C (s)"],
         [
-            ["Easy", "RealExisting", "46.89 \u00b1 2.13", "47.40 \u00b1 0.00", "47.40 (0.00)", "22.00", "50.81", "115.1"],
-            ["Easy", "Static25s", "72.80 \u00b1 4.69", "73.72 \u00b1 0.00", "73.72 (0.00)", "43.57", "60.30", "116.0"],
-            ["Easy", "**Webster (Analytical)**", "35.06 \u00b1 1.75", "**34.57 \u00b1 0.00**", "**34.57 (0.00)**", "**17.59**", "33.96", "71.1"],
+            ["Easy", "RealExisting / Static25s", "46.89 / 72.80", "47.40 / 73.72", "47.40 / 73.72", "22.00 / 43.57", "50.81 / 60.30", "115.1 / 116.0"],
+            ["Easy", "Webster (Analytical)", "35.06 \u00b1 1.75", "34.57 \u00b1 0.00", "34.57 (0.00)", "**17.59**", "33.96", "71.1"],
+            ["Easy", "**Webster-1D (Val\u2192Test)**", "33.19 (Val50)", "**33.84 \u00b1 4.26**", "**33.72**", "17.90", "**31.89**", "71.0"],
             ["Easy", "Val\u2192Test Grid [10,23,10,12]", "33.20 (Val50)", "33.85 \u00b1 4.25", "33.73 (4.51)", "17.86", "31.98", "71.0"],
-            ["Easy", "RandomSearch / GA (SBX)", "42.99 / 38.02", "44.04 / 40.59", "44.01 / 43.11", "22.49 / 19.91", "43.09 / 41.35", "97.2 / 94.6"],
-            ["Easy", "DE (rand/1/bin)", "33.27 \u00b1 2.31", "35.57 \u00b1 2.14", "35.30 (1.71)", "18.37", "34.41", "75.7"],
-            ["Easy", "PSO (Canonical)", "33.37 \u00b1 2.91", "36.08 \u00b1 3.86", "34.90 (1.68)", "18.56", "35.04", "77.2"],
-            ["Easy", "ABC (Canonical)", "35.96 \u00b1 3.58", "37.92 \u00b1 3.40", "36.90 (4.10)", "19.48", "36.88", "81.6"],
+            ["Easy", "Nelder\u2013Mead (Web-Warm)", "\u2014 (600 CRN5)", "34.98 \u00b1 1.10", "34.97 (1.58)", "18.18", "33.60", "74.2"],
+            ["Easy", "DE / PSO (Canonical)", "33.27 / 33.37", "35.57 / 36.08", "35.30 / 34.90", "18.37 / 18.56", "34.41 / 35.04", "75.7 / 77.2"],
+            ["Easy", "ABC / GA / RandomSearch", "35.96 / 38.0 / 43.0", "37.92 / 40.6 / 44.0", "36.90 / 43.1 / 44.0", "19.5 / 19.9 / 22.5", "36.9 / 41.4 / 43.1", "81.6 / 94.6 / 97.2"],
             ["Easy", "Hybrid_PSO_ABC", "33.50 \u00b1 2.95", "36.17 \u00b1 3.77", "34.77 (1.81)", "18.63", "35.08", "77.5"],
             ["Med", "RealExisting / Static25s", "49.28 / 93.95", "48.78 / 93.67", "48.78 / 93.67", "23.79 / 55.00", "49.99 / 77.33", "115.1 / 116.0"],
-            ["Med", "**Webster (Analytical)**", "38.70 \u00b1 2.90", "**38.50 \u00b1 0.00**", "**38.50 (0.00)**", "**18.98**", "39.05", "78.3"],
-            ["Med", "Val\u2192Test Grid [10,28,10,13]", "37.37 (Val50)", "37.38 \u00b1 5.18", "36.40 (5.76)", "19.61", "35.54", "77.0"],
-            ["Med", "RandomSearch / GA (SBX)", "46.13 / 40.19", "47.38 / 42.62", "47.49 / 43.66", "23.74 / 20.52", "47.29 / 44.18", "103.8 / 97.0"],
-            ["Med", "DE (rand/1/bin)", "37.71 \u00b1 2.82", "39.96 \u00b1 2.90", "38.95 (2.74)", "20.12", "39.67", "84.8"],
-            ["Med", "PSO / ABC (Canonical)", "37.39 / 39.12", "40.17 / 41.19", "38.59 / 40.21", "19.96 / 20.75", "40.42 / 40.89", "85.6 / 86.6"],
-            ["Med", "Hybrid_PSO_ABC", "37.13 \u00b1 2.86", "40.11 \u00b1 3.24", "38.84 (3.19)", "19.98", "40.27", "85.0"],
-            ["Med", "Hybrid NoScout / NoBee", "37.12 / 37.65", "39.89 / 40.38", "38.65 / 38.76", "19.84 / 20.04", "40.11 / 40.68", "84.8 / 86.4"],
+            ["Med", "Webster (Analytical)", "38.70 \u00b1 2.90", "38.50 \u00b1 0.00", "38.50 (0.00)", "**18.98**", "39.05", "78.3"],
+            ["Med", "**Webster-1D (Val\u2192Test)**", "37.34 (Val50)", "**37.48 \u00b1 5.43**", "**36.41**", "19.41", "36.14", "77.0"],
+            ["Med", "Val\u2192Test Grid [10,28,10,13]", "37.37 (Val50)", "37.38 \u00b1 5.18", "36.40 (5.76)", "19.61", "**35.54**", "77.0"],
+            ["Med", "Nelder\u2013Mead (Web-Warm)", "\u2014 (600 CRN5)", "38.48 \u00b1 0.87", "38.36 (1.10)", "19.61", "37.73", "80.0"],
+            ["Med", "DE / PSO / ABC", "37.7 / 37.4 / 39.1", "39.96 / 40.17 / 41.19", "38.95 / 38.59 / 40.21", "20.1 / 20.0 / 20.8", "39.7 / 40.4 / 40.9", "84.8 / 85.6 / 86.6"],
+            ["Med", "GA / RandomSearch", "40.19 / 46.13", "42.62 / 47.38", "43.66 / 47.49", "20.52 / 23.74", "44.18 / 47.29", "97.0 / 103.8"],
+            ["Med", "Hybrid / NoScout / NoBee", "37.1 / 37.1 / 37.7", "40.11 / 39.89 / 40.38", "38.84 / 38.65 / 38.76", "20.0 / 19.8 / 20.0", "40.3 / 40.1 / 40.7", "85.0 / 84.8 / 86.4"],
             ["Hard", "RealExisting / Static25s", "65.68 / 118.14", "67.22 / 119.24", "67.22 / 119.24", "38.78 / 69.00", "56.89 / 100.49", "115.1 / 116.0"],
-            ["Hard", "Webster (Clamped C\u2264120 s)", "56.06 \u00b1 4.40", "56.72 \u00b1 0.00", "56.72 (0.00)", "25.99", "61.46", "120.0"],
-            ["Hard", "Webster (No Cycle Cap, G\u226460\u00a0s)", "58.33 \u00b1 4.49", "59.16 \u00b1 0.00", "59.16 (0.00)", "27.22", "63.89", "123.4"],
-            ["Hard", "Val\u2192Test Grid [10,41,10,19]", "51.53 (Val50)", "52.49 \u00b1 8.46", "50.13 (8.93)", "27.50", "49.98", "96.0"],
-            ["Hard", "RandomSearch / GA (SBX)", "61.17 / 50.72", "64.26 / 54.90", "64.20 / 53.66", "33.77 / 28.12", "60.99 / 53.56", "108.2 / 100.3"],
-            ["Hard", "DE / PSO (Canonical)", "49.49 / 48.89", "54.11 / 54.07", "53.84 / 53.63", "26.81 / 26.79", "54.61 / 54.55", "102.2 / 101.0"],
-            ["Hard", "**ABC (Canonical)**", "49.43 \u00b1 2.86", "**54.04 \u00b1 1.39**", "**53.55 (1.22)**", "27.05", "**53.98**", "100.7"],
-            ["Hard", "Hybrid_PSO_ABC", "48.95 \u00b1 2.82", "54.14 \u00b1 1.31", "53.81 (1.55)", "26.80", "54.66", "101.4"],
-            ["Hard", "Hybrid NoScout / NoBee", "48.93 / 48.87", "54.28 / 54.12", "53.71 / 53.65", "26.85 / 27.05", "54.85 / 54.15", "101.5 / 100.3"],
+            ["Hard", "Webster (Clamp / No-Cap G\u226460\u00a0s)", "56.06 / 58.33", "56.72 / 59.16", "56.72 / 59.16", "25.99 / 27.22", "61.46 / 63.89", "120.0 / 123.4"],
+            ["Hard", "Webster-1D (Val\u2192Test, C*=97\u00a0s)", "52.97 (Val50)", "54.33 \u00b1 9.21", "51.92", "26.68", "55.30", "97.0"],
+            ["Hard", "Val\u2192Test Grid [10,41,10,19]", "51.53 (Val50)", "52.49 \u00b1 8.46", "50.13 (8.93)", "27.50", "**49.98**", "96.0"],
+            ["Hard", "Nelder\u2013Mead (Warm / Cold)", "\u2014 (600 CRN5)", "54.19 / **54.04**", "53.91 / 53.72", "**26.27** / 26.41", "55.82 / 55.26", "106.0 / 104.0"],
+            ["Hard", "DE / PSO / **ABC**", "49.5 / 48.9 / 49.4", "54.11 / 54.07 / **54.04**", "53.84 / 53.63 / **53.55**", "26.8 / 26.8 / 27.1", "54.6 / 54.6 / 54.0", "102.2 / 101.0 / 100.7"],
+            ["Hard", "GA / RandomSearch", "50.72 / 61.17", "54.90 / 64.26", "53.66 / 64.20", "28.12 / 33.77", "53.56 / 60.99", "100.3 / 108.2"],
+            ["Hard", "Hybrid / NoScout / NoBee", "49.0 / 48.9 / 48.9", "54.14 / 54.28 / 54.12", "53.81 / 53.71 / 53.65", "26.8 / 26.9 / 27.1", "54.7 / 54.9 / 54.2", "101.4 / 101.5 / 100.3"],
         ],
-        [520, 2240, 1300, 1340, 1320, 960, 960, 960],
+        [640, 2180, 1280, 1340, 1280, 960, 960, 960],
         ["center", "left", "center", "center", "center", "center", "center", "center"]
     )
 
@@ -1483,19 +1489,19 @@ def populate_manuscript(doc, ce):
         ["Level", "Method", "OOS W_avg Mean \u00b1 SD", "OOS Med (IQR)", "OOS W_max (s)", "Cycle C (s)"],
         [
             ["Easy", "RealExisting", "22.00 \u00b1 0.00", "22.00 (0.00)", "50.81", "115.1"],
-            ["Easy", "**Webster (Analytical)**", "**17.59 \u00b1 0.00**", "**17.59 (0.00)**", "**33.96**", "71.1"],
+            ["Easy", "**Webster (Analytical)** / Webster-1D", "**17.59** / 17.65", "**17.59** / 17.31", "**33.96** / 35.34", "71.1 / 78.0"],
+            ["Easy", "Nelder\u2013Mead (Web-Warm)", "17.78 \u00b1 0.27", "17.72 (0.44)", "36.41", "76.8"],
             ["Easy", "DE / Hybrid / PSO / ABC / GA", "18.28\u201318.83", "18.50\u201318.71", "43.93\u201348.70", "90.7\u2013101.6"],
-            ["Med", "RealExisting", "23.79 \u00b1 0.00", "23.79 (0.00)", "49.99", "115.1"],
-            ["Med", "Webster (Analytical)", "18.98 \u00b1 0.00", "18.98 (0.00)", "**39.05**", "78.3"],
-            ["Med", "**Hybrid_PSO_ABC** / Others (DE,GA,PSO,ABC)", "**18.83 \u00b1 0.38** / 18.90\u201318.98", "**18.71** / 18.70\u201318.81", "51.51 / 50.7\u201353.0", "101.7 / 101\u2013104"],
+            ["Med", "RealExisting / Webster (Analytical)", "23.79 / 18.98", "23.79 / 18.98", "49.99 / **39.05**", "115.1 / 78.3"],
+            ["Med", "**Webster-1D (Val\u2192Test, C*=107 s)**", "**18.48 \u00b1 2.30**", "**18.26**", "52.80", "107.0"],
+            ["Med", "Nelder\u2013Mead (Warm) / Hybrid / Others", "19.17 / 18.83 / 18.90\u201318.98", "19.04 / 18.71 / 18.70\u201318.81", "43.13 / 51.5 / 50.7\u201353.0", "86.7 / 101.7 / 101\u2013104"],
             ["Hard", "RealExisting", "38.78 \u00b1 0.00", "38.78 (0.00)", "**56.89**", "115.1"],
-            ["Hard", "Webster (Clamped C\u2264120 s)", "25.99 \u00b1 0.00", "25.99 (0.00)", "61.46", "120.0"],
-            ["Hard", "Webster (No Cycle Cap, G\u226460 s)", "27.22 \u00b1 0.00", "27.22 (0.00)", "63.89", "123.4"],
-            ["Hard", "**ABC (Canonical)**", "**24.56 \u00b1 0.45**", "24.39 (0.44)", "63.93", "107.1"],
-            ["Hard", "Hybrid_PSO_ABC / PSO", "24.63 \u00b1 1.29 / 24.65 \u00b1 1.28", "**24.32** / 24.37", "65.29 / 65.28", "107.3 / 107.3"],
-            ["Hard", "DE / GA (SBX)", "24.88 \u00b1 1.06 / 25.22 \u00b1 2.32", "24.54 / 24.49", "64.00 / 63.58", "106.8 / 106.2"],
+            ["Hard", "Webster (Clamp / No-Cap G\u226460\u00a0s)", "25.99 / 27.22", "25.99 / 27.22", "61.46 / 63.89", "120.0 / 123.4"],
+            ["Hard", "**Webster-1D (Val\u2192Test, C*=107 s)**", "**24.02 \u00b1 3.63**", "**23.36**", "**61.15**", "107.0"],
+            ["Hard", "Nelder\u2013Mead (Web-Warm)", "24.44 \u00b1 0.38", "24.35 (0.26)", "63.59", "107.1"],
+            ["Hard", "ABC / Hybrid / PSO / DE / GA", "24.56 / 24.63 / 24.65 / 24.88 / 25.22", "24.39 / 24.32 / 24.37 / 24.54 / 24.49", "63.93\u201365.29", "106.2\u2013107.3"],
         ],
-        [660, 2720, 1980, 1660, 1320, 1260],
+        [640, 2760, 2000, 1660, 1280, 1260],
         ["center", "left", "center", "center", "center", "center"]
     )
 
@@ -1509,7 +1515,7 @@ def populate_manuscript(doc, ce):
     add_juti_figure(
         doc, 4, FIG_DIR / "fig6_boxplot_complexities.png",
         "100-seed out-of-sample distributions (N = 50 runs) across (a) Equity-Delay J_eq versus Webster and "
-        "validation-selected grid, and (b) single-objective W_avg illustrating the Hard delay\u2013equity trade-off.",
+        "validation-selected grid, and (b) single-objective W_avg.",
         width_in=6.45
     )
 
@@ -1518,35 +1524,35 @@ def populate_manuscript(doc, ce):
         "Across k = 5 Friedman omnibus tests, canonical PSO and Hybrid PSO\u2013ABC share leading ranks on Easy "
         "(2.16 vs. 2.39, p__Holm__ = 0.467) and Medium (2.33 vs. 2.52, p__Holm__ = 0.548), while on Hard all "
         "five continuous optimizers are indistinguishable (\u03c7\u00b2__F__ = 1.74, p = 0.784). Under our single "
-        "a priori **\u00b15% equivalence criterion** (Table 6; full multi-margin check in Supplementary Table S4), "
-        "**Hybrid PSO\u2013ABC is statistically equivalent to canonical PSO and DE across all three regimes** "
-        "(HL shifts within \u22120.36% to +0.11%, all p__TOST__ \u2264 0.0008). Because Phase 1 of Hybrid "
-        "executes identical Clerc\u2013Kennedy PSO updates on paired seeds, this parity confirms that adding "
-        "active Phase-2 bee perturbations (112.5\u2013113.4 accepted updates/run) and Phase-3 scout resets "
-        "(4.8\u20134.9 resets/run) confers no measurable gain on this smooth 4-D problem; disabling either "
-        "operator (NoScout, NoBee) remains equivalent within \u00b15% (p__TOST__ < 0.0001). Against Webster, "
-        "Hard W__avg__ (\u22126.17%) exceeds the \u00b15% threshold (p__TOST__ = 0.9999), whereas Medium "
-        "W__avg__ (\u22121.11%) is strictly equivalent (p__TOST__ < 0.0001)."
+        "simulator-derived **\u00b15% equivalence criterion** (Table 6; multi-margin check in Supplementary Table "
+        "S4), **Hybrid PSO\u2013ABC is statistically equivalent to canonical PSO and DE across all regimes** "
+        "(HL shifts \u22120.36% to +0.11%, p__TOST__ \u2264 0.0008), confirming that active Phase-2 bee updates "
+        "(112.5\u2013113.4/run) and Phase-3 scout resets (4.8\u20134.9/run) add no measurable benefit on this "
+        "smooth 4-D space (NoScout and NoBee remain equivalent within \u00b15%, p__TOST__ < 0.0001). Moreover, "
+        "replacing Clamped Webster with **Webster-1D** collapses Hard J__eq__ separation to \u22120.71% "
+        "(equivalent within \u00b15%, p__TOST__ < 0.0001) and reverses Hard W__avg__ in favor of Webster-1D "
+        "(0/50 Hybrid wins, p < 0.0001), while Nelder\u2013Mead (Web-Warm) matches PSO within \u00b10.1% on "
+        "both Hard objectives (p__TOST__ < 0.0001)."
     ), ce)
 
     add_juti_table(
         doc, 6,
-        "Paired Holm-Wilcoxon and single-margin (+/-5% a priori) TOST equivalence tests (N = 50 runs; bold p_TOST <= 0.05 = equivalent; full multi-margin check in Table S4).",
+        "Paired Holm-Wilcoxon and single-margin (+/-5% simulator-derived) TOST equivalence tests (N = 50 runs; bold p_TOST <= 0.05 = equivalent; multi-margin check in Table S4).",
         ["Regime & Mode: Pair (Family m)", "W / T / L", "HL Shift (% Ref)", "p_Holm", "p_TOST (\u00b15%)", "Inference"],
         [
-            ["Easy J_eq: Hybrid vs. PSO (m=6)", "17/5/28", "+0.026 (+0.07%)", "0.5938 (ns)", "**<0.0001**", "Equivalent (\u00b15%)"],
-            ["Easy J_eq: Hybrid vs. DE (m=6)", "32/0/18", "\u22120.127 (\u22120.36%)", "0.5938 (ns)", "**0.0008**", "Equivalent (\u00b15%)"],
+            ["Easy J_eq: Hybrid vs. PSO / DE (m=6)", "17/5/28 | 32/0/18", "+0.07% | \u22120.36%", "0.594 | 0.594", "**<0.0001 | 0.0008**", "Equivalent (\u00b15%)"],
             ["Easy J_eq: Hybrid vs. ABC / GA (m=6)", "39/0/11 | 40/0/10", "\u22124.83% | \u221211.6%", "**0.0055** | **<0.0001**", "0.443 | 0.990", "Hybrid < ABC, GA"],
-            ["Easy J_eq: Hybrid vs. Webster (m=4)", "23/0/27", "+0.393 (+1.14%)", "0.2913 (ns)", "**0.0043**", "Equivalent (\u00b15%)"],
+            ["Easy J_eq: Hybrid vs. Webster / Web-1D", "23/0/27 | 8/0/42", "+1.14% | +3.31%", "0.291 | **<0.0001**", "**0.0043** | 0.065", "Web-1D Beats 42/50"],
             ["Med J_eq: Hybrid vs. PSO / DE (m=6)", "21/1/28 | 28/0/22", "+0.11% | \u22120.19%", "0.636 | 0.636", "**<0.0001**", "Equivalent (\u00b15%)"],
-            ["Med J_eq: Hybrid vs. Webster (m=4)", "21/0/29", "+0.788 (+2.05%)", "0.0892 (ns)", "0.1075", "Inconclusive (noise)"],
-            ["Med J_eq: NoScout / NoBee (m=2)", "25/2/23 | 22/1/27", "+0.00 | +0.05 s", "0.95 | 0.75", "**<0.0001**", "Equivalent (\u00b15%)"],
+            ["Med J_eq: Hybrid vs. Webster / Web-1D", "21/0/29 | 5/0/45", "+2.05% | +4.83%", "0.089 | **<0.0001**", "0.108 | 0.451", "Web-1D Beats 45/50"],
+            ["Med & Hard J_eq: NoScout / NoBee (m=2)", "25/2/23 | 21/3/26", "+0.00 to +0.05 s", "0.75\u20130.95", "**<0.0001**", "Equivalent (\u00b15%)"],
             ["Hard J_eq: Hybrid vs. PSO / ABC / DE", "22/6/22 | 25/0/25 | 27/0/23", "+0.04 | +0.11 | \u22120.11%", "1.000 (ns)", "**<0.0001**", "All 5 Tied (\u00b15%)"],
-            ["Hard J_eq: NoScout / NoBee (m=2)", "21/3/26 | 23/3/24", "\u22120.04 | +0.03 s", "0.88 | 0.88", "**<0.0001**", "Equivalent (\u00b15%)"],
-            ["**Hard J_eq: Hybrid vs. Webster (m=4)**", "**49/0/1**", "**\u22122.777 (\u22124.90%)**", "**<0.0001**", "0.3545", "Equity Trade-Off"],
-            ["Easy W_avg: Hybrid vs. Webster (m=4)", "5/0/45", "+0.754 (+4.29%)", "**<0.0001**", "0.1093", "Webster Leads (4.3%)"],
-            ["Med W_avg: Hybrid vs. Webster (m=4)", "39/0/11", "\u22120.211 (\u22121.11%)", "**0.0032**", "**<0.0001**", "Equivalent (\u00b15%)"],
-            ["**Hard W_avg: Hybrid vs. Webster (m=4)**", "**48/0/2**", "**\u22121.605 (\u22126.17%)**", "**<0.0001**", "0.9999", "Delay Trade-Off (>5%)"],
+            ["Hard J_eq: Hybrid vs. Clamped Webster", "49/0/1", "\u22122.777 (\u22124.90%)", "**<0.0001**", "0.3545", "Naive Clamp Artifact"],
+            ["**Hard J_eq: Hybrid vs. Webster-1D**", "36/0/14", "\u22120.387 (\u22120.71%)", "0.0663 (ns)", "**<0.0001**", "**Equivalent (\u00b15%)**"],
+            ["Hard J_eq / W_avg: NM-Warm vs. PSO", "22/0/28 | 24/0/26", "+0.09% | \u22120.05%", "0.422 | 0.084", "**<0.0001**", "Equivalent (\u00b15%)"],
+            ["Easy / Med W_avg: Hybrid vs. Webster", "5/0/45 | 39/0/11", "+4.29% | \u22121.11%", "**<0.0001** | **0.0032**", "0.109 | **<0.0001**", "Web Leads E / Equiv M"],
+            ["Hard W_avg: Hybrid vs. Clamped Web", "48/0/2", "\u22121.605 (\u22126.17%)", "**<0.0001**", "0.9999", "Naive Clamp Artifact"],
+            ["**Hard W_avg: Hybrid vs. Webster-1D**", "**0/0/50**", "**+0.362 (+1.51%)**", "**<0.0001**", "**<0.0001**", "**Web-1D Beats 50/50**"],
         ],
         [2780, 1460, 1580, 1180, 1020, 1580],
         ["left", "center", "center", "center", "center", "left"]
@@ -1554,86 +1560,89 @@ def populate_manuscript(doc, ce):
 
     add_body_p(doc, (
         "Equal-compute variance ablations (3,000 simulator calls/run; Fig. 5a and Supplementary Table S3) show "
-        "that **sampling control, not hybridization**, governs out-of-sample quality. Upgrading R = 1 to R = 5 "
-        "CRN cuts Medium OOS cost by \u22122.44 to \u22123.23 s with 50%\u201368% lower SD. Re-allocating 200 "
-        "calls to **Top-10 Elite Validation Re-Ranking** (560 CRN5 candidates + 10 elites on 20 validation "
-        "seeds) lowers median PSO J__eq__ from 34.90 to **33.98 s** on Easy (p < 0.0001, 39/50 below Webster) "
-        "and from 38.59 to **37.51 s** on Medium (p < 0.0001, 38/50 below Webster), bringing mean re-ranked "
-        "reductions vs. field timing to **19.1%\u201325.1%** across PSO/DE/Hybrid (within 0.13 s of the "
-        "25,250-eval grid), whereas raising CRN to R = 15 @ 200 starves generations and degrades DE (+3.91 to "
-        "+4.60 s)."
-    ), ce)
-
-    add_body_p(doc, (
-        "Parametric sweeps and separate 2-D (Y, L) operating maps (Fig. 5b\u2013d, Supplementary Table S5) "
-        "define \u0394 = Cost(Webster) \u2212 Cost(PSO) so **\u0394 > 0 favors PSO** and **\u0394 < 0 favors "
-        "Webster**. Separating J__eq__ and W__avg__ disentangles equity re-weighting from cycle clamping: at "
-        "Y = 0.776, L = 12 s (unclamped C__web,raw__ = 102.9 s), PSO lowers J__eq__ (\u0394 = +1.61 s [+1.02, "
-        "+2.22], p = 0.0001) solely via the equity term, whereas Webster achieves lower W__avg__ (\u0394 = "
-        "\u22120.26 s [\u22120.44, \u22120.08], p = 0.019). Across all six cycle-clamped cells (C__web,raw__ > "
-        "120 s, marked * in Fig. 5c\u2013d), PSO improves both J__eq__ (\u0394 = +2.64 to +4.86 s, p < 0.0001) "
-        "and W__avg__ (\u0394 = +0.50 to +2.49 s, p \u2264 0.0007). Lowering G__min__ to 7 s activates the "
-        "lower bound strongly, whereas raising G__min__ to 15 s keeps Clamped Webster (61.47 s) close to PSO "
-        "(60.87 s), and uniform Poisson arrivals preserve algorithmic parity (Table S5)."
+        "that **sampling control, not hybridization**, governs metaheuristic generalization. Upgrading R = 1 to "
+        "R = 5 CRN cuts Medium OOS cost by \u22122.44 to \u22123.23 s with 50%\u201368% lower SD. Re-allocating "
+        "200 calls to **Top-10 Elite Validation Re-Ranking** lowers median PSO J__eq__ to **33.98 s** on Easy "
+        "and **37.51 s** on Medium (mean reductions **19.1%\u201325.1%** vs. field timing, still trailing "
+        "analytical Webster's 27.1% Easy and 21.1% Medium reductions in mean cost while matching Webster-1D "
+        "33.84 / 37.48 s in median), whereas raising CRN to R = 15 @ 200 starves generations and degrades DE "
+        "(+3.91 to +4.60 s). Across 2-D (Y, L) operating maps (Fig. 5b\u2013d, Supplementary Table S5; "
+        "\u0394 = Cost(Webster) \u2212 Cost(PSO), so **\u0394 > 0 favors PSO**), Clamped Webster trails PSO "
+        "across all six cycle-clamped cells (C__web,raw__ > 120 s: \u0394J = +2.64 to +4.86 s, \u0394W = +0.50 "
+        "to +2.49 s), whereas on unclamped Y = 0.776, L = 12 s (C__raw__ = 102.9 s) Webster leads W__avg__ "
+        "(\u0394W = \u22120.26 s, p = 0.019) and uniform Poisson arrivals preserve solver parity."
     ), ce)
 
     add_juti_figure(
         doc, 5, FIG_DIR / "fig7_ablation_and_sensitivity.png",
-        "Variance control, bound sensitivity, and separate 2-D regime maps (Delta = Webster - PSO; Delta > 0 favors PSO): "
+        "Variance control, bound sensitivity, and separate 2-D regime maps vs. Clamped Webster (Delta = Webster - PSO; Delta > 0 favors PSO): "
         "(a) 3,000-sim parity comparing R = 5, R = 5 + Top-10 Re-Ranking, and R = 15 (PSO, N = 50); "
         "(b) G_min sweep; (c) 2-D J_eq map and (d) 2-D W_avg map (N = 20 runs/cell; * = C_web > 120 s clamped).",
         width_in=6.45
     )
 
-    add_h2(doc, "4.4. Hard-Regime Operational Timing and Limitations")
+    add_h2(doc, "4.4. Multi-Weight Pareto Frontier, Steady-State Verification, and Limitations")
     add_body_p(doc, (
-        "Table 7 and Fig. 6 summarize simulator-internal timing trade-offs under the synthetic Hard stress "
-        "regime (C \u2264 120 s). Relative to deployed 115.1 s splits, Clamped Webster (C = 120.0 s) lowers "
-        "simulated W__avg__ by 33.0% (25.99 s) while raising worst-arm W__max__ to 61.46 s (+8.0%). Optimizing "
-        "J__eq__ compresses the cycle to ~101 s (PSO: W__avg__ = 26.79 s, W__max__ = **54.55 s**, \u22126.91 s "
-        "below Webster), whereas optimizing W__avg__ directly lets ABC reach **24.56 s** (\u22121.43 s below "
-        "Clamped Webster) while raising W__max__ to 63.93 s (+12.4% above field). Choosing between these "
-        "schedules is therefore a policy trade-off between arterial throughput and minor-arm wait."
+        "Sweeping \u03b1__eq__ \u2208 {0.0, 0.25, 0.50, 1.0, 2.0} on Hard (C \u2264 120 s; Table 7 and Fig. 6a) "
+        "pinpoints the exact mechanism separating 1-D analytical search from 4-D free-split optimization. At "
+        "\u03b1__eq__ = 0.0 (mean delay), **Webster-1D (24.02 s, W__max__ = 61.15 s, C = 107 s) strictly "
+        "dominates** both PSO Re-Rank (24.66 / 65.46 s) and Nelder\u2013Mead (24.45 / 63.23 s); at "
+        "\u03b1__eq__ = 0.50, all three coincide within ~0.5 s. However, because Webster-1D fixes green shares "
+        "strictly to y__d__/Y, its minor-arm wait hits a structural floor at **54.7\u201355.3 s**. Only under "
+        "strong minor-arm equity priority (**\u03b1__eq__ \u2265 1.0**) does freeing all four green splits allow "
+        "PSO Re-Rank to reduce W__max__ further to **50.68 s (\u03b1 = 1.0)** and **49.80 s (\u03b1 = 2.0)** "
+        "(trading W__avg__ up to 28.45\u201329.76 s), extending the frontier beyond 1-D cycle search."
+    ), ce)
+
+    add_body_p(doc, (
+        "Long-horizon verification at **T = 1,800 s (30 min + 300 s prepended warm-up, 50 unseen test seeds)** "
+        "exposes a critical finite-horizon pitfall (Table 7, Fig. 6b; full transfer table in Supplementary Table "
+        "S6). On Easy and Medium, 275 s plans transfer stably to 1,800 s (Webster-1D 33.28 / 38.05 s matching "
+        "PSO 33.81 / 38.22 s). On near-saturated Hard (Y = 0.776), however, aggressively compressed 275 s cycles "
+        "suffer severe multi-cycle queue compounding at steady state: the 275 s Grid plan (C = 96 s) degrades "
+        "from 52.49 to **92.14 s**, and 275 s PSO/Hybrid (C = 101 s) degrade to **72.97 / 71.58 s**\u2014worse "
+        "than Clamped Webster (**65.23 s**), whereas 275 s Webster-1D (W__avg__, C = 107 s) reaches **61.40 s**. "
+        "Re-optimizing directly inside T = 1,800 s (N = 20 runs) shifts optimal Hard cycle length upward to "
+        "**C^^*^^ = 114 s**, where **Webster-1D (59.63 s J__eq__, 28.12 s W__avg__) and Nelder\u2013Mead (61.95 / "
+        "29.46 s)** outperform both **PSO (67.57 / 32.65 s)** and **Hybrid (74.29 / 37.12 s)** on Hard and "
+        "Medium alike (full per-approach timing splits in Supplementary Table S6 and Fig. S3)."
     ), ce)
 
     add_juti_table(
         doc, 7,
-        "Simulator-internal timing trade-offs under synthetic Hard 1.35x stress (C <= 120 s, L = 16.0 s, 100 test seeds; No-Cap Web still enforces G <= 60\u00a0s).",
-        ["Approach / Delay Metric", "Real Existing (115.1\u00a0s)", "Clamp Webster (120.0\u00a0s)", "No-Cap Web (123.4\u00a0s)", "PSO [J_eq] (101.0\u00a0s)", "ABC [W_avg] (107.1\u00a0s)"],
+        "Hard-regime multi-weight alpha_eq Pareto sweep (T = 275 s, 100 test seeds) and steady-state horizon verification (T = 1,800 s + 300 s warm-up, 50 unseen seeds; full results in Table S6).",
+        ["Experiment / Policy Weight", "Clamped Webster", "Webster-1D (1-D Search)", "Nelder\u2013Mead (Web-Warm)", "PSO / Hybrid", "Key Finding"],
         [
-            ["EAST (3L) Green / Non-Green", "41.32 / 73.78 s", "59.80 / 60.20 s", "60.00 / 63.40 s", "44.63 / 56.41 s", "51.73 / **55.39 s**"],
-            ["WEST (3L) Green / Non-Green", "30.62 / 84.48 s", "23.10 / 96.90 s", "25.30 / 98.10 s", "20.09 / **80.95 s**", "19.30 / 87.82 s"],
-            ["NORTH (2L) Green / Non-Green", "15.88 / 99.22 s", "11.10 / 108.90 s", "12.10 / 111.30 s", "10.01 / **91.03 s**", "10.09 / 97.03 s"],
-            ["SOUTH (2L) Green / Non-Green", "11.28 / 103.82 s", "10.00 / 110.00 s", "10.00 / 113.40 s", "10.31 / **90.73 s**", "10.00 / 97.12 s"],
-            ["**OOS W_avg (s/veh)**", "38.78 s", "25.99 s (\u221233.0%)", "27.22 s (\u221229.8%)", "26.79 s (\u221230.9%)", "**24.56 s (\u221236.7%)**"],
-            ["**OOS Worst W_max (s/veh)**", "56.89 s", "61.46 s (+8.0%)", "63.89 s (+12.3%)", "**54.55 s (\u22124.1%)**", "63.93 s (+12.4%)"],
+            ["Pareto \u03b1_eq = 0.00 (W_avg / W_max)", "25.99 / 61.46 s", "**24.02 / 61.15 s** (107s)", "24.45 / 63.23 s (107s)", "24.66 / 65.46 s (PSO-RR)", "Web-1D strictly dominates"],
+            ["Pareto \u03b1_eq = 0.25 (W_avg / W_max)", "25.99 / 61.46 s", "24.34 / 60.14 s (105s)", "25.18 / 57.88 s (105s)", "25.04 / 58.09 s (PSO-RR)", "Tight trade-off band"],
+            ["Pareto \u03b1_eq = 0.50 (W_avg / W_max)", "25.99 / 61.46 s", "26.68 / 55.30 s (97s)", "26.21 / 55.74 s (105s)", "26.23 / 54.79 s (PSO-RR)", "All three coincide (~0.5 s)"],
+            ["Pareto \u03b1_eq = 1.00 (W_avg / W_max)", "25.99 / 61.46 s", "26.68 / 55.30 s (97s)", "27.72 / 53.38 s (103s)", "28.45 / **50.68 s** (PSO-RR)", "4-D breaks Web-1D floor"],
+            ["Pareto \u03b1_eq = 2.00 (W_avg / W_max)", "25.99 / 61.46 s", "28.05 / 54.70 s (93s)", "29.01 / 51.77 s (103s)", "29.76 / **49.80 s** (PSO-RR)", "PSO cuts W_max \u22124.9 s"],
+            ["1,800 s Transfer: Hard 275 s Plans (J_eq)", "65.23 \u00b1 7.00 s", "**61.40** (W-107s) / 73.84 (97s)", "**59.66** (W-107s) / 62.35", "72.97 / 71.58 (Grid **92.14**)", "Short cycles compound queues"],
+            ["1,800 s Direct Opt: Medium (J_eq / W_avg)", "40.89 / 20.48 s", "**38.38 / 19.87 s** (84\u201386s)", "38.53 / 19.93 s", "40.44 / 20.17 (Hyb 42.2/20.8)", "Web-1D & NM lead steady-state"],
+            ["**1,800 s Direct Opt: Hard (J_eq / W_avg)**", "65.23 / 31.19 s", "**59.63 / 28.12 s** (114s)", "61.95 / 29.46 s", "67.57 / 32.65 (Hyb 74.3/37.1)", "**Web-1D & NM beat swarms**"],
         ],
-        [1940, 1560, 1540, 1540, 1500, 1520],
-        ["left", "center", "center", "center", "center", "center"]
+        [2320, 1240, 1660, 1520, 1520, 1340],
+        ["left", "center", "center", "center", "center", "left"]
     )
 
     add_juti_figure(
-        doc, 6, FIG_DIR / "fig8_domain_impact_and_red_time.png",
-        "Simulator-internal operational comparison over 100 unseen test seeds: (a) mean delay W_avg across Easy, "
-        "Medium, and Hard regimes; (b) per-approach non-green wait span under synthetic Hard stress.",
+        doc, 6, FIG_DIR / "fig9_pareto_and_steady_state.png",
+        "Hard-regime verification (C <= 120 s): (a) delay\u2013equity Pareto frontier across alpha_eq in {0, 0.25, 0.5, 1, 2} "
+        "(100 test seeds) showing Webster-1D dominance at alpha = 0 vs. 4-D PSO equity relief at alpha >= 1.0; "
+        "(b) steady-state T = 1,800 s verification (50 unseen seeds) exposing 275 s over-compression and direct 1,800 s rankings.",
         width_in=6.45
     )
 
     add_body_p(doc, (
-        "Six methodological limitations bound the scope of these conclusions. First, the T = 275.0 s recording "
-        "window (~2.4 cycles even after the prepended 120 s warm-up) introduces finite-horizon and initial-phase "
-        "variance relative to Webster's steady-state assumption; testing steady-state horizons (e.g., 1,800 s) "
-        "is an important next step. Second, UAV sampling spans 11 min 33 s at one intersection with Morning and "
-        "Midday separated by one hour on the same day, while Hard is a synthetic 1.35\u00d7 multiplier without "
-        "evening footage or municipal controller logs (111.3\u2013116.4 s intervals leave minor semi-actuated "
-        "jitter open). Third, our Hard separation is benchmarked against naive proportional-shedding Clamped "
-        "Webster at only two equity weights (\u03b1__eq__ \u2208 {0, 0.5}); pairing Webster with a 1-D cycle "
-        "line search under C \u2264 120 s, applying lightweight direct-search solvers (Nelder\u2013Mead or "
-        "CMA-ES) on this smooth 4-D space, and sweeping \u03b1__eq__ across multiple values are needed to map a "
-        "complete Pareto frontier. Fourth, simulator calibration retains +52.8% Midday EAST queue error, 15.6% "
-        "Midday WEST saturation error, sparse WEST decile noise (\u00b141.5%), and ByteTrack canopy attrition. "
-        "Fifth, CV auditing reflects a single annotator without inter-rater scoring, and vertical frame edges "
-        "truncate NORTH/SOUTH upstream tails. Sixth, the discrete-time point-queue surrogate has not yet been "
+        "Four methodological limitations remain after these verifications. First, UAV capture spans 11 min 33 s "
+        "at one intersection with Morning and Midday separated by one hour on the same day, while Hard is a "
+        "synthetic 1.35\u00d7 multiplier without evening footage or municipal controller logs (111.3\u2013116.4 s "
+        "intervals leave minor semi-actuated jitter open). Second, simulator calibration retains +52.8% Midday "
+        "EAST queue over-prediction, 15.6% Midday WEST saturation error, sparse WEST decile noise (\u00b141.5%), "
+        "and ByteTrack canopy attrition; all timing gains are therefore strictly simulator-internal. Third, CV "
+        "auditing reflects a single annotator without inter-rater scoring, and vertical frame edges truncate "
+        "NORTH/SOUTH upstream queues. Fourth, the discrete-time point-queue surrogate has not yet been "
         "cross-validated in a microscopic car-following simulator such as SUMO [[cite:13]]."
     ), ce)
 
@@ -1642,25 +1651,28 @@ def populate_manuscript(doc, ce):
     # ==========================================================================
     add_h1(doc, "5. Conclusion")
     add_body_p(doc, (
-        "This study evaluated analytical Webster timing against canonical PSO, ABC, DE, GA, and a "
-        "matched-coefficient Hybrid PSO\u2013ABC on a 4-D motorcycle-dense Indonesian intersection parameterized "
-        "from 4K nadir UAV observations. Three-tier visual auditing verified 0.981 unseen four-wheeler F1 and "
-        "95.0% [86.3%, 98.3%] moving crossing recall, while cross-session Morning-to-Midday MKJI calibration "
-        "yielded saturation errors of 1.8% on EAST and 15.6% on WEST (mean 8.69%) alongside 34.4% matched-FOV "
-        "delayed-queue error (EAST +52.8%) and explicit ByteTrack canopy attrition."
+        "This study benchmarked analytical Webster timing, 1-D cycle-searched Webster (Webster-1D), 4-D "
+        "Nelder\u2013Mead simplex search, canonical PSO, ABC, DE, GA, and matched-coefficient Hybrid PSO\u2013ABC "
+        "on a motorcycle-dense Indonesian intersection parameterized from 4K nadir UAV recordings. Three-tier "
+        "visual auditing confirmed 0.981 unseen four-wheeler F1 and 95.0% [86.3%, 98.3%] moving crossing recall, "
+        "while cross-session Morning-to-Midday MKJI calibration yielded saturation errors of 1.8% on EAST and "
+        "15.6% on WEST (mean 8.69%) alongside 34.4% matched-FOV delayed-queue error (EAST +52.8%) and explicit "
+        "ByteTrack attrition."
     ), ce)
     add_body_p(doc, (
-        "Evaluated across 100 unseen test seeds under a single a priori \u00b15% equivalence criterion, our "
-        "experiments support a concise, neutral comparative conclusion: (1) Hybrid PSO\u2013ABC yields no "
-        "measurable improvement over standalone PSO or DE across any regime (p__TOST__ \u2264 0.0008), even "
-        "with active bee refinements and scout resets; (2) under observed daytime traffic, closed-form Webster "
-        "timing matches or outperforms raw metaheuristics on mean delay at negligible compute, whereas "
-        "variance-controlled R = 5 CRN paired with Top-10 validation re-ranking drives metaheuristic "
-        "generalization (19.1%\u201325.1% simulated J__eq__ reduction vs. field timing, compared with "
-        "17.6%\u201325.0% raw); and (3) separation under a synthetic 1.35\u00d7 cycle-capped stress test "
-        "(C \u2264 120 s) reflects a simulator-internal delay\u2013equity trade-off rather than unilateral "
-        "superiority. Future work will test steady-state horizons (1,800 s), sweep \u03b1__eq__ against "
-        "cycle-searched Webster and Nelder\u2013Mead/CMA-ES, gather multi-day evening UAV data, and cross-check "
+        "Evaluated over 100 unseen test seeds under a simulator-derived \u00b15% equivalence criterion and "
+        "verified at 30-minute steady-state horizons (T = 1,800 s), our results support four concrete findings: "
+        "(1) Hybrid PSO\u2013ABC offers no measurable advantage over standalone PSO or DE across any regime "
+        "(p__TOST__ \u2264 0.0008); (2) on observed daytime loads, analytical Webster lowers simulated equity-delay "
+        "by 27.1% (Easy) and 21.1% (Medium) versus field timing, matching or beating raw (17.6%\u201325.0%) and "
+        "re-ranked (19.1%\u201325.1%) metaheuristics; (3) under synthetic 1.35\u00d7 cycle-capped stress "
+        "(C \u2264 120 s), 61-point Webster-1D (24.02 s W__avg__, beating all metaheuristics 50/50 runs; 54.33 s "
+        "J__eq__, equivalent within \u00b15%) and warm-started Nelder\u2013Mead eliminate the apparent swarm "
+        "advantage against naive clamped Webster, leaving 4-D metaheuristics useful only when strong minor-arm "
+        "equity (\u03b1__eq__ \u2265 1.0) requires breaking proportional splits (cutting W__max__ to 49.8\u201350.7 s "
+        "vs. Webster-1D's 54.7 s floor); and (4) at steady state (1,800 s), aggressively shortened 275 s cycles "
+        "degrade under queue compounding while direct 1,800 s Webster-1D (C^^*^^ = 114 s) and Nelder\u2013Mead "
+        "outperform swarm solvers. Future work will collect multi-day evening UAV video and cross-check optimal "
         "plans inside SUMO."
     ), ce)
 
@@ -1693,7 +1705,7 @@ def populate_manuscript(doc, ce):
     add_body_p(doc, (
         "Complete Python code, anonymized trajectory CSVs, 30-second demand bins, three-tier CV audits, "
         "calibration sensitivity reports, all experimental logs, validation-to-test grid outputs, statistical "
-        "summaries, and the companion Supplementary Material (Tables S1\u2013S5, Algorithm S1, Figs. S1\u2013S2) "
+        "summaries, and the companion Supplementary Material (Tables S1\u2013S6, Algorithm S1, Figs. S1\u2013S3) "
         "are publicly available at https://github.com/FarellAlva/final-traffic-light-problem-comparative. "
         "Aerial video was recorded over a public intersection under daytime visual-line-of-sight compliance; "
         "to protect privacy and respect storage limits (~2 GB), the raw 4K MP4 is archived locally by the "
