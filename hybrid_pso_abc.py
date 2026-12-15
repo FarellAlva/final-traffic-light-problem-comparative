@@ -20,6 +20,7 @@ from fitness import (
 )
 
 
+DEFAULT_黄_UNUSED = None
 class HybridConfig:
     def __init__(self,
                  population_size: int = 30,
@@ -29,7 +30,7 @@ class HybridConfig:
                  c1: float = 1.49618,
                  c2: float = 1.49618,
                  v_max: float = 10.0,
-                 stagnation_limit: int = 20,
+                 stagnation_limit: int = 4,
                  enable_bee_refinement: bool = True,
                  enable_scout_reset: bool = True,
                  bee_refinement_ratio: float = 0.50,
@@ -89,7 +90,8 @@ class HybridPSOABCOptimizer:
         self.bee_refinement_improvements = 0
 
     def _sample_random_position(self) -> List[float]:
-        return [round(self.rng.uniform(G_MIN, G_MAX), 1) for _ in range(self.config.dimension)]
+        g_min, g_max = self.evaluator.g_min, self.evaluator.g_max
+        return [round(self.rng.uniform(g_min, g_max), 1) for _ in range(self.config.dimension)]
 
     def _sample_random_velocity(self) -> List[float]:
         v_max = self.config.v_max
@@ -189,7 +191,7 @@ class HybridPSOABCOptimizer:
                 ind.velocity[d] = round(v_new, 2)
 
                 x_new = ind.position[d] + ind.velocity[d]
-                x_new = max(G_MIN, min(G_MAX, x_new))
+                x_new = max(self.evaluator.g_min, min(self.evaluator.g_max, x_new))
                 ind.position[d] = round(x_new, 1)
 
             res = self.evaluator.evaluate(ind.position)
@@ -236,7 +238,7 @@ class HybridPSOABCOptimizer:
 
             v_candidate = list(ind.position)
             v_val = v_candidate[j] + phi * (v_candidate[j] - self.population[k].position[j])
-            v_val = max(G_MIN, min(G_MAX, v_val))
+            v_val = max(self.evaluator.g_min, min(self.evaluator.g_max, v_val))
             v_candidate[j] = round(v_val, 1)
 
             res_v = self.evaluator.evaluate(v_candidate)

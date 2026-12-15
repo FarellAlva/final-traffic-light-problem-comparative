@@ -6,7 +6,7 @@ and Pre-Optimization 5-Case Fitness Audit grounded in Real 4K Drone Observations
 Supports 3 Complexity Levels:
   - 'easy'   : S1_SIANG_1200_REAL (Observed Real Drone 12:00 WIB, 3,220 veh/h, 60s <= C <= 180s)
   - 'medium' : S2_PAGI_1100_REAL  (Observed Real Drone 11:00 WIB, 3,812 veh/h, 60s <= C <= 180s)
-  - 'hard'   : S3_SORE_1700_PROJECTED (MKJI 1.35x PM Peak ~5,146 veh/h + Strict Cycle C <= 120s)
+  - 'hard'   : S3_SORE_1700_PROJECTED (Parametric 1.35x PM Peak Surge ~5,146 veh/h + Strict Cycle C <= 120s)
 """
 
 import math
@@ -17,7 +17,6 @@ from headless_sim import (
     DEFAULT_ALL_RED_TIME,
     DEFAULT_STARTUP_LOST_TIME,
     DEFAULT_END_GAIN_TIME,
-    EMPIRICAL_MIXED_HEADWAY,
 )
 
 # Bounds and Parameters (MKJI 1997 / Measured Crosswalk Width We = 10.4-13.4 m -> >= 10 s pedestrian clearance)
@@ -91,6 +90,7 @@ class TrafficFitnessEvaluator:
         self,
         complexity: str = "medium",
         horizon_sec: float = 275.0,
+        dt: float = 0.5,
         eval_seed: int = 42,
         eval_seeds: Optional[List[int]] = None,
         scenario_name: str = None,
@@ -98,14 +98,21 @@ class TrafficFitnessEvaluator:
         alpha_eq: float = ALPHA_EQ,
         objective_mode: str = "equity_delay",
         g_min: float = G_MIN,
-        headway_s: float = EMPIRICAL_MIXED_HEADWAY,
+        g_max: float = G_MAX,
+        sat_scale: float = 1.0,
+        headway_s: Optional[float] = None,
         all_red_t: float = ALL_RED_TIME,
         startup_lost_t: float = STARTUP_LOST_TIME,
         end_gain_t: float = END_GAIN_TIME,
+        ltor_bypass_frac: Optional[dict] = None,
+        arrival_mode: str = "cyclostationary",
+        demand_scale: float = 1.0,
+        cycle_max_override: Optional[float] = None,
     ):
         comp = complexity_level if complexity_level is not None else complexity
         self.complexity = comp.lower() if comp else "medium"
         self.horizon_sec = float(horizon_sec)
+        self.dt = float(dt)
         self.eval_seeds = list(eval_seeds) if eval_seeds is not None else [int(eval_seed)]
         self.eval_seed = self.eval_seeds[0]
         self.eval_count = 0
@@ -113,7 +120,11 @@ class TrafficFitnessEvaluator:
         self.alpha_eq = float(alpha_eq)
         self.objective_mode = objective_mode
         self.g_min = float(g_min)
-        self.cycle_max = 120.0 if self.complexity == "hard" else CYCLE_MAX
+        self.g_max = float(g_max)
+        if cycle_max_override is not None:
+            self.cycle_max = float(cycle_max_override)
+        else:
+            self.cycle_max = 120.0 if self.complexity == "hard" else CYCLE_MAX
 
         if scenario_name is not None:
             self.scenario_name = scenario_name
@@ -127,23 +138,30 @@ class TrafficFitnessEvaluator:
         self.simulator = FastIntersectionSimulator(
             self.scenario_name,
             horizon_sec=self.horizon_sec,
+            dt=self.dt,
             headway_s=headway_s,
+            sat_scale=sat_scale,
             all_red_t=all_red_t,
             startup_lost_t=startup_lost_t,
             end_gain_t=end_gain_t,
+            ltor_bypass_frac=ltor_bypass_frac,
+            arrival_mode=arrival_mode,
+            demand_scale=demand_scale,
         )
 
     def _score_single_sim(self, sim_res: dict, penalty: float) -> float:
         if self.objective_mode == "legacy_w2q":
             return sim_res["avg_wait_time_sec"] + ALPHA_QUEUE * sim_res["avg_queue_veh"] + penalty
+        if self.objective_mode == "mean_wait_only":
+            return sim_res["avg_wait_time_sec"] + penalty
         return sim_res["avg_wait_time_sec"] + self.alpha_eq * sim_res["max_arm_wait_sec"] + penalty
 
     def evaluate(self, x: List[float]) -> dict:
         """Evaluates solution x over configured CRN training seed(s) and returns mean cost & metrics."""
         self.eval_count += 1
         x_clean = [float(v) for v in x]
-        is_feasible, violations = check_feasibility(x_clean, g_min=self.g_min, cycle_max=self.cycle_max)
-        penalty = compute_hard_penalty(x_clean, g_min=self.g_min, cycle_max=self.cycle_max)
+        is_feasible, violations = check_feasibility(x_clean, g_min=self.g_min, g_max=self.g_max, cycle_max=self.cycle_max)
+        penalty = compute_hard_penalty(x_clean, g_min=self.g_min, g_max=self.g_max, cycle_max=self.cycle_max)
 
         sim_runs = []
         for sd in self.eval_seeds:
@@ -170,6 +188,8 @@ class TrafficFitnessEvaluator:
 
         if self.objective_mode == "legacy_w2q":
             j_cost = avg_wait + ALPHA_QUEUE * avg_queue + penalty
+        elif self.objective_mode == "mean_wait_only":
+            j_cost = avg_wait + penalty
         else:
             j_cost = avg_wait + self.alpha_eq * max_arm_wait + penalty
 
@@ -198,8 +218,8 @@ class TrafficFitnessEvaluator:
     def evaluate_out_of_sample(self, x: List[float], test_seeds: List[int]) -> dict:
         """Evaluates fixed plan x strictly out-of-sample over unseen test seeds without incrementing eval_count."""
         x_clean = [float(v) for v in x]
-        is_feasible, violations = check_feasibility(x_clean, g_min=self.g_min, cycle_max=self.cycle_max)
-        penalty = compute_hard_penalty(x_clean, g_min=self.g_min, cycle_max=self.cycle_max)
+        is_feasible, violations = check_feasibility(x_clean, g_min=self.g_min, g_max=self.g_max, cycle_max=self.cycle_max)
+        penalty = compute_hard_penalty(x_clean, g_min=self.g_min, g_max=self.g_max, cycle_max=self.cycle_max)
 
         j_vals, w_vals, maw_vals, q_vals, pk_vals = [], [], [], [], []
         for sd in test_seeds:
@@ -308,7 +328,7 @@ def run_fitness_audit(complexity: str = "medium") -> List[dict]:
 
 
 if __name__ == "__main__":
-    print("=== RUNNING PRE-OPTIMIZATION FITNESS AUDIT ON REAL DRONE DATA (MEDIUM / PAGI 11:00) ===")
+    print("=== RUNNING PRE-OPTIMIZATION FITNESS AUDIT ON REAL DRONE DATA (MEDIUM / PAGI 11:00, T=275s, dt=0.5s) ===")
     results = run_fitness_audit(complexity="medium")
     print(f"{'Rank':<5} {'Case ID':<8} {'Name':<40} {'Cycle':<6} {'Wait(s)':<8} {'Queue':<7} {'Pen':<8} {'J(x)':<10} {'Feas':<5} {'Match'}")
     print("-" * 115)

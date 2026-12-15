@@ -71,8 +71,9 @@ class ABCOptimizer:
         self.scout_activations = 0
 
     def _sample_random_solution(self) -> List[float]:
-        """Samples a uniform random candidate in [G_MIN, G_MAX]^D."""
-        return [round(self.rng.uniform(G_MIN, G_MAX), 1) for _ in range(self.config.dimension)]
+        """Samples a uniform random candidate in [evaluator.g_min, evaluator.g_max]^D."""
+        g_min, g_max = self.evaluator.g_min, self.evaluator.g_max
+        return [round(self.rng.uniform(g_min, g_max), 1) for _ in range(self.config.dimension)]
 
     def _update_best(self, x: List[float], res: dict):
         """Updates best feasible and best overall solutions."""
@@ -123,7 +124,7 @@ class ABCOptimizer:
         v = list(self.population[i])
         v[j] = round(v[j] + phi * (v[j] - self.population[k][j]), 1)
         # Bounds handling
-        v[j] = max(G_MIN, min(G_MAX, v[j]))
+        v[j] = max(self.evaluator.g_min, min(self.evaluator.g_max, v[j]))
 
         return v, k, j, phi
 
@@ -266,7 +267,7 @@ def run_random_search(evaluator: TrafficFitnessEvaluator, max_evals: int = 2000,
     history_best_cost = []
 
     for _ in range(max_evals):
-        x = [round(rng.uniform(G_MIN, G_MAX), 1) for _ in range(4)]
+        x = [round(rng.uniform(evaluator.g_min, evaluator.g_max), 1) for _ in range(4)]
         res = evaluator.evaluate(x)
         cost = res["objective_cost_J"]
 
@@ -312,7 +313,7 @@ def run_webster_heuristic(evaluator: TrafficFitnessEvaluator, scenario_name: str
     effective_green = c_target - total_yellow
 
     # Proportional green allocation
-    x_heur = [round(max(G_MIN, min(G_MAX, (f / total_flow) * effective_green)), 1) for f in flows]
+    x_heur = [round(max(evaluator.g_min, min(evaluator.g_max, (f / total_flow) * effective_green)), 1) for f in flows]
     start_t = time.perf_counter()
     res = evaluator.evaluate(x_heur)
     runtime = round(time.perf_counter() - start_t, 3)
@@ -341,7 +342,7 @@ def run_manual_trace_demonstration(seed: int = 123) -> dict:
     5. Controlled Scout demonstration (deliberately setting a counter to limit to show replacement)
     """
     trace_log = []
-    evaluator = TrafficFitnessEvaluator("padat", horizon_sec=240.0, eval_seed=seed)
+    evaluator = TrafficFitnessEvaluator("padat", horizon_sec=275.0, eval_seed=seed)
     rng = random.Random(seed)
 
     SN = 3
@@ -389,7 +390,7 @@ def run_manual_trace_demonstration(seed: int = 123) -> dict:
         phi = round(rng.uniform(-1.0, 1.0), 3)
 
         v = list(pop[i])
-        v[j] = round(max(G_MIN, min(G_MAX, v[j] + phi * (v[j] - pop[k][j]))), 1)
+        v[j] = round(max(evaluator.g_min, min(evaluator.g_max, v[j] + phi * (v[j] - pop[k][j]))), 1)
 
         res_v = evaluator.evaluate(v)
         v_cost = res_v["objective_cost_J"]
@@ -445,7 +446,7 @@ def run_manual_trace_demonstration(seed: int = 123) -> dict:
         phi = round(rng.uniform(-1.0, 1.0), 3)
 
         v = list(pop[chosen_i])
-        v[j] = round(max(G_MIN, min(G_MAX, v[j] + phi * (v[j] - pop[k][j]))), 1)
+        v[j] = round(max(evaluator.g_min, min(evaluator.g_max, v[j] + phi * (v[j] - pop[k][j]))), 1)
 
         res_v = evaluator.evaluate(v)
         v_cost = res_v["objective_cost_J"]
@@ -485,7 +486,7 @@ def run_manual_trace_demonstration(seed: int = 123) -> dict:
     scout_records = []
     for i in range(SN):
         if counters[i] >= limit:
-            new_x = [round(rng.uniform(G_MIN, G_MAX), 1) for _ in range(D)]
+            new_x = [round(rng.uniform(evaluator.g_min, evaluator.g_max), 1) for _ in range(D)]
             res_new = evaluator.evaluate(new_x)
             old_x = list(pop[i])
             old_c = costs[i]

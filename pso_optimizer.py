@@ -78,8 +78,9 @@ class PSOOptimizer:
         self.history_best_cost: List[float] = []
 
     def _sample_random_position(self) -> List[float]:
-        """Uniform sampling within [G_MIN, G_MAX]^D."""
-        return [round(self.rng.uniform(G_MIN, G_MAX), 1) for _ in range(self.config.dimension)]
+        """Uniform sampling within [evaluator.g_min, evaluator.g_max]^D."""
+        g_min, g_max = self.evaluator.g_min, self.evaluator.g_max
+        return [round(self.rng.uniform(g_min, g_max), 1) for _ in range(self.config.dimension)]
 
     def _sample_random_velocity(self) -> List[float]:
         """Initial velocity within [-v_max, v_max]^D."""
@@ -181,7 +182,7 @@ class PSOOptimizer:
 
                 # Position update & Boundary clamping
                 x_new = particle.position[d] + particle.velocity[d]
-                x_new = max(G_MIN, min(G_MAX, x_new))
+                x_new = max(self.evaluator.g_min, min(self.evaluator.g_max, x_new))
                 particle.position[d] = round(x_new, 1)
 
             # Evaluate new position

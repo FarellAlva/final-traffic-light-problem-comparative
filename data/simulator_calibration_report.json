@@ -1,5 +1,5 @@
 {
-  "simulator_type": "Drone-Calibrated Discrete-Time Point-Queue Simulator",
+  "simulator_type": "Drone-Calibrated Discrete-Time Point-Queue Simulator (Per-Arm MKJI 1997)",
   "reconciled_existing_plan_with_allred1s": {
     "green_times_N_E_S_W": [
       15.88,
@@ -9,33 +9,52 @@
     ],
     "yellow_sec": 3.0,
     "all_red_sec": 1.0,
-    "startup_lost_sec": 2.0,
+    "startup_lost_sec": 1.0,
     "yellow_end_gain_sec": 1.0,
-    "effective_lost_time_per_cycle_sec": 20.0,
+    "effective_lost_time_per_cycle_sec": 16.0,
     "cycle_time_sec": 115.1
   },
   "headway_and_mkji_verification": {
     "all_gaps_median_sec_per_lane": 2.505,
     "peak_sustained_queue_discharge_siang_east_3L_veh_per_s": 2.05,
-    "peak_sustained_headway_sec_per_lane": 1.455,
-    "mkji_1997_comparison": {
+    "raw_3L_peak_burst_headway_sec": 1.463,
+    "mkji_1997_per_arm": {
       "emp_mc_protected": 0.2,
       "emp_mc_opposed": 0.4,
       "emp_hv": 1.3,
-      "mean_pcu_per_veh_protected": 0.633,
-      "measured_effective_width_We_m": {
-        "NORTH": 6.88,
-        "EAST": 10.36,
-        "SOUTH": 4.9,
-        "WEST": 7.32
+      "mean_pcu_per_veh_protected": 0.6316,
+      "ltor_red_bypass_fractions": {
+        "NORTH": 0.77,
+        "EAST": 0.254,
+        "SOUTH": 0.0,
+        "WEST": 0.0
+      },
+      "measured_non_ltor_width_We_m": {
+        "NORTH": 6.23,
+        "EAST": 8.41,
+        "SOUTH": 6.35,
+        "WEST": 8.99
       },
       "mkji_S0_600We_pcu_h": {
-        "NORTH": 4128,
-        "EAST": 6216,
-        "SOUTH": 2940,
-        "WEST": 4392
+        "EAST": 5046.0,
+        "WEST": 5394.0,
+        "NORTH": 3738.0,
+        "SOUTH": 3810.0
       },
-      "east_mkji_implied_veh_h_with_fsf076": 7463.0
+      "morning_only_fitted_F_calib": 0.58,
+      "reverse_midday_fitted_F_calib": 0.536,
+      "calibrated_per_arm_sat_veh_h": {
+        "EAST": 4633.8,
+        "WEST": 4953.3,
+        "NORTH": 3432.6,
+        "SOUTH": 3498.7
+      },
+      "calibrated_per_arm_sat_vps": {
+        "EAST": 1.2872,
+        "WEST": 1.3759,
+        "NORTH": 0.9535,
+        "SOUTH": 0.9719
+      }
     }
   },
   "track_dedup_sensitivity": {
@@ -68,120 +87,204 @@
       }
     }
   },
-  "sessions": {
-    "siang_1200": {
-      "full_session_50_seeds": {
-        "EAST": {
-          "drone_Q_IO_zone": 9.52,
-          "implied_moving_occupancy": 3.18,
-          "drone_Q_implied_delayed": 6.34,
-          "sim_Q_mean_pooled": 11.58,
-          "sim_Q_sd_pooled": 1.84,
-          "sim_Q_mean_session_split": 12.49,
-          "drone_W_Little": 20.3,
-          "sim_W_mean_pooled": 24.23,
-          "sim_W_mean_session_split": 26.4,
-          "sim_W_sd_pooled": 2.73
-        },
-        "WEST": {
-          "drone_Q_IO_zone": 6.13,
-          "implied_moving_occupancy": 0.96,
-          "drone_Q_implied_delayed": 5.17,
-          "sim_Q_mean_pooled": 6.65,
-          "sim_Q_sd_pooled": 1.01,
-          "sim_Q_mean_session_split": 6.14,
-          "drone_W_Little": 37.44,
-          "sim_W_mean_pooled": 39.88,
-          "sim_W_mean_session_split": 35.98,
-          "sim_W_sd_pooled": 4.82
-        },
-        "NORTH": {
-          "note": "Short vertical FOV (~15-20m); visible stops underestimate tail queue",
-          "drone_Q_vis_shortFOV": 1.62,
-          "sim_Q_mean": 8.47,
-          "sim_W_mean": 41.02
-        },
-        "SOUTH": {
-          "note": "Short vertical FOV (~15-20m); visible stops underestimate tail queue",
-          "drone_Q_vis_shortFOV": 2.87,
-          "sim_Q_mean": 2.1,
-          "sim_W_mean": 46.5
-        }
-      },
-      "temporal_holdout_bins7to9": {
-        "EAST": {
-          "train_rate_vps": 0.3722,
-          "heldout_obs_rate_vps": 0.5,
-          "heldout_obs_Q_IO": 15.59,
-          "sim_pred_from_train_Q": 8.49
-        },
-        "WEST": {
-          "train_rate_vps": 0.1833,
-          "heldout_obs_rate_vps": 0.2444,
-          "heldout_obs_Q_IO": 5.12,
-          "sim_pred_from_train_Q": 7.39
-        }
-      }
+  "cross_session_validation": {
+    "morning_to_midday_forward": {
+      "in_sample_morning_sat_EW_MAPE_pct": 2.07,
+      "blind_midday_sat_EW_MAPE_pct": 8.69,
+      "blind_midday_EAST_sat_pct_err": 1.79,
+      "morning_Q_delayed_unif_MAPE_pct": 41.31,
+      "blind_midday_Q_delayed_unif_MAPE_pct": 46.49,
+      "morning_Q_delayed_cyclo_MAPE_pct": 28.63,
+      "blind_midday_Q_delayed_cyclo_MAPE_pct": 36.99,
+      "blind_midday_EAST_Q_delayed_cyclo_pct_err": 57.76,
+      "blind_midday_WEST_Q_delayed_cyclo_pct_err": 16.21,
+      "morning_W_conserv_cyclo_MAPE_pct": 24.51,
+      "blind_midday_W_conserv_cyclo_MAPE_pct": 33.18
     },
+    "midday_to_morning_reverse": {
+      "f_calib_midday": 0.536,
+      "blind_morning_sat_EW_MAPE_pct": 7.55,
+      "blind_morning_Q_delayed_unif_MAPE_pct": 49.05
+    }
+  },
+  "sessions": {
     "pagi_1100": {
+      "role": "Calibration Session (in-sample F_calib=0.5800 & 10-decile feeder fitted ONLY on Morning)",
+      "session_specific_greens_N_E_S_W": [
+        19.18,
+        46.07,
+        9.4,
+        24.45
+      ],
       "full_session_50_seeds": {
         "EAST": {
-          "drone_Q_IO_zone": 11.98,
-          "implied_moving_occupancy": 4.15,
-          "drone_Q_implied_delayed": 7.83,
-          "sim_Q_mean_pooled": 16.1,
-          "sim_Q_sd_pooled": 2.48,
-          "sim_Q_mean_session_split": 14.63,
-          "drone_W_Little": 20.62,
-          "sim_W_mean_pooled": 27.36,
-          "sim_W_mean_session_split": 25.07,
-          "sim_W_sd_pooled": 2.98
+          "dist_m": 43.96,
+          "n_stop": 158,
+          "n_upstream": 134,
+          "tau_free_p10_sec": 5.5,
+          "moving_occupancy_veh": 3.2,
+          "Q_IO_raw_veh": 11.98,
+          "Q_delayed_veh": 8.78,
+          "Q_delayed_closed_cycle_veh": 3.79,
+          "W_conserv_all_sec": 15.11,
+          "W_paired_sec": 11.37,
+          "W_paired_main_sec": 17.95,
+          "W_paired_ltor_sec": 1.79,
+          "n_paired": 81,
+          "n_paired_main": 48,
+          "n_paired_ltor": 33,
+          "paired_ratio": 0.513,
+          "paired_green_offset_sec": 22.73,
+          "unpaired_green_offset_sec": 13.56,
+          "platoon_ratio_Rp": 1.15,
+          "dense_saturation_veh_h": 4538.0,
+          "sim_Q_unif_pooled": 18.18,
+          "sim_Q_unif_sess": 14.24,
+          "sim_Q_unif_sess_fov_capped": 12.72,
+          "sim_Q_platoon_morningRp": 13.0,
+          "sim_Q_cyclo_morningDecile": 11.71,
+          "sim_W_unif_pooled": 30.65,
+          "sim_W_unif_sess": 24.36,
+          "sim_W_platoon_morningRp": 21.69,
+          "sim_W_cyclo_all_sec": 19.01,
+          "sim_W_cyclo_main_sec": 25.71
         },
         "WEST": {
-          "drone_Q_IO_zone": 10.5,
-          "implied_moving_occupancy": 1.09,
-          "drone_Q_implied_delayed": 9.41,
-          "sim_Q_mean_pooled": 6.93,
-          "sim_Q_sd_pooled": 1.41,
-          "sim_Q_mean_session_split": 7.07,
-          "drone_W_Little": 59.5,
-          "sim_W_mean_pooled": 38.49,
-          "sim_W_mean_session_split": 39.84,
-          "sim_W_sd_pooled": 5.51
+          "dist_m": 38.22,
+          "n_stop": 48,
+          "n_upstream": 58,
+          "tau_free_p10_sec": 5.14,
+          "moving_occupancy_veh": 0.91,
+          "Q_IO_raw_veh": 10.5,
+          "Q_delayed_veh": 9.59,
+          "Q_delayed_closed_cycle_veh": 7.2,
+          "W_conserv_all_sec": 54.34,
+          "W_paired_sec": 30.27,
+          "W_paired_main_sec": 30.27,
+          "W_paired_ltor_sec": 0.0,
+          "n_paired": 12,
+          "n_paired_main": 12,
+          "n_paired_ltor": 0,
+          "paired_ratio": 0.25,
+          "paired_green_offset_sec": 13.21,
+          "unpaired_green_offset_sec": 8.8,
+          "platoon_ratio_Rp": 1.41,
+          "dense_saturation_veh_h": 5055.7,
+          "sim_Q_unif_pooled": 7.1,
+          "sim_Q_unif_sess": 7.63,
+          "sim_Q_unif_sess_fov_capped": 7.63,
+          "sim_Q_platoon_morningRp": 7.26,
+          "sim_Q_cyclo_morningDecile": 7.3,
+          "sim_W_unif_pooled": 39.4,
+          "sim_W_unif_sess": 42.96,
+          "sim_W_platoon_morningRp": 42.1,
+          "sim_W_cyclo_all_sec": 41.73,
+          "sim_W_cyclo_main_sec": 41.73
         },
         "NORTH": {
           "note": "Short vertical FOV (~15-20m); visible stops underestimate tail queue",
           "drone_Q_vis_shortFOV": 1.58,
-          "sim_Q_mean": 12.56,
-          "sim_W_mean": 50.71
+          "sim_Q_unif_pooled": 2.77,
+          "sim_Q_unif_sess": 2.49,
+          "sim_W_unif_sess": 9.83
         },
         "SOUTH": {
           "note": "Short vertical FOV (~15-20m); visible stops underestimate tail queue",
           "drone_Q_vis_shortFOV": 2.19,
-          "sim_Q_mean": 2.17,
-          "sim_W_mean": 45.54
+          "sim_Q_unif_pooled": 2.17,
+          "sim_Q_unif_sess": 2.2,
+          "sim_W_unif_sess": 45.7
         }
-      },
-      "temporal_holdout_bins7to9": {
+      }
+    },
+    "siang_1200": {
+      "role": "Blind Out-of-Sample Cross-Session Test (Zero Tuning on Midday)",
+      "session_specific_greens_N_E_S_W": [
+        12.81,
+        37.6,
+        12.19,
+        36.5
+      ],
+      "full_session_50_seeds": {
         "EAST": {
-          "train_rate_vps": 0.4889,
-          "heldout_obs_rate_vps": 0.5111,
-          "heldout_obs_Q_IO": 18.78,
-          "sim_pred_from_train_Q": 11.92
+          "dist_m": 43.96,
+          "n_stop": 129,
+          "n_upstream": 115,
+          "tau_free_p10_sec": 5.61,
+          "moving_occupancy_veh": 2.63,
+          "Q_IO_raw_veh": 9.52,
+          "Q_delayed_veh": 6.89,
+          "Q_delayed_closed_cycle_veh": 4.36,
+          "W_conserv_all_sec": 14.69,
+          "W_paired_sec": 13.68,
+          "W_paired_main_sec": 18.13,
+          "W_paired_ltor_sec": 1.03,
+          "n_paired": 73,
+          "n_paired_main": 54,
+          "n_paired_ltor": 19,
+          "paired_ratio": 0.566,
+          "paired_green_offset_sec": 17.67,
+          "unpaired_green_offset_sec": 10.89,
+          "platoon_ratio_Rp": 1.35,
+          "dense_saturation_veh_h": 4552.3,
+          "sim_Q_unif_pooled": 11.22,
+          "sim_Q_unif_sess": 12.7,
+          "sim_Q_unif_sess_fov_capped": 11.81,
+          "sim_Q_platoon_morningRp": 11.35,
+          "sim_Q_cyclo_morningDecile": 10.87,
+          "sim_W_unif_pooled": 23.44,
+          "sim_W_unif_sess": 26.77,
+          "sim_W_platoon_morningRp": 23.68,
+          "sim_W_cyclo_all_sec": 21.77,
+          "sim_W_cyclo_main_sec": 28.96
         },
         "WEST": {
-          "train_rate_vps": 0.2278,
-          "heldout_obs_rate_vps": 0.1889,
-          "heldout_obs_Q_IO": 13.54,
-          "sim_pred_from_train_Q": 9.23
+          "dist_m": 38.22,
+          "n_stop": 45,
+          "n_upstream": 57,
+          "tau_free_p10_sec": 4.25,
+          "moving_occupancy_veh": 0.7,
+          "Q_IO_raw_veh": 6.13,
+          "Q_delayed_veh": 5.43,
+          "Q_delayed_closed_cycle_veh": 4.76,
+          "W_conserv_all_sec": 33.18,
+          "W_paired_sec": 12.51,
+          "W_paired_main_sec": 12.51,
+          "W_paired_ltor_sec": 0.0,
+          "n_paired": 13,
+          "n_paired_main": 13,
+          "n_paired_ltor": 0,
+          "paired_ratio": 0.289,
+          "paired_green_offset_sec": 20.35,
+          "unpaired_green_offset_sec": 8.61,
+          "platoon_ratio_Rp": 1.53,
+          "dense_saturation_veh_h": 4285.1,
+          "sim_Q_unif_pooled": 6.81,
+          "sim_Q_unif_sess": 5.9,
+          "sim_Q_unif_sess_fov_capped": 5.9,
+          "sim_Q_platoon_morningRp": 4.88,
+          "sim_Q_cyclo_morningDecile": 6.31,
+          "sim_W_unif_pooled": 40.85,
+          "sim_W_unif_sess": 34.57,
+          "sim_W_platoon_morningRp": 30.96,
+          "sim_W_cyclo_all_sec": 39.21,
+          "sim_W_cyclo_main_sec": 39.21
+        },
+        "NORTH": {
+          "note": "Short vertical FOV (~15-20m); visible stops underestimate tail queue",
+          "drone_Q_vis_shortFOV": 1.62,
+          "sim_Q_unif_pooled": 2.17,
+          "sim_Q_unif_sess": 2.25,
+          "sim_W_unif_sess": 10.62
+        },
+        "SOUTH": {
+          "note": "Short vertical FOV (~15-20m); visible stops underestimate tail queue",
+          "drone_Q_vis_shortFOV": 2.87,
+          "sim_Q_unif_pooled": 2.1,
+          "sim_Q_unif_sess": 2.03,
+          "sim_W_unif_sess": 42.98
         }
       }
     }
-  },
-  "summary_metrics": {
-    "full_session_EAST_WEST_Q_MAPE_pct": 24.64,
-    "full_session_EAST_WEST_W_MAPE_pct": 23.47,
-    "temporal_holdout_flow_MAPE_pct": 18.87,
-    "temporal_holdout_Q_MAE_veh": 5.13
   }
 }

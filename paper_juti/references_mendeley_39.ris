@@ -33,6 +33,22 @@ DO  - 10.1007/s10462-026-11497-7
 UR  - https://doi.org/10.1007/s10462-026-11497-7
 ER  - 
 
+TY  - RPRT
+TI  - Indonesian Highway Capacity Manual (Manual Kapasitas Jalan Indonesia, MKJI)
+AU  - Directorate General of Highways
+T2  - Directorate General of Highways (Bina Marga)
+PY  - 1997
+PB  - Ministry of Public Works, Jakarta, Indonesia
+ER  - 
+
+TY  - RPRT
+TI  - Traffic Signal Settings
+AU  - Webster, F. V.
+T2  - Road Research Technical Paper No. 39, Road Research Laboratory
+PY  - 1958
+PB  - Her Majesty's Stationery Office (HMSO), London, U.K.
+ER  - 
+
 TY  - JOUR
 TI  - Base saturation flow rate (BSFR) and its effect on performance of pretimed signalized intersection with non-lane based urban heterogeneous traffic
 AU  - Sugiarto, Sugiarto
@@ -66,6 +82,55 @@ SP  - 379
 PB  - Springer Science and Business Media LLC
 DO  - 10.1007/s41062-025-02188-3
 UR  - https://doi.org/10.1007/s41062-025-02188-3
+ER  - 
+
+TY  - JOUR
+TI  - Optimal Traffic Signal Control Using Priority Metric Based on Real-Time Measured Traffic Information
+AU  - Kim, Minjung
+AU  - Schrader, Max
+AU  - Yoon, Hwan-Sik
+AU  - Bittle, Joshua A.
+T2  - Sustainability
+PY  - 2023
+VL  - 15
+IS  - 9
+SP  - 7637
+PB  - MDPI AG
+DO  - 10.3390/su15097637
+UR  - https://doi.org/10.3390/su15097637
+ER  - 
+
+TY  - JOUR
+TI  - An Adaptive Method for Traffic Signal Control Based on Fuzzy Logic With Webster and Modified Webster Formula Using SUMO Traffic Simulator
+AU  - Ali, Muzamil Eltejani Mohammed
+AU  - Durdu, Akif
+AU  - Celtek, Seyit Alperen
+AU  - Yilmaz, Alper
+T2  - IEEE Access
+PY  - 2021
+VL  - 9
+SP  - 102985
+EP  - 102997
+PB  - Institute of Electrical and Electronics Engineers (IEEE)
+DO  - 10.1109/access.2021.3094270
+UR  - https://doi.org/10.1109/access.2021.3094270
+ER  - 
+
+TY  - JOUR
+TI  - A survey of reinforcement and deep reinforcement learning for coordination in intelligent traffic light control
+AU  - Saadi, Aicha
+AU  - Abghour, Noureddine
+AU  - Chiba, Zouhair
+AU  - Moussaid, Khalid
+AU  - Ali, Saadi
+T2  - Journal of Big Data
+PY  - 2025
+VL  - 12
+IS  - 1
+SP  - 84
+PB  - Springer Science and Business Media LLC
+DO  - 10.1186/s40537-025-01104-x
+UR  - https://doi.org/10.1186/s40537-025-01104-x
 ER  - 
 
 TY  - JOUR
@@ -112,6 +177,27 @@ SP  - 637
 PB  - MDPI AG
 DO  - 10.3390/drones9090637
 UR  - https://doi.org/10.3390/drones9090637
+ER  - 
+
+TY  - CONF
+TI  - Microscopic Traffic Simulation using SUMO
+AU  - Lopez, Pablo Alvarez
+AU  - Wiessner, Evamarie
+AU  - Behrisch, Michael
+AU  - Bieker-Walz, Laura
+AU  - Erdmann, Jakob
+AU  - Flotterod, Yun-Pang
+AU  - Hilbrich, Robert
+AU  - Lucken, Leonhard
+AU  - Rummel, Johannes
+AU  - Wagner, Peter
+T2  - 2018 21st International Conference on Intelligent Transportation Systems (ITSC)
+PY  - 2018
+SP  - 2575
+EP  - 2582
+PB  - IEEE
+DO  - 10.1109/itsc.2018.8569938
+UR  - https://doi.org/10.1109/itsc.2018.8569938
 ER  - 
 
 TY  - CONF
@@ -171,6 +257,36 @@ EP  - 132
 PB  - Elsevier BV
 DO  - 10.1016/j.amc.2009.03.090
 UR  - https://doi.org/10.1016/j.amc.2009.03.090
+ER  - 
+
+TY  - JOUR
+TI  - Differential Evolution – A Simple and Efficient Heuristic for global Optimization over Continuous Spaces
+AU  - Storn, Rainer
+AU  - Price, Kenneth
+T2  - Journal of Global Optimization
+PY  - 1997
+VL  - 11
+IS  - 4
+SP  - 341
+EP  - 359
+PB  - Springer Science and Business Media LLC
+DO  - 10.1023/a:1008202821328
+UR  - https://doi.org/10.1023/a:1008202821328
+ER  - 
+
+TY  - JOUR
+TI  - Self-Adaptive Genetic Algorithms with Simulated Binary Crossover
+AU  - Deb, Kalyanmoy
+AU  - Beyer, Hans-Georg
+T2  - Evolutionary Computation
+PY  - 2001
+VL  - 9
+IS  - 2
+SP  - 197
+EP  - 221
+PB  - MIT Press - Journals
+DO  - 10.1162/106365601750190406
+UR  - https://doi.org/10.1162/106365601750190406
 ER  - 
 
 TY  - JOUR
@@ -236,21 +352,6 @@ UR  - https://doi.org/10.3390/s21082631
 ER  - 
 
 TY  - JOUR
-TI  - Grey models for short-term queue length predictions for adaptive traffic signal control
-AU  - Comert, Gurcan
-AU  - Khan, Zadid
-AU  - Rahman, Mizanur
-AU  - Chowdhury, Mashrur
-T2  - Expert Systems with Applications
-PY  - 2021
-VL  - 185
-SP  - 115618
-PB  - Elsevier BV
-DO  - 10.1016/j.eswa.2021.115618
-UR  - https://doi.org/10.1016/j.eswa.2021.115618
-ER  - 
-
-TY  - JOUR
 TI  - Integrated Hybrid Framework for Urban Traffic Signal Optimization Based on Metaheuristic Algorithm and Fuzzy Multi-Criteria Decision-Making
 AU  - Lukić, Bratislav
 AU  - Petrović, Goran
@@ -265,21 +366,6 @@ SP  - 3514
 PB  - MDPI AG
 DO  - 10.3390/su18073514
 UR  - https://doi.org/10.3390/su18073514
-ER  - 
-
-TY  - JOUR
-TI  - Optimizing distribution of metered traffic flow in perimeter control: Queue and delay balancing approaches
-AU  - Keyvan-Ekbatani, Mehdi
-AU  - Carlson, Rodrigo Castelan
-AU  - Knoop, Victor L.
-AU  - Papageorgiou, Markos
-T2  - Control Engineering Practice
-PY  - 2021
-VL  - 110
-SP  - 104762
-PB  - Elsevier BV
-DO  - 10.1016/j.conengprac.2021.104762
-UR  - https://doi.org/10.1016/j.conengprac.2021.104762
 ER  - 
 
 TY  - JOUR
@@ -333,23 +419,16 @@ DO  - 10.32604/cmc.2024.045660
 UR  - https://doi.org/10.32604/cmc.2024.045660
 ER  - 
 
-TY  - JOUR
-TI  - An intelligent hybrid grey wolf-particle swarm optimizer for optimization in complex engineering design problem
-AU  - Shaikh, Muhammad Suhail
-AU  - Lin, Haoyue
-AU  - Xie, Senlin
-AU  - Dong, Xiaoqing
-AU  - Lin, Yifan
-AU  - Shiva, Chandan Kumar
-AU  - Mbasso, Wulfran Fendzi
-T2  - Scientific Reports
-PY  - 2025
-VL  - 15
-IS  - 1
-SP  - 18313
-PB  - Springer Science and Business Media LLC
-DO  - 10.1038/s41598-025-02154-0
-UR  - https://doi.org/10.1038/s41598-025-02154-0
+TY  - COMP
+TI  - Ultralytics YOLO
+AU  - Jocher, Glenn
+AU  - Chaurasia, Ayush
+AU  - Qiu, Jing
+T2  - Zenodo / Ultralytics (YOLO11 release series)
+PY  - 2024
+PB  - Zenodo
+DO  - 10.5281/zenodo.13371572
+UR  - https://doi.org/10.5281/zenodo.13371572
 ER  - 
 
 TY  - JOUR
@@ -374,6 +453,35 @@ EP  - 7796
 PB  - Institute of Electrical and Electronics Engineers (IEEE)
 DO  - 10.1109/tpami.2021.3117983
 UR  - https://doi.org/10.1109/tpami.2021.3117983
+ER  - 
+
+TY  - CONF
+TI  - Multi-Class Vehicle Detection and Classification with YOLO11 on UAV-Captured Aerial Imagery
+AU  - Bakirci, Murat
+AU  - Dmytrovych, Petro
+AU  - Bayraktar, Irem
+AU  - Anatoliyovych, Oleh
+T2  - 2024 IEEE 7th International Conference on Actual Problems of Unmanned Aerial Vehicles Development (APUAVD)
+PY  - 2024
+SP  - 191
+EP  - 196
+PB  - IEEE
+DO  - 10.1109/apuavd64488.2024.10765862
+UR  - https://doi.org/10.1109/apuavd64488.2024.10765862
+ER  - 
+
+TY  - CONF
+TI  - Accuracy–Latency Trade-offs and Computational Complexity of Ultralytics YOLOv11 for Real-Time Video Object Detection
+AU  - Masykuroh, Kholidiyah
+AU  - Hendrawan, Hendrawan
+AU  - Mulyana, Eueung
+T2  - 2025 19th International Conference on Telecommunication Systems, Services, and Applications (TSSA)
+PY  - 2025
+SP  - 1
+EP  - 6
+PB  - IEEE
+DO  - 10.1109/tssa68467.2025.11303782
+UR  - https://doi.org/10.1109/tssa68467.2025.11303782
 ER  - 
 
 TY  - CONF
@@ -482,4 +590,18 @@ EP  - 18
 PB  - Elsevier BV
 DO  - 10.1016/j.swevo.2011.02.002
 UR  - https://doi.org/10.1016/j.swevo.2011.02.002
+ER  - 
+
+TY  - JOUR
+TI  - Equivalence Tests
+AU  - Lakens, Daniël
+T2  - Social Psychological and Personality Science
+PY  - 2017
+VL  - 8
+IS  - 4
+SP  - 355
+EP  - 362
+PB  - SAGE Publications
+DO  - 10.1177/1948550617697177
+UR  - https://doi.org/10.1177/1948550617697177
 ER  - 

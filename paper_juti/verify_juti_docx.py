@@ -13,8 +13,8 @@ from lxml import etree
 
 BASE = Path(r"d:\biocomputing-7\final-traffic-light-problem-comparative")
 DOCX = Path(sys.argv[1]) if len(sys.argv) > 1 else (BASE / "paper_juti" / "JUTI_Theriono_Hybrid_PSO_ABC_Drone_Traffic_Light.docx")
-BIB = BASE / "paper_juti" / "references_mendeley_33.bib"
-RIS = BASE / "paper_juti" / "references_mendeley_33.ris"
+BIB = BASE / "paper_juti" / "references_mendeley_39.bib"
+RIS = BASE / "paper_juti" / "references_mendeley_39.ris"
 
 W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 M = "http://schemas.openxmlformats.org/officeDocument/2006/math"
@@ -118,7 +118,8 @@ with zipfile.ZipFile(DOCX, "r") as z:
     if len(bib_fields) != 1:
         errors.append(f"Expected exactly 1 CSL_BIBLIOGRAPHY field, found {len(bib_fields)}")
 
-    # Parse JSON of EVERY SINGLE inline CSL_CITATION field and verify DOIs & schema
+    # Parse JSON of EVERY SINGLE inline CSL_CITATION field and verify DOIs/reports & schema
+    cited_keys = set()
     dois_cited = set()
     for i, s in enumerate(csl_fields, 1):
         j_str = s.split("ADDIN CSL_CITATION ", 1)[1].strip()
@@ -128,16 +129,22 @@ with zipfile.ZipFile(DOCX, "r") as z:
             assert "mendeley" in obj and "formattedCitation" in obj["mendeley"]
             assert obj.get("schema") == "https://github.com/citation-style-language/schema/raw/master/csl-citation.json"
             for ci in obj["citationItems"]:
-                doi = ci["itemData"].get("DOI", "")
-                if not doi.startswith("10."):
-                    errors.append(f"CSL field #{i} item missing valid DOI: {doi}")
-                dois_cited.add(doi.lower())
+                idata = ci["itemData"]
+                doi = idata.get("DOI", "")
+                ctype = idata.get("type", "")
+                if ctype == "report":
+                    cited_keys.add(idata.get("title", ""))
+                else:
+                    if not doi.startswith("10."):
+                        errors.append(f"CSL field #{i} non-report item missing valid DOI: {doi}")
+                    dois_cited.add(doi.lower())
+                    cited_keys.add(doi.lower())
         except Exception as e:
             errors.append(f"Invalid JSON/schema in CSL_CITATION #{i}: {e}")
 
-    print(f"[9] All {len(csl_fields)} inline CSL_CITATION JSON payloads valid; {len(dois_cited)}/33 unique DOIs embedded.")
-    if len(dois_cited) != 33:
-        errors.append(f"Expected 33 unique DOIs in inline citations, found {len(dois_cited)}")
+    print(f"[9] All {len(csl_fields)} inline CSL_CITATION JSON payloads valid; {len(cited_keys)}/39 unique sources ({len(dois_cited)} DOIs + 2 primary reports) embedded.")
+    if len(cited_keys) != 39:
+        errors.append(f"Expected 39 unique cited references in inline citations, found {len(cited_keys)}")
 
     # Check balanced fldChar begin / separate / end
     flds = [el.get(f"{{{W}}}fldCharType") for el in doc_root.findall(f".//{{{W}}}fldChar")]
@@ -156,7 +163,7 @@ with zipfile.ZipFile(DOCX, "r") as z:
     bib_entries = len(re.findall(r"^@\w+\{", BIB.read_text(encoding="utf-8"), re.M))
     ris_entries = len(re.findall(r"^TY  - ", RIS.read_text(encoding="utf-8"), re.M))
     print(f"[12] Companion Mendeley files: BibTeX={bib_entries} entries, RIS={ris_entries} entries.")
-    if bib_entries != 33 or ris_entries != 33:
+    if bib_entries != 39 or ris_entries != 39:
         errors.append(f"Companion bibliography mismatch: bib={bib_entries}, ris={ris_entries}")
 
 print("-" * 78)

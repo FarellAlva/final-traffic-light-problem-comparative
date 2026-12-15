@@ -1,7 +1,7 @@
 {
-  "validation_scope": "12 stratified ORB-aligned 1080p frames (6 pagi_1100 + 6 siang_1200) inside white road_mask boundary",
+  "validation_scope": "12 Dev + 12 Unseen OOS stratified ORB-aligned 1080p frames (single annotator, no external inter-annotator IRR) + 4-arm Moving Crossing Cycle Audit + ByteTrack Gap Continuity.",
   "detector": "YOLO11m-OBB (4-wheelers) + Ghost-Free OBB-Masked BG-Residual (motorcycles) + Dual ByteTrack",
-  "raw_logged_detector": {
+  "raw_logged_detector_dev12": {
     "car": {
       "n_frames": 12,
       "gt_total": 240,
@@ -83,7 +83,7 @@
       "count_bias_pct": -9.37
     }
   },
-  "post_18px_nms_dedup": {
+  "post_18px_nms_dedup_dev12": {
     "car": {
       "n_frames": 12,
       "gt_total": 240,
@@ -165,26 +165,292 @@
       "count_bias_pct": -11.48
     }
   },
-  "full_csv_duplication_audit": {
+  "raw_logged_detector_unseen12": {
+    "car": {
+      "n_frames": 12,
+      "gt_total": 239,
+      "det_total": 237,
+      "tp": 230,
+      "fp": 7,
+      "fn": 9,
+      "precision": 0.9705,
+      "recall": 0.9623,
+      "f1_score": 0.9664,
+      "count_mae_per_frame": 0.83,
+      "count_rmse_per_frame": 1.15,
+      "mean_gt_per_frame": 19.92,
+      "mean_det_per_frame": 19.75,
+      "count_bias_pct": -0.84
+    },
+    "truck_bus": {
+      "n_frames": 12,
+      "gt_total": 8,
+      "det_total": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "count_mae_per_frame": 0.0,
+      "count_rmse_per_frame": 0.0,
+      "mean_gt_per_frame": 0.67,
+      "mean_det_per_frame": 0.67,
+      "count_bias_pct": 0.0
+    },
+    "four_wheeler_all": {
+      "n_frames": 12,
+      "gt_total": 247,
+      "det_total": 245,
+      "tp": 238,
+      "fp": 7,
+      "fn": 9,
+      "precision": 0.9714,
+      "recall": 0.9636,
+      "f1_score": 0.9675,
+      "count_mae_per_frame": 0.83,
+      "count_rmse_per_frame": 1.15,
+      "mean_gt_per_frame": 20.58,
+      "mean_det_per_frame": 20.42,
+      "count_bias_pct": -0.81
+    },
+    "moto": {
+      "n_frames": 12,
+      "gt_total": 177,
+      "det_total": 148,
+      "tp": 144,
+      "fp": 4,
+      "fn": 33,
+      "precision": 0.973,
+      "recall": 0.8136,
+      "f1_score": 0.8862,
+      "count_mae_per_frame": 2.42,
+      "count_rmse_per_frame": 2.81,
+      "mean_gt_per_frame": 14.75,
+      "mean_det_per_frame": 12.33,
+      "count_bias_pct": -16.38
+    },
+    "all_vehicles": {
+      "n_frames": 12,
+      "gt_total": 424,
+      "det_total": 393,
+      "tp": 382,
+      "fp": 11,
+      "fn": 42,
+      "precision": 0.972,
+      "recall": 0.9009,
+      "f1_score": 0.9351,
+      "count_mae_per_frame": 2.58,
+      "count_rmse_per_frame": 3.1,
+      "mean_gt_per_frame": 35.33,
+      "mean_det_per_frame": 32.75,
+      "count_bias_pct": -7.31
+    }
+  },
+  "post_18px_nms_dedup_unseen12": {
+    "car": {
+      "n_frames": 12,
+      "gt_total": 239,
+      "det_total": 230,
+      "tp": 230,
+      "fp": 0,
+      "fn": 9,
+      "precision": 1.0,
+      "recall": 0.9623,
+      "f1_score": 0.9808,
+      "count_mae_per_frame": 0.75,
+      "count_rmse_per_frame": 1.04,
+      "mean_gt_per_frame": 19.92,
+      "mean_det_per_frame": 19.17,
+      "count_bias_pct": -3.77
+    },
+    "truck_bus": {
+      "n_frames": 12,
+      "gt_total": 8,
+      "det_total": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "count_mae_per_frame": 0.0,
+      "count_rmse_per_frame": 0.0,
+      "mean_gt_per_frame": 0.67,
+      "mean_det_per_frame": 0.67,
+      "count_bias_pct": 0.0
+    },
+    "four_wheeler_all": {
+      "n_frames": 12,
+      "gt_total": 247,
+      "det_total": 238,
+      "tp": 238,
+      "fp": 0,
+      "fn": 9,
+      "precision": 1.0,
+      "recall": 0.9636,
+      "f1_score": 0.9814,
+      "count_mae_per_frame": 0.75,
+      "count_rmse_per_frame": 1.04,
+      "mean_gt_per_frame": 20.58,
+      "mean_det_per_frame": 19.83,
+      "count_bias_pct": -3.64
+    },
+    "moto": {
+      "n_frames": 12,
+      "gt_total": 177,
+      "det_total": 148,
+      "tp": 144,
+      "fp": 4,
+      "fn": 33,
+      "precision": 0.973,
+      "recall": 0.8136,
+      "f1_score": 0.8862,
+      "count_mae_per_frame": 2.42,
+      "count_rmse_per_frame": 2.81,
+      "mean_gt_per_frame": 14.75,
+      "mean_det_per_frame": 12.33,
+      "count_bias_pct": -16.38
+    },
+    "all_vehicles": {
+      "n_frames": 12,
+      "gt_total": 424,
+      "det_total": 386,
+      "tp": 382,
+      "fp": 4,
+      "fn": 42,
+      "precision": 0.9896,
+      "recall": 0.9009,
+      "f1_score": 0.9432,
+      "count_mae_per_frame": 3.17,
+      "count_rmse_per_frame": 3.51,
+      "mean_gt_per_frame": 35.33,
+      "mean_det_per_frame": 32.17,
+      "count_bias_pct": -8.96
+    }
+  },
+  "moving_stopline_crossing_audit": {
+    "arms_audited": [
+      {
+        "arm": "WEST",
+        "window_sec": [
+          157.6,
+          181.0
+        ],
+        "det_4w": 14,
+        "gt_4w": 14,
+        "det_moto": 8,
+        "gt_moto": 8,
+        "fp": 0,
+        "notes": "Full wave: 100% 4W and moto recall/precision."
+      },
+      {
+        "arm": "NORTH",
+        "window_sec": [
+          185.2,
+          206.9
+        ],
+        "det_4w": 5,
+        "gt_4w": 6,
+        "det_moto": 7,
+        "gt_moto": 7,
+        "fp": 0,
+        "notes": "Full wave: 1 missed white car beside yellow bus T306; 100% moto."
+      },
+      {
+        "arm": "SOUTH",
+        "window_sec": [
+          215.2,
+          227.7
+        ],
+        "det_4w": 4,
+        "gt_4w": 4,
+        "det_moto": 2,
+        "gt_moto": 2,
+        "fp": 0,
+        "notes": "Full wave: 100% 4W and moto recall/precision."
+      },
+      {
+        "arm": "EAST_RHK_Flush",
+        "window_sec": [
+          114.1,
+          125.6
+        ],
+        "det_4w": 4,
+        "gt_4w": 4,
+        "det_moto": 13,
+        "gt_moto": 15,
+        "fp": 0,
+        "notes": "0.5s zoom of dense peak RHK start-of-green flush: 2 merged bikes; 86.7% moving moto recall."
+      }
+    ],
+    "pooled_4w": {
+      "det": 27,
+      "gt": 28,
+      "precision": 1.0,
+      "recall": 0.9643,
+      "recall_wilson_95ci": [
+        0.8229,
+        0.9937
+      ]
+    },
+    "pooled_moto": {
+      "det": 30,
+      "gt": 32,
+      "precision": 1.0,
+      "recall": 0.9375,
+      "recall_wilson_95ci": [
+        0.7985,
+        0.9827
+      ]
+    },
+    "pooled_all": {
+      "det": 57,
+      "gt": 60,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.95,
+      "recall_wilson_95ci": [
+        0.863,
+        0.9829
+      ]
+    }
+  },
+  "full_csv_duplication_and_continuity_audit": {
     "pagi_1100": {
       "total_4w_frame_dets": 33370,
       "duplicate_4w_dets_within_18px": 1210,
       "duplicate_4w_rate_pct": 3.63,
-      "total_moto_frame_dets": 21647
+      "total_moto_frame_dets": 21647,
+      "clean_tracks": 700,
+      "track_total_step_span": 50462,
+      "track_missing_gap_steps": 547,
+      "track_interpolation_gap_rate_pct": 1.08
     },
     "siang_1200": {
       "total_4w_frame_dets": 32006,
       "duplicate_4w_dets_within_18px": 1698,
       "duplicate_4w_rate_pct": 5.31,
-      "total_moto_frame_dets": 19298
+      "total_moto_frame_dets": 19298,
+      "clean_tracks": 634,
+      "track_total_step_span": 48153,
+      "track_missing_gap_steps": 744,
+      "track_interpolation_gap_rate_pct": 1.55
     }
   },
+  "pcu_bias_sensitivity": {
+    "reported_pcu_protected": 0.6316,
+    "corrected_by_moving_crossing_recall_pcu": 0.6186,
+    "corrected_by_moving_crossing_delta_pct": -2.07,
+    "corrected_by_unseen_frame_bias_pcu": 0.5954,
+    "corrected_by_unseen_frame_bias_delta_pct": -5.74
+  },
   "failure_mode_diagnosis": [
-    "1. Same-frame duplicate OBB tracks (3.63%-5.31% of 4W frame rows) occur when overlapping rotated boxes pass ByteTrack without post-track spatial NMS; deduplication improves 4-wheeler precision from 95.4% to 99.1% (F1 = 0.958).",
-    "2. Motorcycle BG-residual recall (75.0%, precision 91.8%, F1 = 0.826) undercounts densely queued stationary bikes inside the East red RHK box where adjacent shadows merge or sit adjacent to OBB dilation masks.",
-    "3. Crucially for downstream traffic flow estimation, arrivals/departures are extracted sequentially along moving Line-A and Line-B screenlines (where moving bikes separate longitudinally) rather than stationary RHK snapshot occupancy."
+    "1. Out-of-sample (Unseen-12, GT=424): post-18px NMS removes 7/7 duplicate 4W boxes (precision 97.1% -> 100.0%, F1=0.981), confirming the 18px threshold transfers without overfitting.",
+    "2. Frame-level motorcycle recall is 81.4% (bias -16.4%) in dense standing RHK clusters, whereas moving stop-line crossing recall reaches 93.8% (57/60 pooled across 4 arms), bounding mean PCU shift to -2.07%.",
+    "3. ByteTrack track-gap interpolation across clean trajectories is only 1.08% (Morning) and 1.55% (Midday), with single-annotator ground truthing noted explicitly as a methodological constraint."
   ],
-  "frame_by_frame": [
+  "frame_by_frame_dev12": [
     {
       "frame_id": "pagi_1100_step0090",
       "session": "pagi_1100",
@@ -508,6 +774,320 @@
         "dup_fp": 0
       },
       "notes": "C18 dup FP; M24 border line artifact FP; 4 FN moving motos."
+    }
+  ],
+  "frame_by_frame_unseen12": [
+    {
+      "frame_id": "pagi_1100_step0180",
+      "session": "pagi_1100",
+      "car": {
+        "raw_det": 18,
+        "tp": 18,
+        "fp": 0,
+        "fn": 2,
+        "dup_fp": 0
+      },
+      "truck_bus": {
+        "raw_det": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "dup_fp": 0
+      },
+      "moto": {
+        "raw_det": 9,
+        "tp": 8,
+        "fp": 1,
+        "fn": 2,
+        "dup_fp": 0
+      },
+      "notes": "M86 static FP; 2 4W & 2 moto FN."
+    },
+    {
+      "frame_id": "pagi_1100_step0480",
+      "session": "pagi_1100",
+      "car": {
+        "raw_det": 22,
+        "tp": 21,
+        "fp": 1,
+        "fn": 0,
+        "dup_fp": 1
+      },
+      "truck_bus": {
+        "raw_det": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "dup_fp": 0
+      },
+      "moto": {
+        "raw_det": 9,
+        "tp": 9,
+        "fp": 0,
+        "fn": 2,
+        "dup_fp": 0
+      },
+      "notes": "C146 <18px NMS dup; 2 moto FN."
+    },
+    {
+      "frame_id": "pagi_1100_step0750",
+      "session": "pagi_1100",
+      "car": {
+        "raw_det": 23,
+        "tp": 22,
+        "fp": 1,
+        "fn": 1,
+        "dup_fp": 1
+      },
+      "truck_bus": {
+        "raw_det": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "dup_fp": 0
+      },
+      "moto": {
+        "raw_det": 22,
+        "tp": 22,
+        "fp": 0,
+        "fn": 2,
+        "dup_fp": 0
+      },
+      "notes": "C114 <18px NMS dup; 1 4W & 2 moto FN."
+    },
+    {
+      "frame_id": "pagi_1100_step1020",
+      "session": "pagi_1100",
+      "car": {
+        "raw_det": 23,
+        "tp": 23,
+        "fp": 0,
+        "fn": 0,
+        "dup_fp": 0
+      },
+      "truck_bus": {
+        "raw_det": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "dup_fp": 0
+      },
+      "moto": {
+        "raw_det": 18,
+        "tp": 18,
+        "fp": 0,
+        "fn": 3,
+        "dup_fp": 0
+      },
+      "notes": "Clean 4W; 3 RHK moto FN."
+    },
+    {
+      "frame_id": "pagi_1100_step1320",
+      "session": "pagi_1100",
+      "car": {
+        "raw_det": 15,
+        "tp": 15,
+        "fp": 0,
+        "fn": 2,
+        "dup_fp": 0
+      },
+      "truck_bus": {
+        "raw_det": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "dup_fp": 0
+      },
+      "moto": {
+        "raw_det": 14,
+        "tp": 13,
+        "fp": 1,
+        "fn": 6,
+        "dup_fp": 0
+      },
+      "notes": "M837 static FP; 2 4W & 6 moto FN."
+    },
+    {
+      "frame_id": "pagi_1100_step1560",
+      "session": "pagi_1100",
+      "car": {
+        "raw_det": 22,
+        "tp": 22,
+        "fp": 0,
+        "fn": 1,
+        "dup_fp": 0
+      },
+      "truck_bus": {
+        "raw_det": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "dup_fp": 0
+      },
+      "moto": {
+        "raw_det": 12,
+        "tp": 11,
+        "fp": 1,
+        "fn": 2,
+        "dup_fp": 0
+      },
+      "notes": "M837 static FP; 1 4W & 2 moto FN."
+    },
+    {
+      "frame_id": "siang_1200_step0210",
+      "session": "siang_1200",
+      "car": {
+        "raw_det": 18,
+        "tp": 17,
+        "fp": 1,
+        "fn": 1,
+        "dup_fp": 1
+      },
+      "truck_bus": {
+        "raw_det": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "dup_fp": 0
+      },
+      "moto": {
+        "raw_det": 7,
+        "tp": 7,
+        "fp": 0,
+        "fn": 2,
+        "dup_fp": 0
+      },
+      "notes": "C60 <18px NMS dup; 1 4W & 2 moto FN."
+    },
+    {
+      "frame_id": "siang_1200_step0480",
+      "session": "siang_1200",
+      "car": {
+        "raw_det": 16,
+        "tp": 16,
+        "fp": 0,
+        "fn": 0,
+        "dup_fp": 0
+      },
+      "truck_bus": {
+        "raw_det": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "dup_fp": 0
+      },
+      "moto": {
+        "raw_det": 15,
+        "tp": 14,
+        "fp": 1,
+        "fn": 5,
+        "dup_fp": 0
+      },
+      "notes": "1 moto FP; 5 RHK moto FN."
+    },
+    {
+      "frame_id": "siang_1200_step0780",
+      "session": "siang_1200",
+      "car": {
+        "raw_det": 20,
+        "tp": 19,
+        "fp": 1,
+        "fn": 1,
+        "dup_fp": 1
+      },
+      "truck_bus": {
+        "raw_det": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "dup_fp": 0
+      },
+      "moto": {
+        "raw_det": 10,
+        "tp": 10,
+        "fp": 0,
+        "fn": 1,
+        "dup_fp": 0
+      },
+      "notes": "C152 <18px NMS dup; 1 4W & 1 moto FN."
+    },
+    {
+      "frame_id": "siang_1200_step1080",
+      "session": "siang_1200",
+      "car": {
+        "raw_det": 22,
+        "tp": 21,
+        "fp": 1,
+        "fn": 0,
+        "dup_fp": 1
+      },
+      "truck_bus": {
+        "raw_det": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "dup_fp": 0
+      },
+      "moto": {
+        "raw_det": 8,
+        "tp": 8,
+        "fp": 0,
+        "fn": 1,
+        "dup_fp": 0
+      },
+      "notes": "C276 <18px NMS dup; 1 moto FN."
+    },
+    {
+      "frame_id": "siang_1200_step1350",
+      "session": "siang_1200",
+      "car": {
+        "raw_det": 19,
+        "tp": 17,
+        "fp": 2,
+        "fn": 0,
+        "dup_fp": 2
+      },
+      "truck_bus": {
+        "raw_det": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "dup_fp": 0
+      },
+      "moto": {
+        "raw_det": 12,
+        "tp": 12,
+        "fp": 0,
+        "fn": 5,
+        "dup_fp": 0
+      },
+      "notes": "C309 & C325 <18px NMS dup; 5 moto FN."
+    },
+    {
+      "frame_id": "siang_1200_step1590",
+      "session": "siang_1200",
+      "car": {
+        "raw_det": 19,
+        "tp": 19,
+        "fp": 0,
+        "fn": 1,
+        "dup_fp": 0
+      },
+      "truck_bus": {
+        "raw_det": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "dup_fp": 0
+      },
+      "moto": {
+        "raw_det": 12,
+        "tp": 12,
+        "fp": 0,
+        "fn": 2,
+        "dup_fp": 0
+      },
+      "notes": "1 4W & 2 moto FN."
     }
   ]
 }

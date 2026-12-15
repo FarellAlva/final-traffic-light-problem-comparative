@@ -1,15 +1,14 @@
 """
 statistical_analysis.py
-Comprehensive Inferential, Omnibus, Post-Hoc, Effect-Size, and Graphical Analysis Suite:
-  - Evaluates all iterative methods (PSO, ABC, Hybrid_PSO_ABC, DE, GA, RandomSearch),
-    both unconfounded ablations (Hybrid_NoScout, Hybrid_NoBee on Medium & Hard), and
-    baselines (Webster_Optimal, CurrentPractice_RealExisting, Static25s)
-  - Analyzes BOTH In-Sample Training J (900s CRN) AND Strict Out-of-Sample 100-Seed Mean J_OOS (275s)
-  - Computes:
-      * Friedman Chi-Square + Iman-Davenport F-test + Average Friedman Ranks + Holm post-hoc
-      * Paired Wilcoxon Signed-Rank W, exact non-tie count n_nz, Win/Tie/Loss, Holm-adjusted p
-      * Paired Cohen's d_z = mean(diff) / sd(diff) AND Hodges-Lehmann shift with 95% bootstrap CI
-      * Brown-Forsythe (median-centered Levene) equality-of-variance test
+Rigorous Inferential, Omnibus, Equivalence (TOST), Effect-Size & Visualization Suite (v4):
+  - Analyzes Primary Equity-Delay dataset (comparative_experiments.csv, N=50 paired runs, R=5 CRN)
+    AND Secondary Mean-Wait-Only dataset (comparative_wait_only.csv, N=50 paired runs, aligned to Webster)
+  - Fixes all statistical critiques:
+      * Friedman + Iman-Davenport + Holm post-hoc EXCLUDES RandomSearch (k=5 competitive metaheuristics!)
+      * Paired Wilcoxon Signed-Rank + exact non-tie count + Win/Tie/Loss + explicit Holm family size m
+      * Paired Cohen's d_z and Hodges-Lehmann shift with 95% bootstrap CI
+      * Two One-Sided Tests (TOST) equivalence testing at margins Delta_eq = 1.0 s and 1.5 s
+      * Brown-Forsythe median-centered variance homogeneity test
 """
 
 import os
@@ -28,10 +27,12 @@ FIGURES_DIR = os.path.join(RESULTS_DIR, "figures")
 os.makedirs(FIGURES_DIR, exist_ok=True)
 
 COMP_CSV = os.path.join(RESULTS_DIR, "comparative_experiments.csv")
+WAIT_CSV = os.path.join(RESULTS_DIR, "comparative_wait_only.csv")
 CONV_JSON = os.path.join(RESULTS_DIR, "comparative_convergence.json")
 STATS_JSON = os.path.join(RESULTS_DIR, "statistical_summary.json")
 OMNIBUS_JSON = os.path.join(RESULTS_DIR, "friedman_omnibus.json")
 WILCOX_JSON = os.path.join(RESULTS_DIR, "wilcoxon_tests.json")
+WAIT_STATS_JSON = os.path.join(RESULTS_DIR, "wait_only_statistical_summary.json")
 SUMMARY_MD = os.path.join(RESULTS_DIR, "statistical_summary.md")
 
 COLOR_PSO = "#2563EB"
@@ -40,17 +41,16 @@ COLOR_HYBRID = "#059669"
 COLOR_DE = "#7C3AED"
 COLOR_GA = "#0891B2"
 COLOR_RS = "#94A3B8"
-COLOR_ABL = "#DC2626"
 COLOR_WEB = "#0F172A"
-COLOR_CP = "#475569"
 
 
-def load_experiment_data():
+def load_csv_rows(path: str):
     rows = []
-    with open(COMP_CSV, "r", encoding="utf-8") as f:
+    with open(path, "r", encoding="utf-8") as f:
         for r in csv.DictReader(f):
-            parsed = {
+            rows.append({
                 "run_id": r["run_id"],
+                "objective_mode": r.get("objective_mode", "equity_delay"),
                 "method": r["method"],
                 "complexity": r["complexity"],
                 "seed": int(r["seed"]),
@@ -79,11 +79,8 @@ def load_experiment_data():
                 "oos_mean_Q_peak": float(r["oos_mean_Q_peak"]),
                 "scout_activations": int(r["scout_activations"]),
                 "bee_improvements": int(r["bee_improvements"]),
-            }
-            rows.append(parsed)
-    with open(CONV_JSON, "r", encoding="utf-8") as f:
-        conv_hist = json.load(f)
-    return rows, conv_hist
+            })
+    return rows
 
 
 def _vec_stats(vals):
@@ -118,7 +115,6 @@ def compute_group_statistics(rows: list) -> dict:
             "complexity": items[0]["complexity"],
             "sample_size": n,
             "feasibility_rate_pct": feas_pct,
-            # Primary out-of-sample (100 unseen seeds) distribution
             "oos_mean_cost": oos_s["mean"],
             "oos_std_cost": oos_s["std"],
             "oos_median_cost": oos_s["median"],
@@ -129,7 +125,6 @@ def compute_group_statistics(rows: list) -> dict:
             "oos_mean_max_arm_wait_sec": round(float(np.mean([it["oos_mean_max_arm_W"] for it in items])), 3),
             "oos_mean_queue_veh": round(float(np.mean([it["oos_mean_Q"] for it in items])), 3),
             "oos_mean_peak_queue_veh": round(float(np.mean([it["oos_mean_Q_peak"] for it in items])), 2),
-            # Training objective distribution (900s CRN)
             "mean_cost": tr_s["mean"],
             "std_cost": tr_s["std"],
             "median_cost": tr_s["median"],
@@ -151,31 +146,27 @@ def compute_group_statistics(rows: list) -> dict:
     return out
 
 
-def compute_friedman_omnibus(rows: list, metric_key: str = "oos_mean_J") -> dict:
+def compute_friedman_omnibus(rows: list, metric_key: str = "oos_mean_J", include_random: bool = False) -> dict:
     """
-    Runs Friedman test + Iman-Davenport F-correction + Holm post-hoc step-down across
-    the 6 iterative algorithms (Hybrid_PSO_ABC, PSO, ABC, DE, GA, RandomSearch).
+    Runs Friedman + Iman-Davenport + Holm post-hoc strictly across the k=5 competitive metaheuristics
+    (Hybrid_PSO_ABC, PSO, ABC, DE, GA) so RandomSearch does NOT inflate the omnibus test.
     """
-    methods = ["Hybrid_PSO_ABC", "PSO", "ABC", "DE", "GA", "RandomSearch"]
+    methods = ["Hybrid_PSO_ABC", "PSO", "ABC", "DE", "GA"] + (["RandomSearch"] if include_random else [])
     lookup = {(r["method"], r["complexity"], r["seed"]): r[metric_key] for r in rows}
-    seeds = list(range(1, 31))
+    seeds = sorted(set(r["seed"] for r in rows if r["method"] in methods))
     out = {}
 
     for comp in ["easy", "medium", "hard"]:
         mat = np.array([[lookup[(m, comp, s)] for m in methods] for s in seeds], dtype=float)
         n, k = mat.shape
-        # Compute average ranks per block (1 = lowest/best cost)
         ranks = np.array([stats.rankdata(row) for row in mat])
         mean_ranks = {m: round(float(np.mean(ranks[:, i])), 3) for i, m in enumerate(methods)}
 
-        # Friedman chi-square with ties
         chi2_f, p_f = stats.friedmanchisquare(*[mat[:, i] for i in range(k)])
-        # Iman-Davenport F-statistic distributed F(k-1, (k-1)*(n-1))
         denom = max(1e-9, n * (k - 1) - float(chi2_f))
         f_id = ((n - 1) * float(chi2_f)) / denom
         p_id = float(1.0 - stats.f.cdf(f_id, k - 1, (k - 1) * (n - 1)))
 
-        # Holm post-hoc vs best-ranked control method using normal rank z-test (Derrac et al. 2011)
         ctrl_m = min(mean_ranks, key=mean_ranks.get)
         se = math.sqrt(k * (k + 1) / (6.0 * n))
         raw_post = []
@@ -191,6 +182,7 @@ def compute_friedman_omnibus(rows: list, metric_key: str = "oos_mean_J") -> dict
         for idx, item in enumerate(raw_post):
             adj = min(1.0, max(prev_adj, item["p_raw"] * (m_cmp - idx)))
             prev_adj = adj
+            item["holm_family_m"] = m_cmp
             item["p_raw"] = round(item["p_raw"], 6)
             item["p_holm"] = round(adj, 6)
 
@@ -210,31 +202,39 @@ def compute_friedman_omnibus(rows: list, metric_key: str = "oos_mean_J") -> dict
 
 
 def _hodges_lehmann_and_ci(diffs: np.ndarray, n_boot: int = 2000, seed: int = 2026):
-    """Exact pairwise Walsh-average Hodges-Lehmann pseudomedian shift with 95% bootstrap CI."""
     n = len(diffs)
-    walsh = []
-    for i in range(n):
-        for j in range(i, n):
-            walsh.append(0.5 * (diffs[i] + diffs[j]))
+    walsh = [0.5 * (diffs[i] + diffs[j]) for i in range(n) for j in range(i, n)]
     hl = float(np.median(walsh))
     rng = np.random.default_rng(seed)
     boot_hl = []
     for _ in range(n_boot):
         sub = diffs[rng.integers(0, n, size=n)]
-        # Fast median of sample means/walsh subset
         w_b = [0.5 * (sub[i] + sub[j]) for i in range(n) for j in range(i, n)]
         boot_hl.append(float(np.median(w_b)))
-    lo, hi = float(np.percentile(boot_hl, 2.5)), float(np.percentile(boot_hl, 97.5))
-    return round(hl, 4), [round(lo, 4), round(hi, 4)]
+    lo95, hi95 = float(np.percentile(boot_hl, 2.5)), float(np.percentile(boot_hl, 97.5))
+    lo90, hi90 = float(np.percentile(boot_hl, 5.0)), float(np.percentile(boot_hl, 95.0))
+    return round(hl, 4), [round(lo95, 4), round(hi95, 4)], [round(lo90, 4), round(hi90, 4)]
 
 
-def compute_wilcoxon_tests(rows: list, metric_key: str = "oos_mean_J") -> list:
+def _wilcoxon_tost(diffs: np.ndarray, margin: float = 1.0) -> float:
+    """Non-parametric paired Wilcoxon TOST: max(p(diff > -margin), p(diff < +margin))."""
+    d_lo = diffs + margin
+    d_hi = margin - diffs
+    nz_lo = d_lo[np.abs(d_lo) > 1e-6]
+    nz_hi = d_hi[np.abs(d_hi) > 1e-6]
+    p1 = float(stats.wilcoxon(nz_lo, alternative="greater").pvalue) if len(nz_lo) > 0 else 0.0
+    p2 = float(stats.wilcoxon(nz_hi, alternative="greater").pvalue) if len(nz_hi) > 0 else 0.0
+    return round(max(p1, p2), 6)
+
+
+def compute_wilcoxon_tests(rows: list, metric_key: str = "oos_mean_J", include_ablations: bool = True) -> list:
     lookup = {(r["method"], r["complexity"], r["seed"]): r[metric_key] for r in rows}
-    seeds = list(range(1, 31))
+    avail_m = set(r["method"] for r in rows)
+    seeds = sorted(set(r["seed"] for r in rows if r["method"] == "PSO"))
 
     test_pairs = []
     for comp in ["easy", "medium", "hard"]:
-        test_pairs.extend([
+        cands = [
             (comp, "Hybrid_PSO_ABC", "PSO", f"Hybrid vs PSO ({comp.capitalize()})", "main"),
             (comp, "Hybrid_PSO_ABC", "ABC", f"Hybrid vs ABC ({comp.capitalize()})", "main"),
             (comp, "Hybrid_PSO_ABC", "DE", f"Hybrid vs DE ({comp.capitalize()})", "main"),
@@ -242,13 +242,18 @@ def compute_wilcoxon_tests(rows: list, metric_key: str = "oos_mean_J") -> list:
             (comp, "Hybrid_PSO_ABC", "RandomSearch", f"Hybrid vs RandomSearch ({comp.capitalize()})", "main"),
             (comp, "PSO", "ABC", f"PSO vs ABC ({comp.capitalize()})", "main"),
             (comp, "Hybrid_PSO_ABC", "Webster_Optimal", f"Hybrid vs Webster ({comp.capitalize()})", "baseline"),
+            (comp, "Webster_Unclamped", "Webster_Optimal", f"WebUnclamped vs WebClamped ({comp.capitalize()})", "baseline"),
+            (comp, "PSO", "Webster_Optimal", f"PSO vs Webster ({comp.capitalize()})", "baseline"),
             (comp, "Hybrid_PSO_ABC", "CurrentPractice_RealExisting", f"Hybrid vs RealExisting ({comp.capitalize()})", "baseline"),
-        ])
-    for comp in ["medium", "hard"]:
-        test_pairs.extend([
-            (comp, "Hybrid_PSO_ABC", "Hybrid_NoScout_Ablation", f"Hybrid vs NoScout ({comp.capitalize()})", "ablation"),
-            (comp, "Hybrid_PSO_ABC", "Hybrid_NoBee_Ablation", f"Hybrid vs NoBee ({comp.capitalize()})", "ablation"),
-        ])
+        ]
+        for pair in cands:
+            if pair[1] in avail_m and pair[2] in avail_m:
+                test_pairs.append(pair)
+    if include_ablations:
+        for comp in ["medium", "hard"]:
+            for m2, lbl in [("Hybrid_NoScout_Ablation", "NoScout"), ("Hybrid_NoBee_Ablation", "NoBee")]:
+                if m2 in avail_m:
+                    test_pairs.append((comp, "Hybrid_PSO_ABC", m2, f"Hybrid vs {lbl} ({comp.capitalize()})", "ablation"))
 
     results = []
     for comp, m1, m2, label, fam in test_pairs:
@@ -257,7 +262,7 @@ def compute_wilcoxon_tests(rows: list, metric_key: str = "oos_mean_J") -> list:
         if len(a1) != len(a2) or len(a1) < 10:
             continue
 
-        diffs = a1 - a2  # negative means m1 has lower (better) cost than m2
+        diffs = a1 - a2
         tol = 1e-4
         wins_m1 = int(np.sum(diffs < -tol))
         losses_m1 = int(np.sum(diffs > tol))
@@ -271,12 +276,13 @@ def compute_wilcoxon_tests(rows: list, metric_key: str = "oos_mean_J") -> list:
             res_w = stats.wilcoxon(nz_diffs, alternative="two-sided")
             w_stat, p_val = float(res_w.statistic), float(res_w.pvalue)
 
-        # Paired Cohen's d_z
         sd_diff = float(np.std(diffs, ddof=1))
         d_z = float(np.mean(diffs) / sd_diff) if sd_diff > 1e-9 else 0.0
-        hl_est, hl_ci = _hodges_lehmann_and_ci(diffs)
+        hl_est, hl_ci95, hl_ci90 = _hodges_lehmann_and_ci(diffs)
+        p_tost_1s = _wilcoxon_tost(diffs, margin=1.0)
+        p_tost_15s = _wilcoxon_tost(diffs, margin=1.5)
+        p_tost_20s = _wilcoxon_tost(diffs, margin=2.0)
 
-        # Brown-Forsythe equality of variance (median-centered Levene)
         if np.std(a1) > 1e-9 or np.std(a2) > 1e-9:
             bf_f, bf_p = stats.levene(a1, a2, center="median")
             bf_f, bf_p = float(bf_f), float(bf_p)
@@ -300,15 +306,22 @@ def compute_wilcoxon_tests(rows: list, metric_key: str = "oos_mean_J") -> list:
             "median_1": round(float(np.median(a1)), 4),
             "median_2": round(float(np.median(a2)), 4),
             "hodges_lehmann_shift": hl_est,
-            "hl_ci95": hl_ci,
+            "hl_ci95": hl_ci95,
+            "hl_ci90": hl_ci90,
             "wilcoxon_W": round(w_stat, 2),
             "p_value": round(p_val, 6),
+            "p_tost_1_0s": p_tost_1s,
+            "p_tost_1_5s": p_tost_15s,
+            "p_tost_2_0s": p_tost_20s,
+            "equiv_1_0s": p_tost_1s < 0.05,
+            "equiv_1_5s": p_tost_15s < 0.05,
+            "equiv_2_0s": p_tost_20s < 0.05,
             "paired_cohens_dz": round(d_z, 4),
             "brown_forsythe_F": round(bf_f, 3),
             "brown_forsythe_p": round(bf_p, 6),
         })
 
-    # Holm-Bonferroni correction within each (complexity, family)
+    # Holm-Bonferroni correction strictly within each (complexity, family), storing family size m explicitly
     by_cf = {}
     for idx, r in enumerate(results):
         by_cf.setdefault((r["complexity"], r["family"]), []).append((idx, r["p_value"]))
@@ -319,6 +332,7 @@ def compute_wilcoxon_tests(rows: list, metric_key: str = "oos_mean_J") -> list:
         for rank_i, (r_idx, p_raw) in enumerate(pairs):
             adj = min(1.0, max(prev, p_raw * (m_cnt - rank_i)))
             prev = adj
+            results[r_idx]["holm_family_m"] = m_cnt
             results[r_idx]["p_holm"] = round(adj, 6)
             results[r_idx]["sig_holm"] = "***" if adj < 0.001 else ("**" if adj < 0.01 else ("*" if adj < 0.05 else "ns"))
 
@@ -326,8 +340,10 @@ def compute_wilcoxon_tests(rows: list, metric_key: str = "oos_mean_J") -> list:
 
 
 def plot_summary_figures(rows, conv_hist, stats_dict):
-    # Figure 1: Convergence trajectories (Medium & Hard training CRN)
-    eval_grid = np.linspace(30, 2000, 100)
+    max_b = max(r["evaluations"] for r in rows if r["method"] == "PSO")
+    eval_grid = np.linspace(30, max_b, 80)
+    seeds_n = max(r["seed"] for r in rows if r["method"] == "PSO")
+
     fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.5), dpi=300)
     styles = [
         ("PSO", COLOR_PSO, "PSO"),
@@ -336,10 +352,10 @@ def plot_summary_figures(rows, conv_hist, stats_dict):
         ("GA", COLOR_GA, "GA (SBX)"),
         ("Hybrid_PSO_ABC", COLOR_HYBRID, "Hybrid PSO-ABC"),
     ]
-    for ax, comp, ttl in zip(axes, ["medium", "hard"], ["Medium (Morning 11:00 Real)", "Hard (Peak Stress + C <= 120s)"]):
+    for ax, comp, ttl in zip(axes, ["medium", "hard"], ["Medium (Morning 11:00 Real)", "Hard (Parametric 1.35x + C<=120s)"]):
         for m, col, lbl in styles:
             mats = []
-            for s in range(1, 31):
+            for s in range(1, seeds_n + 1):
                 k = f"{m}_{comp}_seed_{s}"
                 if k in conv_hist and len(conv_hist[k]["evals"]) >= 2:
                     mats.append(np.interp(eval_grid, conv_hist[k]["evals"], conv_hist[k]["costs"]))
@@ -352,16 +368,15 @@ def plot_summary_figures(rows, conv_hist, stats_dict):
         if w_val:
             ax.axhline(w_val, color=COLOR_WEB, ls="--", lw=1.4, label=f"Webster Optimal ({w_val:.2f}s)")
         ax.set_title(ttl, fontweight="bold")
-        ax.set_xlabel("Objective Function Evaluations")
+        ax.set_xlabel("Objective Evaluations (R=5 CRN each)")
         ax.set_ylabel("Training Equity-Delay J(x) [s]")
-        ax.set_xlim(0, 2000)
+        ax.set_xlim(0, max_b)
         ax.grid(True, ls=":", alpha=0.6)
         ax.legend(fontsize=8)
     plt.tight_layout()
     plt.savefig(os.path.join(FIGURES_DIR, "fig1_convergence_curves.png"))
     plt.close()
 
-    # Figure 2: OOS Boxplot across Easy/Medium/Hard comparing Metaheuristics vs Webster
     fig, ax = plt.subplots(figsize=(10.5, 5.0), dpi=300)
     comp_list = ["easy", "medium", "hard"]
     m_list = [("PSO", COLOR_PSO, "PSO"), ("ABC", COLOR_ABC, "ABC"), ("DE", COLOR_DE, "DE"),
@@ -381,9 +396,9 @@ def plot_summary_figures(rows, conv_hist, stats_dict):
         ax.hlines(wv, idx_c + 0.62, idx_c + 1.38, colors=COLOR_WEB, linestyles="--", lw=1.8,
                   label="Webster Optimal" if idx_c == 0 else "")
     ax.set_xticks([1, 2, 3])
-    ax.set_xticklabels(["Easy\n(Midday 12:00 Real)", "Medium\n(Morning 11:00 Real)", "Hard\n(Peak 1.35x + C<=120s)"], fontweight="bold")
+    ax.set_xticklabels(["Easy\n(Midday 12:00 Real)", "Medium\n(Morning 11:00 Real)", "Hard\n(Parametric 1.35x + C<=120s)"], fontweight="bold")
     ax.set_ylabel("Out-of-Sample Expected Cost J_OOS (100 Unseen Seeds) [s]")
-    ax.set_title("100-Seed Out-of-Sample Generalization Across All Optimizers vs. Analytical Webster", fontweight="bold")
+    ax.set_title("100-Seed Out-of-Sample Generalization (N=50 Paired Runs, R=5 CRN, L=16s)", fontweight="bold")
     ax.grid(axis="y", ls=":", alpha=0.6)
     ax.legend(fontsize=8.5, ncol=3, loc="upper left")
     plt.tight_layout()
@@ -391,12 +406,12 @@ def plot_summary_figures(rows, conv_hist, stats_dict):
     plt.close()
 
 
-def generate_markdown_summary_report(stats_dict: dict, omnibus_oos: dict, wilcox_oos: list, wilcox_tr: list):
-    lines = ["# RE-EXPERIMENT STATISTICAL SUMMARY (PHYSICAL L=20s, EQUITY-DELAY OBJECTIVE, 100-SEED OOS)\n"]
-    lines.append("## 1. Out-of-Sample Generalization Summary (100 Unseen 275s Seeds per Plan, N=30 Runs)\n")
-    lines.append("| Method | Complexity | Feas (%) | Train Mean±SD | **OOS Mean±SD** | **OOS Med (IQR)** | OOS W_avg | OOS W_max | Cycle (s) | Runtime (s) |")
+def generate_markdown_summary_report(stats_dict, omnibus_k5, wilcox_oos, wait_stats, wait_wilcox):
+    lines = ["# V5 STATISTICAL & EQUIVALENCE SUMMARY (CYCLOSTATIONARY MKJI, LTOR_E=0.254, F_CALIB=0.5800, L=16s, R=5 CRN, N=50 RUNS)\n"]
+    lines.append("## 1. Primary Out-of-Sample Equity-Delay Summary (J_eq = W_avg + 0.5*W_max, 100 Unseen 275s Seeds, N=50)\n")
+    lines.append("| Method | Comp | Feas% | Train Mean±SD | **OOS Mean±SD** | **OOS Med (IQR)** | OOS W_avg | OOS W_max | Cycle (s) | Time (s) |")
     lines.append("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
-    order_m = ["CurrentPractice_RealExisting", "CurrentPractice_Static25s", "Webster_Optimal",
+    order_m = ["CurrentPractice_RealExisting", "CurrentPractice_Static25s", "Webster_Optimal", "Webster_Unclamped",
                "RandomSearch", "GA", "DE", "PSO", "ABC", "Hybrid_PSO_ABC",
                "Hybrid_NoScout_Ablation", "Hybrid_NoBee_Ablation"]
     for comp in ["easy", "medium", "hard"]:
@@ -412,59 +427,73 @@ def generate_markdown_summary_report(stats_dict: dict, omnibus_oos: dict, wilcox
                 f"{s['oos_mean_max_arm_wait_sec']:.2f}s | {s['mean_cycle_sec']:.1f} | {s['mean_runtime_sec']:.2f} |"
             )
 
-    lines.append("\n## 2. Friedman Omnibus & Iman-Davenport ANOVA (6 Iterative Optimizers, OOS-100 J)\n")
-    lines.append("| Complexity | Chi2_F | p_Friedman | Iman-Davenport F | p_ID | Control (Best Rank) | Mean Ranks |")
+    lines.append("\n## 2. Friedman Omnibus & Iman-Davenport (k=5 Competitive Metaheuristics EXCLUDING RandomSearch, N=50)\n")
+    lines.append("| Complexity | Chi2_F | p_Friedman | Iman-Davenport F | p_ID | Control | Mean Ranks |")
     lines.append("| :--- | :---: | :---: | :---: | :---: | :--- | :--- |")
     for comp in ["easy", "medium", "hard"]:
-        om = omnibus_oos[comp]
+        om = omnibus_k5[comp]
         rk_str = ", ".join(f"{k}:{v:.2f}" for k, v in om["mean_ranks"].items())
         lines.append(f"| {comp.capitalize()} | {om['friedman_chi2']:.2f} | {om['friedman_p']:.3e} | {om['iman_davenport_F']:.2f} | {om['iman_davenport_p']:.3e} | {om['control_method']} | {rk_str} |")
 
-    lines.append("\n## 3. Paired Wilcoxon Tests on 100-Seed Out-of-Sample J_OOS (N=30 Paired Seeds)\n")
-    lines.append("| Comparison | W/T/L (M1) | Non-Ties | Med1 vs Med2 | HL Shift [95% CI] | p_raw | p_Holm | Paired d_z | BF Var p |")
-    lines.append("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
+    lines.append("\n## 3. Paired Wilcoxon + TOST Equivalence Tests (OOS-100 J_eq, N=50, Holm within Family m)\n")
+    lines.append("| Comparison | W/T/L (M1) | Non-Ties | HL Shift [95% CI] | p_Holm (m) | p_TOST (±1.5s) | Equiv (±1.5s) | p_TOST (±2.0s) | Paired d_z | BF Var p |")
+    lines.append("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
     for t in wilcox_oos:
         lines.append(
-            f"| **{t['comparison']}** | {t['win_tie_loss_m1']} | {t['n_non_ties']}/30 | "
-            f"{t['median_1']:.3f} vs {t['median_2']:.3f} | {t['hodges_lehmann_shift']:+.3f} [{t['hl_ci95'][0]:+.3f}, {t['hl_ci95'][1]:+.3f}] | "
-            f"{t['p_value']:.4f} | **{t['p_holm']:.4f} ({t['sig_holm']})** | {t['paired_cohens_dz']:+.3f} | {t['brown_forsythe_p']:.4f} |"
+            f"| **{t['comparison']}** | {t['win_tie_loss_m1']} | {t['n_non_ties']}/{t['n_pairs']} | "
+            f"{t['hodges_lehmann_shift']:+.3f} [{t['hl_ci95'][0]:+.3f}, {t['hl_ci95'][1]:+.3f}] | "
+            f"{t['p_holm']:.4f} ({t['sig_holm']}, m={t['holm_family_m']}) | {t['p_tost_1_5s']:.4f} | {t['equiv_1_5s']} | {t['p_tost_2_0s']:.4f} | "
+            f"{t['paired_cohens_dz']:+.3f} | {t['brown_forsythe_p']:.4f} |"
         )
 
-    lines.append("\n## 4. Paired Wilcoxon Tests on In-Sample CRN Training J (900s)\n")
-    lines.append("| Comparison | W/T/L (M1) | Non-Ties | Med1 vs Med2 | HL Shift | p_Holm | Paired d_z |")
-    lines.append("| :--- | :---: | :---: | :---: | :---: | :---: | :---: |")
-    for t in wilcox_tr:
-        lines.append(
-            f"| **{t['comparison']}** | {t['win_tie_loss_m1']} | {t['n_non_ties']}/30 | "
-            f"{t['median_1']:.3f} vs {t['median_2']:.3f} | {t['hodges_lehmann_shift']:+.3f} | "
-            f"**{t['p_holm']:.4f} ({t['sig_holm']})** | {t['paired_cohens_dz']:+.3f} |"
-        )
+    lines.append("\n## 4. Single-Objective W_avg Comparison (Aligned Directly to Webster 1958, N=50)\n")
+    lines.append("| Method | Comp | **OOS W_avg Mean±SD** | **OOS Med (IQR)** | OOS W_max | Cycle (s) |")
+    lines.append("| :--- | :---: | :---: | :---: | :---: | :---: |")
+    for comp in ["easy", "medium", "hard"]:
+        for m in ["CurrentPractice_RealExisting", "Webster_Optimal", "PSO", "ABC", "DE", "GA", "Hybrid_PSO_ABC"]:
+            k = f"{m}_{comp}"
+            if k in wait_stats:
+                s = wait_stats[k]
+                lines.append(f"| **{m}** | {comp.capitalize()} | **{s['oos_mean_cost']:.2f}±{s['oos_std_cost']:.2f}** | {s['oos_median_cost']:.2f} ({s['oos_iqr_cost']:.2f}) | {s['oos_mean_max_arm_wait_sec']:.2f}s | {s['mean_cycle_sec']:.1f} |")
 
     with open(SUMMARY_MD, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
-    print(f"[*] Saved full statistical report to: {SUMMARY_MD}")
+    print(f"[*] Saved V4 statistical report: {SUMMARY_MD}")
 
 
 def run_full_analysis():
-    rows, conv_hist = load_experiment_data()
-    print(f"[*] Loaded {len(rows)} experiment rows and {len(conv_hist)} convergence trajectories.")
+    rows = load_csv_rows(COMP_CSV)
+    with open(CONV_JSON, "r", encoding="utf-8") as f:
+        conv_hist = json.load(f)
+    print(f"[*] Loaded {len(rows)} J_eq rows and {len(conv_hist)} convergence curves.")
+
     stats_dict = compute_group_statistics(rows)
     with open(STATS_JSON, "w", encoding="utf-8") as f:
         json.dump(stats_dict, f, indent=2)
 
-    omnibus_oos = compute_friedman_omnibus(rows, metric_key="oos_mean_J")
-    omnibus_tr = compute_friedman_omnibus(rows, metric_key="best_cost")
+    omnibus_k5 = compute_friedman_omnibus(rows, metric_key="oos_mean_J", include_random=False)
+    omnibus_k6 = compute_friedman_omnibus(rows, metric_key="oos_mean_J", include_random=True)
     with open(OMNIBUS_JSON, "w", encoding="utf-8") as f:
-        json.dump({"oos_100": omnibus_oos, "train_900s": omnibus_tr}, f, indent=2)
+        json.dump({"meta5_oos100": omnibus_k5, "all6_incl_random_oos100": omnibus_k6}, f, indent=2)
 
-    wilcox_oos = compute_wilcoxon_tests(rows, metric_key="oos_mean_J")
-    wilcox_tr = compute_wilcoxon_tests(rows, metric_key="best_cost")
+    wilcox_oos = compute_wilcoxon_tests(rows, metric_key="oos_mean_J", include_ablations=True)
+    wilcox_tr = compute_wilcoxon_tests(rows, metric_key="best_cost", include_ablations=True)
     with open(WILCOX_JSON, "w", encoding="utf-8") as f:
-        json.dump({"oos_100": wilcox_oos, "train_900s": wilcox_tr}, f, indent=2)
+        json.dump({"oos_100": wilcox_oos, "train_crn": wilcox_tr}, f, indent=2)
+
+    wait_stats = {}
+    wait_wilcox = []
+    if os.path.exists(WAIT_CSV):
+        w_rows = load_csv_rows(WAIT_CSV)
+        wait_stats = compute_group_statistics(w_rows)
+        wait_omni = compute_friedman_omnibus(w_rows, metric_key="oos_mean_J", include_random=False)
+        wait_wilcox = compute_wilcoxon_tests(w_rows, metric_key="oos_mean_J", include_ablations=False)
+        with open(WAIT_STATS_JSON, "w", encoding="utf-8") as f:
+            json.dump({"group_stats": wait_stats, "meta5_friedman": wait_omni, "wilcoxon_tost": wait_wilcox}, f, indent=2)
 
     plot_summary_figures(rows, conv_hist, stats_dict)
-    generate_markdown_summary_report(stats_dict, omnibus_oos, wilcox_oos, wilcox_tr)
-    print("[SUCCESS] Full inferential statistical analysis complete!")
+    generate_markdown_summary_report(stats_dict, omnibus_k5, wilcox_oos, wait_stats, wait_wilcox)
+    print("[SUCCESS] V4 statistical + TOST + dual-objective analysis complete!")
 
 
 if __name__ == "__main__":

@@ -17,7 +17,7 @@ from fitness import (
 from headless_sim import LANES_COUNT, LTOR_BYPASS_FRAC, DIRECTIONS, EMPIRICAL_MIXED_HEADWAY
 
 
-def compute_webster_optimal_plan(evaluator: TrafficFitnessEvaluator) -> dict:
+def compute_webster_optimal_plan(evaluator: TrafficFitnessEvaluator, clamp_cycle: bool = True) -> dict:
     """
     Computes the analytical Webster (1958) / MKJI (1997) minimum-delay signal timing plan:
       y_d = (lambda_d * (1 - ltor_d)) / s_d,  where s_d = lanes_d / headway_s
@@ -36,34 +36,47 @@ def compute_webster_optimal_plan(evaluator: TrafficFitnessEvaluator) -> dict:
     y_vals = {}
     for d in DIRECTIONS:
         lam_eff = (1.0 / max(0.25, sim.arrival_intervals[d])) * (1.0 - ltor[d])
-        s_cap = LANES_COUNT[d] / headway
+        s_cap = sim.sat_rates_vps[d]
         y_vals[d] = lam_eff / s_cap
 
     Y_tot = sum(y_vals.values())
     c_raw = (1.5 * l_lost + 5.0) / max(0.05, 1.0 - Y_tot)
-    c_target = max(CYCLE_MIN, min(evaluator.cycle_max, c_raw))
+    if clamp_cycle:
+        c_target = max(CYCLE_MIN, min(evaluator.cycle_max, c_raw))
+    else:
+        c_target = max(CYCLE_MIN, min(4.0 * evaluator.g_max + intergreen_total, c_raw))
     eff_green_total = max(4.0 * (evaluator.g_min - net_startup), c_target - l_lost)
 
-    # Initial proportional split, then clamp to G_MIN while conserving total green (sum G_i = c_target - intergreen)
+    # Standard constrained Webster / MKJI allocation:
+    # 1. Start from proportional shares under c_target
+    # 2. Enforce [g_min, g_max] bounds without starving critical approaches
     total_display_green = c_target - intergreen_total
-    g_raw = {d: (eff_green_total * (y_vals[d] / Y_tot) + net_startup) for d in DIRECTIONS}
-
-    fixed = {}
-    free = list(DIRECTIONS)
-    while True:
-        changed = False
-        rem_green = total_display_green - sum(fixed.values())
-        free_y = sum(y_vals[d] for d in free)
-        for d in list(free):
-            cand = rem_green * (y_vals[d] / free_y) if free_y > 0 else rem_green / len(free)
-            if cand < evaluator.g_min:
-                fixed[d] = evaluator.g_min
-                free.remove(d)
-                changed = True
-        if not changed:
-            for d in free:
-                fixed[d] = min(G_MAX, rem_green * (y_vals[d] / free_y) if free_y > 0 else rem_green / len(free))
-            break
+    fixed = {
+        d: round(max(evaluator.g_min, min(evaluator.g_max, total_display_green * (y_vals[d] / Y_tot))), 1)
+        for d in DIRECTIONS
+    }
+    cyc_after = sum(fixed.values()) + intergreen_total
+    if clamp_cycle and cyc_after > evaluator.cycle_max:
+        # Iteratively shed excess from ALL legs above g_min (including legs at g_max!)
+        for _ in range(10):
+            cur_cyc = sum(fixed.values()) + intergreen_total
+            if cur_cyc <= evaluator.cycle_max + 1e-9:
+                break
+            excess = cur_cyc - evaluator.cycle_max
+            flex = [d for d in DIRECTIONS if fixed[d] > evaluator.g_min + 1e-6]
+            flex_headroom = sum(fixed[d] - evaluator.g_min for d in flex)
+            if flex_headroom <= 1e-9 or not flex:
+                break
+            ratio = min(1.0, excess / flex_headroom)
+            for d in flex:
+                fixed[d] = round(max(evaluator.g_min, fixed[d] - ratio * (fixed[d] - evaluator.g_min)), 1)
+        # Remove any residual 0.1s rounding overshoot strictly
+        while sum(fixed.values()) + intergreen_total > evaluator.cycle_max + 1e-9:
+            flex = [d for d in DIRECTIONS if fixed[d] > evaluator.g_min + 0.05]
+            if not flex:
+                break
+            top_d = max(flex, key=lambda d: fixed[d])
+            fixed[top_d] = round(fixed[top_d] - 0.1, 1)
 
     x_web = [round(fixed[d], 1) for d in DIRECTIONS]
     # Guarantee feasible cycle >= CYCLE_MIN after rounding
@@ -98,7 +111,7 @@ def run_random_search_benchmark(evaluator: TrafficFitnessEvaluator, max_evals: i
     history_best_cost = []
 
     for _ in range(max_evals):
-        x = [round(rng.uniform(G_MIN, G_MAX), 1) for _ in range(4)]
+        x = [round(rng.uniform(evaluator.g_min, evaluator.g_max), 1) for _ in range(4)]
         res = evaluator.evaluate(x)
         cost = res["objective_cost_J"]
         feas = res["is_feasible"]
@@ -160,7 +173,7 @@ class DEOptimizer:
         for i in range(self.N):
             if self.evaluator.eval_count >= self.max_evals:
                 break
-            x = [round(self.rng.uniform(G_MIN, G_MAX), 1) for _ in range(self.D)]
+            x = [round(self.rng.uniform(self.evaluator.g_min, self.evaluator.g_max), 1) for _ in range(self.D)]
             res = self.evaluator.evaluate(x)
             pop.append(x)
             costs.append(res["objective_cost_J"])
@@ -182,7 +195,7 @@ class DEOptimizer:
                 for j in range(self.D):
                     if self.rng.random() < self.CR or j == j_rand:
                         val = pop[a][j] + self.F * (pop[b][j] - pop[c][j])
-                        val = max(G_MIN, min(G_MAX, val))
+                        val = max(self.evaluator.g_min, min(self.evaluator.g_max, val))
                         trial.append(round(val, 1))
                     else:
                         trial.append(pop[i][j])
@@ -242,13 +255,14 @@ class GAOptimizer:
                 beta = (2.0 * u) ** (1.0 / (self.eta_c + 1.0)) if u <= 0.5 else (1.0 / (2.0 * (1.0 - u))) ** (1.0 / (self.eta_c + 1.0))
                 v1 = 0.5 * ((1.0 + beta) * p1[j] + (1.0 - beta) * p2[j])
                 v2 = 0.5 * ((1.0 - beta) * p1[j] + (1.0 + beta) * p2[j])
-                c1[j] = round(max(G_MIN, min(G_MAX, v1)), 1)
-                c2[j] = round(max(G_MIN, min(G_MAX, v2)), 1)
+                c1[j] = round(max(self.evaluator.g_min, min(self.evaluator.g_max, v1)), 1)
+                c2[j] = round(max(self.evaluator.g_min, min(self.evaluator.g_max, v2)), 1)
         return c1, c2
 
     def _poly_mut(self, x: List[float]) -> List[float]:
         out = list(x)
-        span = G_MAX - G_MIN
+        g_min, g_max = self.evaluator.g_min, self.evaluator.g_max
+        span = g_max - g_min
         for j in range(self.D):
             if self.rng.random() < self.pm:
                 u = self.rng.random()
@@ -256,7 +270,7 @@ class GAOptimizer:
                     delta = (2.0 * u) ** (1.0 / (self.eta_m + 1.0)) - 1.0
                 else:
                     delta = 1.0 - (2.0 * (1.0 - u)) ** (1.0 / (self.eta_m + 1.0))
-                out[j] = round(max(G_MIN, min(G_MAX, out[j] + delta * span)), 1)
+                out[j] = round(max(g_min, min(g_max, out[j] + delta * span)), 1)
         return out
 
     def _tourney(self, costs: List[float], feas: List[bool], k: int = 3) -> int:
@@ -282,7 +296,7 @@ class GAOptimizer:
         for _ in range(self.N):
             if self.evaluator.eval_count >= self.max_evals:
                 break
-            x = [round(self.rng.uniform(G_MIN, G_MAX), 1) for _ in range(self.D)]
+            x = [round(self.rng.uniform(self.evaluator.g_min, self.evaluator.g_max), 1) for _ in range(self.D)]
             res = self.evaluator.evaluate(x)
             pop.append(x); costs.append(res["objective_cost_J"]); feas_list.append(res["is_feasible"]); details.append(res)
             track_best(x, res)
