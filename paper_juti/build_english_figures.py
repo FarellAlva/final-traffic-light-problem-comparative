@@ -66,11 +66,12 @@ def load_data():
     r1_r5 = json.loads((BASE / "results" / "r1_vs_r5_ablation.json").read_text(encoding="utf-8"))
     overfit = json.loads((BASE / "results" / "overfit_reranking_ablation.json").read_text(encoding="utf-8"))
     v8_ver = json.loads((BASE / "results" / "v8_verification_experiments.json").read_text(encoding="utf-8"))
+    v9_ver = json.loads((BASE / "results" / "v9_verification_experiments.json").read_text(encoding="utf-8"))
     with open(BASE / "results" / "comparative_experiments.csv", encoding="utf-8") as f:
         exp_rows = list(csv.DictReader(f))
     with open(BASE / "results" / "comparative_wait_only.csv", encoding="utf-8") as f:
         wait_rows = list(csv.DictReader(f))
-    return drone, calib, cv_rep, conv, exp_rows, wait_rows, stats_sum, wait_stats, grid_ref, sens, regime_map, r1_r5, overfit, v8_ver
+    return drone, calib, cv_rep, conv, exp_rows, wait_rows, stats_sum, wait_stats, grid_ref, sens, regime_map, r1_r5, overfit, v8_ver, v9_ver
 
 
 def make_fig1_framework():
@@ -134,7 +135,7 @@ def make_fig1_framework():
              "1,100 J_eq + 750 W_avg + 180 R=1 Runs\n900 Equal-Cost ReRank & R=15 Runs\n1,600 Sens + 1,120 Dual Regime Runs\n100-Seed Unseen OOS Test (5000..5099)\n25,250-Eval Val->Test Reference Grid",
              "#FEF3C7", "#D97706", "#D97706")
     draw_box(7.15, y_bot, 3.24, hb, "7. Sim-Derived ±5% TOST & 1,800s",
-             "k=5 Friedman + Holm + ±5% Sim-Derived TOST\nHybrid, PSO, DE equiv (p_TOST < 0.001)\nWebster-1D dominates Hard W_avg (24.02 s)\nα_eq Sweep: 4-D splits aid only at α_eq >= 1.0\n1,800s Steady-State: Web-1D & NM beat PSO",
+             "k=5 Friedman + Holm + ±5% Sim-Derived TOST\n275s: Hybrid/PSO/DE equiv (p_TOST < 0.001)\nWebster-1D dominates Hard W_avg (24.02 s)\nα_eq (N=30 CIs): 4-D W_max gain grows w/ α\n1,800s (240x2 & 600x2): Web-1D leads (-73%)",
              "#EFF6FF", "#2563EB", "#2563EB")
 
     ax.annotate("", xy=(1.81, y_bot + hb + 0.07), xytext=(5.30, 2.02),
@@ -613,106 +614,153 @@ def make_fig8_domain_impact(stats_sum):
     print("[OK] fig8_domain_impact_and_red_time.png")
 
 
-def make_fig9_pareto_and_steady_state(v8_ver):
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.6, 4.35), gridspec_kw={"width_ratios": [1.05, 1.15]})
+def make_fig9_pareto_and_steady_state(v8_ver, v9_ver):
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.55), gridspec_kw={"width_ratios": [1.0, 1.28]})
 
-    # Panel (a): Hard-Regime Multi-Weight alpha_eq Pareto Frontier (W_avg vs W_max, C <= 120 s)
-    p3 = v8_ver["exp3_alpha_pareto_hard"]
+    # Panel (a): Hard-Regime Multi-Weight alpha_eq Pareto Frontier WITH 95% Bootstrap CIs (N=30)
+    p3 = v9_ver["part3_alpha_pareto_ci_and_tests"]
     cw = p3["clamped_webster_fixed"]
     alphas = p3["alphas"]
 
-    w1d_w = [p3["points"][f"{a:.2f}"]["Webster_1D"]["oos_mean_W"] for a in alphas]
-    w1d_m = [p3["points"][f"{a:.2f}"]["Webster_1D"]["oos_mean_W_max"] for a in alphas]
-    pso_w = [p3["points"][f"{a:.2f}"]["PSO_ReRank"]["oos_mean_W"] for a in alphas]
-    pso_m = [p3["points"][f"{a:.2f}"]["PSO_ReRank"]["oos_mean_W_max"] for a in alphas]
-    nm_w  = [p3["points"][f"{a:.2f}"]["NelderMead_WebWarm"]["oos_mean_W"] for a in alphas]
-    nm_m  = [p3["points"][f"{a:.2f}"]["NelderMead_WebWarm"]["oos_mean_W_max"] for a in alphas]
+    def extract_series(key):
+        ws, w_lo, w_hi, ms, m_lo, m_hi = [], [], [], [], [], []
+        for a in alphas:
+            d = p3["points"][f"{a:.2f}"][key]
+            w, m = d["oos_mean_W"], d["oos_mean_W_max"]
+            ws.append(w)
+            w_lo.append(max(0.0, w - d["oos_ci95_W"][0]))
+            w_hi.append(max(0.0, d["oos_ci95_W"][1] - w))
+            ms.append(m)
+            m_lo.append(max(0.0, m - d["oos_ci95_W_max"][0]))
+            m_hi.append(max(0.0, d["oos_ci95_W_max"][1] - m))
+        return ws, [w_lo, w_hi], ms, [m_lo, m_hi]
+
+    w1d_w, w1d_we, w1d_m, w1d_me = extract_series("Webster_1D")
+    pso_w, pso_we, pso_m, pso_me = extract_series("PSO_ReRank")
+    nm_w,  nm_we,  nm_m,  nm_me  = extract_series("NelderMead_WebWarm")
 
     ax1.scatter([cw["oos_mean_W"]], [cw["oos_mean_W_max"]], marker="*", s=180, color="#DC2626", ec="black", lw=0.8,
-                zorder=6, label=f"Clamped Webster C=120s ({cw['oos_mean_W']:.2f}, {cw['oos_mean_W_max']:.1f})")
-    ax1.plot(w1d_w, w1d_m, "-s", color=C_WEB, lw=2.1, ms=6.2, label="Webster-1D (1-D Cycle Search)", zorder=5)
-    ax1.plot(nm_w, nm_m, "--^", color=C_HYB, lw=1.9, ms=6.0, label="Nelder-Mead (Web-Warm, N=30)", zorder=4)
-    ax1.plot(pso_w, pso_m, "-o", color=C_PSO, lw=2.1, ms=6.0, label="PSO + Top-10 Re-Rank (N=30)", zorder=5)
+                zorder=7, label=f"Clamped Webster C=120s ({cw['oos_mean_W']:.2f}, {cw['oos_mean_W_max']:.1f})")
+    ax1.errorbar(w1d_w, w1d_m, yerr=w1d_me, fmt="-s", color=C_WEB, lw=2.0, ms=5.8, capsize=2.5, elinewidth=0.9,
+                 alpha=0.92, label="Webster-1D (100-seed 95% CI)", zorder=5)
+    ax1.errorbar(nm_w, nm_m, xerr=nm_we, yerr=nm_me, fmt="--^", color=C_HYB, lw=1.8, ms=5.8, capsize=2.2, elinewidth=0.85,
+                 alpha=0.90, label="Nelder–Mead Web-Warm (N=30, 95% CI)", zorder=4)
+    ax1.errorbar(pso_w, pso_m, xerr=pso_we, yerr=pso_me, fmt="-o", color=C_PSO, lw=2.0, ms=5.8, capsize=2.2, elinewidth=0.9,
+                 alpha=0.95, label="PSO + Top-10 Re-Rank (N=30, 95% CI)", zorder=6)
 
-    # Annotate key alpha_eq weights cleanly without overlap
-    ax1.annotate("α=0.0 Web-1D\n(24.02, 61.2)", xy=(w1d_w[0], w1d_m[0]), xytext=(23.55, 56.2),
-                 fontsize=6.5, fontweight="bold", color=C_WEB, arrowprops=dict(arrowstyle="->", color=C_WEB, lw=0.9))
-    ax1.annotate("α=0.5\n(tied)", xy=(pso_w[2], pso_m[2]), xytext=(24.55, 52.2),
-                 fontsize=6.5, fontweight="bold", color=C_PSO, arrowprops=dict(arrowstyle="->", color=C_PSO, lw=0.9))
-    ax1.annotate("α=1.0", xy=(pso_w[3], pso_m[3]), xytext=(26.75, 49.0),
-                 fontsize=6.5, fontweight="bold", color=C_PSO, arrowprops=dict(arrowstyle="->", color=C_PSO, lw=0.9))
-    ax1.annotate("α=2.0 PSO\n(49.8s W_max)", xy=(pso_w[4], pso_m[4]), xytext=(28.75, 53.3),
-                 fontsize=6.5, fontweight="bold", color=C_PSO, arrowprops=dict(arrowstyle="->", color=C_PSO, lw=0.9))
-    ax1.annotate("Web-1D floor\n(α=2.0: 54.7s)", xy=(w1d_w[4], w1d_m[4]), xytext=(27.65, 58.0),
-                 fontsize=6.5, fontweight="bold", color=C_WEB, arrowprops=dict(arrowstyle="->", color=C_WEB, lw=0.9))
+    ax1.annotate("α=0.0 Web-1D\n(24.02, 61.1)", xy=(w1d_w[0], w1d_m[0]), xytext=(23.15, 55.2),
+                 fontsize=6.3, fontweight="bold", color=C_WEB, arrowprops=dict(arrowstyle="->", color=C_WEB, lw=0.85))
+    ax1.annotate("α=0.25 (−1.9s W_max,\np=0.0003)", xy=(pso_w[1], pso_m[1]), xytext=(26.35, 63.3),
+                 fontsize=6.1, fontweight="bold", color=C_PSO,
+                 arrowprops=dict(arrowstyle="->", color=C_PSO, lw=0.85, connectionstyle="arc3,rad=-0.25"))
+    ax1.annotate("α=0.5\n(p=0.45)", xy=(pso_w[2], pso_m[2]), xytext=(24.30, 51.3),
+                 fontsize=6.2, fontweight="bold", color=C_PSO, arrowprops=dict(arrowstyle="->", color=C_PSO, lw=0.85))
+    ax1.annotate("α=1.0\n(−5.2s, p<0.0001)", xy=(pso_w[3], pso_m[3]), xytext=(26.15, 48.0),
+                 fontsize=6.1, fontweight="bold", color=C_PSO, arrowprops=dict(arrowstyle="->", color=C_PSO, lw=0.85))
+    ax1.annotate("α=2.0 PSO\n(49.8s, −5.4s)", xy=(pso_w[4], pso_m[4]), xytext=(28.85, 53.3),
+                 fontsize=6.2, fontweight="bold", color=C_PSO, arrowprops=dict(arrowstyle="->", color=C_PSO, lw=0.85))
+    ax1.annotate("Web-1D floor\n(α=2.0: 54.7s)", xy=(w1d_w[4], w1d_m[4]), xytext=(27.85, 58.6),
+                 fontsize=6.2, fontweight="bold", color=C_WEB, arrowprops=dict(arrowstyle="->", color=C_WEB, lw=0.85))
 
-    ax1.set_xlim(23.4, 30.6)
-    ax1.set_ylim(48.0, 67.2)
+    ax1.set_xlim(23.0, 31.1)
+    ax1.set_ylim(47.2, 72.5)
     ax1.set_xlabel("100-Seed OOS Mean Delay W_avg (s/veh)")
     ax1.set_ylabel("100-Seed OOS Worst-Arm Wait W_max (s/veh)")
-    ax1.set_title("(a) Hard Delay–Equity Frontier Across α_eq ∈ {0, 0.25, 0.5, 1, 2}", fontsize=8.8)
-    ax1.legend(loc="upper right", fontsize=6.4, frameon=True, framealpha=0.95)
+    ax1.set_title("(a) Hard Delay–Equity Frontier With 95% CIs (α_eq ∈ {0..2})", fontsize=8.6)
+    ax1.legend(loc="upper right", fontsize=6.1, frameon=True, framealpha=0.95)
     ax1.grid(True, linestyle=":", alpha=0.55)
 
-    # Panel (b): Steady-State Horizon Verification (T = 1,800 s + 300 s warm-up, 50 unseen seeds, Hard J_eq)
+    # Panel (b): Hard T = 1,800 s (+300 s warm-up, 50 unseen seeds): Transfer vs. 240x2 vs. 600x2 Budget Sensitivity
     tr = v8_ver["exp4_long_horizon_1800s"]["cross_horizon_transfer"]["hard"]
-    dr = v8_ver["exp4_long_horizon_1800s"]["direct_1800s_opt"]["hard"]["equity_delay"]
+    dr240 = v8_ver["exp4_long_horizon_1800s"]["direct_1800s_opt"]["hard"]["equity_delay"]
+    dr600 = v9_ver["part2_hard_1800s_600eval_sensitivity"]["equity_delay"]
+    re_h = v9_ver["part1_real_existing_1800s"]["hard"]["RealExisting"]
 
     labels_b = [
-        "Grid 275s\n(C=96s)",
-        "PSO 275s\n(C=101s)",
-        "Clamp Web\n(C=120s)",
-        "Web-1D 275s\n(W_avg, 107s)",
-        "Web-1D\n1800s (114s)",
-        "NM-Warm\n1800s",
-        "PSO\n1800s",
-        "Hybrid\n1800s",
+        "Grid 275s\n(96s)",
+        "PSO 275s\n(101s)",
+        "Clamp\nWeb",
+        "Web-1D\n(610s)",
+        "NM\n(240×2)",
+        "PSO\n(240×2)",
+        "Hyb\n(240×2)",
+        "Web-1D\n(1220s)",
+        "NM\n(600×2)",
+        "PSO\n(600×2)",
+        "Hyb\n(600×2)",
     ]
     vals_b = [
         tr["ValTest_Grid_275s"]["oos1800_J_eq"],
         tr["PSO_275s_MeanPlan"]["oos1800_J_eq"],
         tr["Webster_Clamped"]["oos1800_J_eq"],
-        tr["Webster_1D_275s_Wavg"]["oos1800_J_eq"],
-        dr["Webster_1D_1800s"]["oos_mean_J"],
-        dr["NelderMead_WebWarm_1800s"]["oos_mean_J"],
-        dr["PSO_1800s"]["oos_mean_J"],
-        dr["Hybrid_1800s"]["oos_mean_J"],
+        dr240["Webster_1D_1800s"]["oos_mean_J"],
+        dr240["NelderMead_WebWarm_1800s"]["oos_mean_J"],
+        dr240["PSO_1800s"]["oos_mean_J"],
+        dr240["Hybrid_1800s"]["oos_mean_J"],
+        dr600["Webster_1D_1220sims"]["oos_mean_J"],
+        dr600["NelderMead_WebWarm_600x2"]["oos_mean_J"],
+        dr600["PSO_600x2"]["oos_mean_J"],
+        dr600["Hybrid_600x2"]["oos_mean_J"],
     ]
     errs_b = [
         tr["ValTest_Grid_275s"]["oos1800_sd_J"],
         tr["PSO_275s_MeanPlan"]["oos1800_sd_J"],
         tr["Webster_Clamped"]["oos1800_sd_J"],
-        tr["Webster_1D_275s_Wavg"]["oos1800_sd_J"],
-        dr["Webster_1D_1800s"]["oos_sd_J"],
-        dr["NelderMead_WebWarm_1800s"]["oos_sd_J"],
-        dr["PSO_1800s"]["oos_sd_J"],
-        dr["Hybrid_1800s"]["oos_sd_J"],
+        dr240["Webster_1D_1800s"]["oos_sd_J"],
+        dr240["NelderMead_WebWarm_1800s"]["oos_sd_J"],
+        dr240["PSO_1800s"]["oos_sd_J"],
+        dr240["Hybrid_1800s"]["oos_sd_J"],
+        dr600["Webster_1D_1220sims"]["oos_sd_seed_J"],
+        dr600["NelderMead_WebWarm_600x2"]["oos_sd_J"],
+        dr600["PSO_600x2"]["oos_sd_J"],
+        dr600["Hybrid_600x2"]["oos_sd_J"],
     ]
-    cols_b = ["#DC2626", "#94A3B8", "#64748B", "#0284C7", C_WEB, C_HYB, C_PSO, "#D97706"]
+    # Hatched = deterministic plan (SD_seed); Solid = stochastic N=20 runs (SD_run)
+    is_det = [True, True, True, True, False, False, False, True, False, False, False]
+    cols_b = [
+        "#DC2626", "#94A3B8", "#64748B",
+        C_WEB, C_HYB, C_PSO, "#D97706",
+        C_WEB, C_HYB, C_PSO, "#D97706",
+    ]
     xb = np.arange(len(labels_b))
-    bars = ax2.bar(xb, vals_b, width=0.62, yerr=errs_b, capsize=3, error_kw=dict(lw=0.9),
+    bars = ax2.bar(xb, vals_b, width=0.66, yerr=errs_b, capsize=2.5, error_kw=dict(lw=0.85),
                    color=cols_b, ec="#0F172A", lw=0.6)
-    ax2.axvline(3.5, color="#0F172A", ls="--", lw=1.1, alpha=0.65)
-    ax2.text(1.6, 127.0, "275s Plans Transferred to 1,800s", ha="center", va="top", fontsize=6.7, fontweight="bold", color="#475569")
-    ax2.text(5.5, 127.0, "Direct 1,800s Optimization", ha="center", va="top", fontsize=6.7, fontweight="bold", color="#0F172A")
+    for bar, det in zip(bars, is_det):
+        if det:
+            bar.set_hatch("///")
+            bar.set_edgecolor("#1E293B")
+
+    ax2.axvline(2.5, color="#0F172A", ls="--", lw=1.0, alpha=0.65)
+    ax2.axvline(6.5, color="#0F172A", ls="--", lw=1.0, alpha=0.65)
+    ax2.text(1.0, 134.5, "275s Transfer\n(SD_seed)", ha="center", va="top", fontsize=6.2, fontweight="bold", color="#475569")
+    ax2.text(4.5, 134.5, "Direct 240×2\n(0.86M eval-s)", ha="center", va="top", fontsize=6.2, fontweight="bold", color="#B45309")
+    ax2.text(8.5, 134.5, "Direct 600×2\n(2.16M eval-s)", ha="center", va="top", fontsize=6.2, fontweight="bold", color="#1D4ED8")
+
+    # Callout for off-scale RealExisting (220.5 s) and restored TOST equivalence at 600x2
+    ax2.text(8.45, 112.5,
+             f"Off-scale Field RealExisting (115.1s):\n220.5 ± 28.7s (−73.0% vs Web-1D)\n"
+             f"600×2 Hyb vs PSO: +0.14% (p_TOST=0.0028)",
+             ha="center", va="top", fontsize=5.6, fontweight="bold", color="#0F172A",
+             bbox=dict(boxstyle="round,pad=0.30", fc="#F8FAFC", ec="#64748B", lw=0.8))
+
     for bar, v, e in zip(bars, vals_b, errs_b):
-        ax2.text(bar.get_x() + bar.get_width() / 2, v + e + 1.5, f"{v:.1f}",
-                 ha="center", va="bottom", fontsize=6.6, fontweight="bold")
+        ax2.text(bar.get_x() + bar.get_width() / 2, v + e + 1.4, f"{v:.1f}",
+                 ha="center", va="bottom", fontsize=6.0, fontweight="bold")
     ax2.set_xticks(xb)
-    ax2.set_xticklabels(labels_b, fontsize=6.4, fontweight="bold")
-    ax2.set_ylim(0, 132)
+    ax2.set_xticklabels(labels_b, fontsize=5.8, fontweight="bold")
+    ax2.set_ylim(0, 140)
     ax2.set_ylabel("50-Seed Steady-State J_eq at T=1,800 s (s)")
-    ax2.set_title("(b) Hard Steady-State Horizon Verification (T=1,800s + 300s Warm-Up)", fontsize=8.8)
+    ax2.set_title("(b) Hard Steady-State T=1,800 s & Budget Sensitivity (Hatched=SD_seed; Solid=SD_run)", fontsize=8.3)
     ax2.grid(axis="y", linestyle=":", alpha=0.55)
 
-    plt.tight_layout(w_pad=1.25)
+    plt.tight_layout(w_pad=1.15)
     plt.savefig(OUT_DIR / "fig9_pareto_and_steady_state.png", bbox_inches="tight", facecolor="white")
     plt.close()
     print("[OK] fig9_pareto_and_steady_state.png")
 
 
 if __name__ == "__main__":
-    drone, calib, cv_rep, conv, exp_rows, wait_rows, stats_sum, wait_stats, grid_ref, sens, regime_map, r1_r5, overfit, v8_ver = load_data()
+    drone, calib, cv_rep, conv, exp_rows, wait_rows, stats_sum, wait_stats, grid_ref, sens, regime_map, r1_r5, overfit, v8_ver, v9_ver = load_data()
     make_fig1_framework()
     make_fig2_drone_roi_tracking(cv_rep)
     make_fig3_signal_and_volume(drone)
@@ -721,5 +769,5 @@ if __name__ == "__main__":
     make_fig6_boxplots(exp_rows, wait_rows, stats_sum, wait_stats, grid_ref)
     make_fig7_ablation_and_sensitivity(exp_rows, sens, r1_r5, regime_map, overfit, grid_ref)
     make_fig8_domain_impact(stats_sum)
-    make_fig9_pareto_and_steady_state(v8_ver)
-    print(f"\n[SUCCESS] Generated all 9 updated English v8 JUTI figures in {OUT_DIR}")
+    make_fig9_pareto_and_steady_state(v8_ver, v9_ver)
+    print(f"\n[SUCCESS] Generated all 9 updated English v9 JUTI figures in {OUT_DIR}")
