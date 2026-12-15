@@ -383,8 +383,8 @@ def main():
     add_p(doc, "SUPPLEMENTARY MATERIAL", bold=True, sz=22, align="center", before="0", after="40")
     add_p(
         doc,
-        "Analytical Webster timing versus bio-inspired metaheuristics for mixed-traffic signal optimization: "
-        "A UAV-based comparative study",
+        "Comparative evaluation of analytical Webster timing, bio-inspired metaheuristics, "
+        "and Hybrid PSO\u2013ABC for mixed-traffic signal control using UAV video",
         bold=True, sz=24, align="center", before="20", after="40"
     )
     add_p(

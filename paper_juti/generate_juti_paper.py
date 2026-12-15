@@ -35,8 +35,8 @@ XML_NS = "http://www.w3.org/XML/1998/namespace"
 R_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 
 PAPER_TITLE = (
-    "Analytical Webster timing versus bio-inspired metaheuristics for "
-    "mixed-traffic signal optimization: A UAV-based comparative study"
+    "Comparative evaluation of analytical Webster timing, bio-inspired metaheuristics, "
+    "and Hybrid PSO\u2013ABC for mixed-traffic signal control using UAV video"
 )
 
 KEYWORDS = [
@@ -1019,15 +1019,21 @@ def populate_manuscript(doc, ce):
 
     add_h2(doc, "2.2. Hybrid PSO\u2013ABC and fair comparative benchmarking")
     add_body_p(doc, (
-        "Hybrid PSO\u2013ABC architectures combine PSO velocity attraction [[cite:14,15]] with ABC coordinate "
-        "refinement and scout resets [[cite:16,17]] and have shown benefits on high-dimensional combinatorial "
-        "or multimodal tasks, including multi-objective route planning [[cite:25]], microarray feature selection "
-        "[[cite:26]], and cloud task scheduling [[cite:27]]. However, transfer to smooth, low-dimensional (4-D) "
-        "green-split optimization is not guaranteed [[cite:20]], and published PSO\u2013ABC traffic applications "
-        "remain scarce. Isolating true hybridization value requires holding Clerc\u2013Kennedy coefficients "
-        "(w = 0.7298, c__1__ = c__2__ = 1.49618) [[cite:15]] identical across standalone and hybrid PSO, verifying "
-        "that bee and scout operators actively trigger, and including strong continuous baselines such as "
-        "DE/rand/1/bin [[cite:18]] and SBX GA [[cite:19]]."
+        "Because pretimed green splits [g__N__, g__E__, g__S__, g__W__] form a continuous 4-D decision "
+        "vector rather than a discrete graph tour, continuous swarm solvers avoid the discretization and "
+        "pheromone-encoding overhead required by discrete heuristics such as Ant Colony Optimization (ACO). "
+        "Within continuous bio-inspired computing, PSO [[cite:14,15]] and ABC [[cite:16,17]] offer "
+        "theoretically complementary mechanics: PSO delivers rapid global momentum toward personal and "
+        "swarm leaders but can stagnate prematurely on noisy landscapes, whereas ABC provides fine "
+        "single-coordinate neighborhood exploitation and stagnation-triggered scout resets at the cost of "
+        "slower initial convergence. Hybrid PSO\u2013ABC therefore represents a natural mechanistic hypothesis "
+        "and has improved high-dimensional route planning [[cite:25]], microarray feature selection [[cite:26]], "
+        "and cloud scheduling [[cite:27]], though transfer to smooth 4-D signal timing is not guaranteed "
+        "[[cite:20]] and remains scarce. Isolating true hybridization value requires holding Clerc\u2013Kennedy "
+        "coefficients (w = 0.7298, c__1__ = c__2__ = 1.49618) [[cite:15]] identical across standalone and "
+        "hybrid PSO, verifying active bee and scout triggers, and benchmarking against strong continuous "
+        "evolutionary comparators—DE/rand/1/bin [[cite:18]] and SBX GA [[cite:19]]—alongside direct-search "
+        "Nelder\u2013Mead and analytical Webster."
     ), ce)
 
     add_h2(doc, "2.3. UAV traffic monitoring and oriented vehicle tracking")
