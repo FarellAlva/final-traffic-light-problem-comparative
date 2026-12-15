@@ -1,13 +1,13 @@
 """
 build_english_figures.py
-Generates 8 crisp, 300-DPI, 100%-English publication-grade figures in paper_juti/figures/ (v4):
-  1. fig1_research_framework.png         - End-to-end UAV -> CV Audit -> Morning-Only MKJI -> Dual-Objective Bench & TOST workflow
+Generates 8 crisp, 300-DPI, 100%-English publication-grade figures in paper_juti/figures/ (v5):
+  1. fig1_research_framework.png         - End-to-end UAV -> CV Audit -> Morning-Only Cyclostationary MKJI -> Dual-Objective & TOST workflow
   2. fig2_drone_roi_and_tracking.png     - Orthogonal ROI geometry & live hybrid tracker frame (Unseen-12 4W F1=0.981, Crossings=95.0%)
   3. fig3_signal_phase_and_volume.png    - Inferred stop-line discharge waves (C=115.1s) & asymmetric demand regimes
-  4. fig4_calibration_and_holdout.png    - Cross-session MKJI calibration (Morning->Blind Midday): Q_delayed, independent W_paired, & sat flows
+  4. fig4_calibration_and_holdout.png    - Cyclostationary MKJI calibration (Morning->Blind Midday) & ByteTrack survivorship delay audit
   5. fig5_convergence_all_levels.png     - Mean +/- SD convergence over 600 R=5 CRN evals across Easy/Medium/Hard (N=50)
   6. fig6_boxplot_complexities.png       - Dual-Objective (J_eq & Webster-aligned W_avg) OOS-100 distributions vs Webster & Val->Test Grid
-  7. fig7_ablation_and_sensitivity.png   - (a) R=1 vs R=5 CRN + Unconfounded Ablations & (b) Sensitivity to Lost Time L & G_min (fixed bounds!)
+  7. fig7_ablation_and_sensitivity.png   - (a) Active Scout/Bee + Compute-Matched R=5 vs R=1, (b) Fixed G_min (7..15s), (c) 2-D (Y, L) Regime Map
   8. fig8_domain_impact_and_red_time.png - OOS W_avg reduction across regimes & Hard-regime red wait comparison
 """
 
@@ -62,12 +62,14 @@ def load_data():
     wait_stats = json.loads((BASE / "results" / "wait_only_statistical_summary.json").read_text(encoding="utf-8"))["group_stats"]
     grid_ref = json.loads((BASE / "results" / "coarse_grid_reference.json").read_text(encoding="utf-8"))
     sens = json.loads((BASE / "results" / "sensitivity_analysis.json").read_text(encoding="utf-8"))
+    regime_map = json.loads((BASE / "results" / "regime_map_2d.json").read_text(encoding="utf-8"))
     r1_r5 = json.loads((BASE / "results" / "r1_vs_r5_ablation.json").read_text(encoding="utf-8"))
+    overfit = json.loads((BASE / "results" / "overfit_reranking_ablation.json").read_text(encoding="utf-8"))
     with open(BASE / "results" / "comparative_experiments.csv", encoding="utf-8") as f:
         exp_rows = list(csv.DictReader(f))
     with open(BASE / "results" / "comparative_wait_only.csv", encoding="utf-8") as f:
         wait_rows = list(csv.DictReader(f))
-    return drone, calib, cv_rep, conv, exp_rows, wait_rows, stats_sum, wait_stats, grid_ref, sens, r1_r5
+    return drone, calib, cv_rep, conv, exp_rows, wait_rows, stats_sum, wait_stats, grid_ref, sens, regime_map, r1_r5, overfit
 
 
 def make_fig1_framework():
@@ -107,13 +109,13 @@ def make_fig1_framework():
              "DJI 4K UHD (3840x2160)\n59.94 fps, 11m 33s nadir\nMorning (11:00) & Midday\n(12:00) real intersection\nGSD = 13.85 px/m @ 1080p",
              "#F8FAFC", "#1D4ED8", "#1D4ED8")
     draw_box(xs[1], y_top, w, h, "2. Hybrid CV & OOS Audit",
-             "ORB+RANSAC + YOLO11m-OBB\nUnseen-12 4W F1=0.981 (Post-NMS)\nBG-Res Moto (Static F1=0.886)\nMoving Crossings: 57/60 (95%)\nByteTrack Gap Rate: 1.1%-1.6%",
+             "ORB+RANSAC + YOLO11m-OBB\nUnseen-12 4W F1=0.981 (Post-NMS)\nBG-Res Moto (Static F1=0.886)\nCrossings: 57/60 (95% [86-98%])\nByteTrack Survivorship Audited",
              "#F8FAFC", "#0F766E", "#0F766E")
-    draw_box(xs[2], y_top, w, h, "3. Per-Arm MKJI Calibration",
-             "S_d = 600 We_d F_calib / PCU\nF_calib=0.613 fitted Morning only\nLTOR (N=77%, E=14%), L=16.0 s\nBlind Midday Sat MAPE = 14.6%\nBlind WEST Q_del Error = 7.9%",
+    draw_box(xs[2], y_top, w, h, "3. Cyclo MKJI Calibration",
+             "F_calib=0.5800 (gap 1.5–2.5s sens.)\nLTOR (N=77%, E=25.4%), L=16.0 s\n44m FOV Cap + W_paired,main CI95\nBlind Midday Sat MAPE = 8.7%\nBlind FOV Q MAPE = 34.4% (E +53%)",
              "#F8FAFC", "#B45309", "#B45309")
     draw_box(xs[3], y_top, w, h, "4. Dual-Objective Regimes",
-             "Easy: Midday (3,220 veh/h)\nMedium: Morning (3,812 veh/h)\nHard: Parametric 1.35x + C<=120s\nJ_eq = W_avg + 0.5 W_max & W_avg\nVal->Test Leakage-Free Grid",
+             "Easy: Midday (3,220 veh/h, Y=0.49)\nMedium: Morning (3,812 veh/h, Y=0.58)\nHard: 1.35x Stress + C<=120s (Y=0.78)\nJ_eq = W_avg + 0.5 W_max & W_avg\nVal->Test Grid (Paired vs Webster)",
              "#F8FAFC", "#7C3AED", "#7C3AED")
 
     for i in range(3):
@@ -125,13 +127,13 @@ def make_fig1_framework():
     y_bot = 0.14
     hb = 1.65
     draw_box(0.16, y_bot, 3.30, hb, "5. Unconfounded Metaheuristics",
-             "Matched Clerc-Kennedy (w=0.7298, c=1.49618)\nPSO, ABC (SN=15), DE/rand/1/bin, GA (SBX+Poly)\nHybrid PSO-ABC: PSO + 50% Bee + Scout\nSame T=275s, dt=0.5s, R=5 CRN x 600 Evals\nAnalytical Constrained Webster (L=16s)",
+             "Matched Clerc-Kennedy (w=0.7298, c=1.49618)\nPSO, ABC (SN=15), DE/rand/1/bin, GA (SBX+Poly)\nHybrid PSO-ABC: Active Bee + Scout (stag=4)\nT=275s, dt=0.5s; R=5 CRN + Elite Re-Ranking\nProportional-Shed + Unclamped Webster",
              "#ECFDF5", "#059669", "#059669")
-    draw_box(3.78, y_bot, 3.05, hb, "6. N=50 Paired Matrix & Ablations",
-             "900 Main J_eq + 200 M/H Ablations (N=50)\n750 Single-Obj W_avg Runs (vs Webster)\n180 R=1 vs R=5 CRN Overfitting Runs\nStrict 100-Seed OOS Test Set (5000..5099)\n+ 36-Cell Sensitivity (G_min, L, sat_scale)",
+    draw_box(3.78, y_bot, 3.05, hb, "6. N=50 Benchmarks & Sweeps",
+             "1,100 J_eq + 750 W_avg + 180 R=1 Runs\n900 Equal-Cost ReRank & R=15 Runs\n1,600 Sens + 1,120 Dual Regime Runs\n100-Seed Unseen OOS Test (5000..5099)\n25,250-Eval Val->Test Reference Grid",
              "#FEF3C7", "#D97706", "#D97706")
-    draw_box(7.15, y_bot, 3.24, hb, "7. TOST & Diagnostic Audit",
-             "k=5 Friedman (Excl. RandomSearch) + Holm\nWilcoxon + Paired TOST (+/-1.0s) + HL CI95\nPSO, Hybrid, DE, Webster: Equiv (+/-1.0s)\nHybrid Phase 2/3 adds zero OOS gain\nAll Beat Existing Field Delay -34% to -43%",
+    draw_box(7.15, y_bot, 3.24, hb, "7. dJ/dg TOST & Pareto Audit",
+             "k=5 Friedman + Holm + Relative TOST\n±3%/±5% & ±1.0/1.5/2.0s Multi-Margin\nHybrid, PSO, DE equiv across all margins\nHard: Non-Dominated Delay-Equity Pareto\nSeparate J_eq & W_avg 2-D Maps (95% CI)",
              "#EFF6FF", "#2563EB", "#2563EB")
 
     ax.annotate("", xy=(1.81, y_bot + hb + 0.07), xytext=(5.30, 2.02),
@@ -237,7 +239,7 @@ def make_fig3_signal_and_volume(drone):
     ax2.set_xticklabels(arms, fontweight="bold")
     ax2.set_ylim(0, 3450)
     ax2.set_ylabel("Arrival Flow Rate (veh/h)")
-    ax2.set_title("(b) Directional Asymmetry & Stress Multiplier (Y=0.50->0.80)")
+    ax2.set_title("(b) Directional Asymmetry & Stress Multiplier (Y=0.49->0.78)")
     ax2.legend(loc="upper right", fontsize=7.3, frameon=True, framealpha=0.95)
     ax2.grid(axis="y", linestyle="--", alpha=0.45)
 
@@ -248,62 +250,79 @@ def make_fig3_signal_and_volume(drone):
 
 
 def make_fig4_calibration(calib):
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.0, 4.0))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.6, 4.25))
     cats = ["Morning 11:00\nEAST (Calib)", "Morning 11:00\nWEST (Calib)", "Midday 12:00\nEAST (Blind)", "Midday 12:00\nWEST (Blind)"]
     s1 = calib["sessions"]["pagi_1100"]["full_session_50_seeds"]
     s2 = calib["sessions"]["siang_1200"]["full_session_50_seeds"]
+    recs = [s1["EAST"], s1["WEST"], s2["EAST"], s2["WEST"]]
 
-    q_del = [s1["EAST"]["Q_delayed_veh"], s1["WEST"]["Q_delayed_veh"], s2["EAST"]["Q_delayed_veh"], s2["WEST"]["Q_delayed_veh"]]
-    q_cc  = [s1["EAST"]["Q_delayed_closed_cycle_veh"], s1["WEST"]["Q_delayed_closed_cycle_veh"],
-             s2["EAST"]["Q_delayed_closed_cycle_veh"], s2["WEST"]["Q_delayed_closed_cycle_veh"]]
-    q_sim = [s1["EAST"]["sim_Q_unif_sess"], s1["WEST"]["sim_Q_unif_sess"], s2["EAST"]["sim_Q_unif_sess"], s2["WEST"]["sim_Q_unif_sess"]]
-    q_fov = [s1["EAST"]["sim_Q_unif_sess_fov_capped"], s1["WEST"]["sim_Q_unif_sess_fov_capped"],
-             s2["EAST"]["sim_Q_unif_sess_fov_capped"], s2["WEST"]["sim_Q_unif_sess_fov_capped"]]
+    q_del = [r["Q_delayed_veh"] for r in recs]
+    q_unif_fov = [r["sim_Q_unif_sess_fov_capped"] for r in recs]
+    q_unif_err = [[r["sim_Q_unif_sess_fov_capped"] - r["sim_Q_unif_sess_fov_ci95"][0] for r in recs],
+                  [r["sim_Q_unif_sess_fov_ci95"][1] - r["sim_Q_unif_sess_fov_capped"] for r in recs]]
+    q_cyc_fov = [r["sim_Q_cyclo_fov_capped"] for r in recs]
+    q_cyc_err = [[r["sim_Q_cyclo_fov_capped"] - r["sim_Q_cyclo_fov_ci95"][0] for r in recs],
+                 [r["sim_Q_cyclo_fov_ci95"][1] - r["sim_Q_cyclo_fov_capped"] for r in recs]]
 
-    w_pair = [s1["EAST"]["W_paired_sec"], s1["WEST"]["W_paired_sec"], s2["EAST"]["W_paired_sec"], s2["WEST"]["W_paired_sec"]]
-    w_sim  = [s1["EAST"]["sim_W_unif_sess"], s1["WEST"]["sim_W_unif_sess"], s2["EAST"]["sim_W_unif_sess"], s2["WEST"]["sim_W_unif_sess"]]
-    w_rp   = [s1["EAST"]["sim_W_platoon_morningRp"], s1["WEST"]["sim_W_platoon_morningRp"],
-              s2["EAST"]["sim_W_platoon_morningRp"], s2["WEST"]["sim_W_platoon_morningRp"]]
+    w_pair_main = [r["W_paired_main_sec"] for r in recs]
+    w_pm_err = [[max(0.0, r["W_paired_main_sec"] - r["W_paired_main_ci95"][0]) for r in recs],
+                [max(0.0, r["W_paired_main_ci95"][1] - r["W_paired_main_sec"]) for r in recs]]
+    w_sim_main = [r["sim_W_cyclo_main_sec"] for r in recs]
+    w_sm_err = [[max(0.0, r["sim_W_cyclo_main_sec"] - r["sim_W_cyclo_main_ci95"][0]) for r in recs],
+                [max(0.0, r["sim_W_cyclo_main_ci95"][1] - r["sim_W_cyclo_main_sec"]) for r in recs]]
+    w_sim_unif_m = [r["sim_W_unif_main_sec"] for r in recs]
 
     x = np.arange(len(cats))
     bw = 0.25
 
-    b1 = ax1.bar(x - bw, q_del, bw, label="Field Delayed Q_delayed (Full)", color="#1E293B", ec="black", lw=0.6)
-    b2 = ax1.bar(x, q_cc, bw, label="Field Closed-Cycle Q_del_cc", color="#64748B", ec="black", lw=0.6)
-    b3 = ax1.bar(x + bw, q_sim, bw, label="MKJI Sim Q_sim (F_calib=0.613)", color="#0284C7", ec="black", lw=0.6)
-    for bars in (b1, b2, b3):
-        for bar in bars:
+    b1 = ax1.bar(x - bw, q_del, bw, label="Field Delayed Queue Q_del (44m/38m FOV)", color="#1E293B", ec="black", lw=0.6)
+    b2 = ax1.bar(x, q_unif_fov, bw, yerr=q_unif_err, capsize=2.5, error_kw=dict(lw=0.9),
+                 label="Sim Uniform (Matched FOV Cap, 95% CI)", color="#94A3B8", ec="black", lw=0.6)
+    b3 = ax1.bar(x + bw, q_cyc_fov, bw, yerr=q_cyc_err, capsize=2.5, error_kw=dict(lw=0.9),
+                 label="Sim Cyclostationary (Matched FOV Cap, 95% CI)", color="#0284C7", ec="black", lw=0.6)
+    for bars, errs in [(b1, None), (b2, q_unif_err[1]), (b3, q_cyc_err[1])]:
+        for i, bar in enumerate(bars):
             v = bar.get_height()
-            ax1.text(bar.get_x() + bar.get_width() / 2, v + 0.35, f"{v:.1f}", ha="center", va="bottom", fontsize=6.9, fontweight="bold")
+            pad = (errs[i] if errs is not None else 0.0) + 0.30
+            ax1.text(bar.get_x() + bar.get_width() / 2, v + pad, f"{v:.1f}", ha="center", va="bottom", fontsize=6.6, fontweight="bold")
     ax1.axvline(1.5, color="#94A3B8", ls="--", lw=1.0)
-    ax1.annotate("Blind Midday WEST\n7.9% Err (5.86 vs 5.43)", xy=(3 + bw, 5.86), xytext=(2.42, 13.8),
-                 fontsize=6.8, fontweight="bold", color="#0369A1", arrowprops=dict(arrowstyle="->", color="#0369A1", lw=1.0))
+    cyc_m = calib["cross_session_validation"]["morning_to_midday_forward"]["morning_Q_delayed_cyclo_fov_MAPE_pct"]
+    cyc_b = calib["cross_session_validation"]["morning_to_midday_forward"]["blind_midday_Q_delayed_cyclo_fov_MAPE_pct"]
+    ax1.annotate(f"Matched FOV MAPE:\nMorn {cyc_m:.1f}% | Blind {cyc_b:.1f}%\n(Blind EAST +52.8%, WEST +16.0%)",
+                 xy=(2 + bw, q_cyc_fov[2] + 0.6), xytext=(0.35, 15.2),
+                 fontsize=6.5, fontweight="bold", color="#0369A1", arrowprops=dict(arrowstyle="->", color="#0369A1", lw=1.0))
     ax1.set_xticks(x)
-    ax1.set_xticklabels(cats, fontweight="bold", fontsize=7.6)
-    ax1.set_ylim(0, 22.5)
+    ax1.set_xticklabels(cats, fontweight="bold", fontsize=7.5)
+    ax1.set_ylim(0, 19.5)
     ax1.set_ylabel("Standing Delayed Queue (veh)")
-    ax1.set_title("(a) Point-Queue Validation vs. Q_delayed (L=16s, LTOR_N=77%)")
-    ax1.legend(loc="upper right", fontsize=6.9, frameon=True)
+    ax1.set_title("(a) Matched-FOV Queue Audit (F_calib=0.5800)")
+    ax1.legend(loc="upper right", fontsize=6.2, frameon=True)
     ax1.grid(axis="y", linestyle="--", alpha=0.45)
 
-    b4 = ax2.bar(x - bw, w_pair, bw, label="Drone Paired Trajectory W_paired", color="#1E293B", ec="black", lw=0.6)
-    b5 = ax2.bar(x, w_sim, bw, label="Sim Unif Poisson W_sim", color="#059669", ec="black", lw=0.6)
-    b6 = ax2.bar(x + bw, w_rp, bw, label="Sim w/ Frozen Morning Platoon Rp", color="#10B981", ec="black", lw=0.6)
-    for bars in (b4, b5, b6):
-        for bar in bars:
+    b4 = ax2.bar(x - bw, w_pair_main, bw, yerr=w_pm_err, capsize=2.8, error_kw=dict(lw=0.95),
+                 label="Field Independent W_paired,main (95% Boot CI)", color="#D97706", ec="black", lw=0.6)
+    b5 = ax2.bar(x, w_sim_unif_m, bw, label="Sim Uniform Main-Lane W_main", color="#94A3B8", ec="black", lw=0.6)
+    b6 = ax2.bar(x + bw, w_sim_main, bw, yerr=w_sm_err, capsize=2.5, error_kw=dict(lw=0.9),
+                 label="Sim Cyclostationary W_main (95% CI)", color="#059669", ec="black", lw=0.6)
+    for bars, errs in [(b4, w_pm_err[1]), (b5, None), (b6, w_sm_err[1])]:
+        for i, bar in enumerate(bars):
             v = bar.get_height()
-            ax2.text(bar.get_x() + bar.get_width() / 2, v + 0.8, f"{v:.1f}s", ha="center", va="bottom", fontsize=6.8, fontweight="bold")
+            pad = (errs[i] if errs is not None else 0.0) + 0.8
+            ax2.text(bar.get_x() + bar.get_width() / 2, v + pad, f"{v:.1f}", ha="center", va="bottom", fontsize=6.5, fontweight="bold")
     ax2.axvline(1.5, color="#94A3B8", ls="--", lw=1.0)
     sat_mape = calib["cross_session_validation"]["morning_to_midday_forward"]["blind_midday_sat_EW_MAPE_pct"]
+    ax2.annotate("WEST Canopy Attrition\n29% Paired (+20.4s offset)\n(EAST also +17.7/+22.7s)",
+                 xy=(3 - bw + 0.08, w_pair_main[3] + w_pm_err[1][3] + 2.8), xytext=(1.78, 49.0),
+                 fontsize=6.3, fontweight="bold", color="#B45309", arrowprops=dict(arrowstyle="->", color="#B45309", lw=1.0))
     ax2.set_xticks(x)
-    ax2.set_xticklabels(cats, fontweight="bold", fontsize=7.6)
-    ax2.set_ylim(0, 52.0)
-    ax2.set_ylabel("Mean Approach Delay (s/veh)")
-    ax2.set_title(f"(b) Independent Trajectory Delay W_paired (Blind Sat MAPE = {sat_mape}%)")
-    ax2.legend(loc="upper right", fontsize=6.9, frameon=True)
+    ax2.set_xticklabels(cats, fontweight="bold", fontsize=7.5)
+    ax2.set_ylim(0, 64.0)
+    ax2.set_ylabel("Main-Lane Control Delay (s/veh)")
+    ax2.set_title(f"(b) Independent W_paired,main Audit (Blind Sat MAPE={sat_mape}%)")
+    ax2.legend(loc="upper left", fontsize=6.2, frameon=True)
     ax2.grid(axis="y", linestyle="--", alpha=0.45)
 
-    plt.tight_layout(w_pad=1.5)
+    plt.tight_layout(w_pad=1.3)
     plt.savefig(OUT_DIR / "fig4_calibration_and_holdout.png", bbox_inches="tight", facecolor="white")
     plt.close()
     print("[OK] fig4_calibration_and_holdout.png")
@@ -312,9 +331,9 @@ def make_fig4_calibration(calib):
 def make_fig5_convergence(conv, stats_sum):
     fig, axes = plt.subplots(1, 3, figsize=(11.6, 3.7))
     configs = [
-        ("easy", "(a) Easy: Midday 12:00 Real (Y=0.50)", None),
-        ("medium", "(b) Medium: Morning 11:00 Real (Y=0.59)", None),
-        ("hard", "(c) Hard: Parametric 1.35x (Y=0.80, C<=120s)", None),
+        ("easy", "(a) Easy: Midday 12:00 Real (Y=0.49)", None),
+        ("medium", "(b) Medium: Morning 11:00 Real (Y=0.58)", None),
+        ("hard", "(c) Hard: Parametric 1.35x (Y=0.78, C<=120s)", None),
     ]
     eval_grid = np.linspace(30, 600, 80)
 
@@ -398,11 +417,13 @@ def make_fig6_boxplots(exp_rows, wait_rows, stats_sum, wait_stats, grid_ref):
         wv_w = wait_stats[f"Webster_Optimal_{comp}"]["oos_mean_cost"]
         ax2.hlines(wv_w, li - 0.36, li + 0.36, colors=C_WEB, linestyles="--", lw=1.6)
 
-    ax2.annotate("Hard Clamped Webster (29.97s)\nSwarm Beats by -0.45 s (p<0.0001)",
-                 xy=(2.0, wait_stats["Webster_Optimal_hard"]["oos_mean_cost"]),
-                 xytext=(0.35, 34.5), fontsize=7.0, fontweight="bold", color=C_WEB,
+    w_hard_web = wait_stats["Webster_Optimal_hard"]["oos_mean_cost"]
+    w_hard_abc = wait_stats["ABC_hard"]["oos_mean_cost"]
+    ax2.annotate(f"Hard Clamped Web ({w_hard_web:.2f}s) vs ABC ({w_hard_abc:.2f}s)\n(W_max trades off +2.5s vs Web)",
+                 xy=(2.0, w_hard_web),
+                 xytext=(0.18, 29.8), fontsize=6.8, fontweight="bold", color=C_WEB,
                  arrowprops=dict(arrowstyle="->", color=C_WEB, lw=1.0))
-    ax2.set_ylim(17.5, 42.0)
+    ax2.set_ylim(15.5, 34.0)
 
     handles = [patches.Patch(facecolor=col, edgecolor=col, alpha=0.7, label=lbl) for _, col, lbl in methods] + [
         plt.Line2D([0], [0], color=C_WEB, lw=1.7, ls="--", label="Webster Optimal"),
@@ -421,68 +442,105 @@ def make_fig6_boxplots(exp_rows, wait_rows, stats_sum, wait_stats, grid_ref):
     print("[OK] fig6_boxplot_complexities.png")
 
 
-def make_fig7_ablation_and_sensitivity(exp_rows, sens, r1_r5):
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.1), gridspec_kw={"width_ratios": [1.05, 1.25]})
+def make_fig7_ablation_and_sensitivity(exp_rows, sens, r1_r5, regime_map, overfit, grid_ref):
+    fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(2, 2, figsize=(11.8, 7.35))
 
-    # Panel (a): Component Ablations (PSO, Hybrid, NoScout, NoBee) + R=1 vs R=5 CRN Generalization
-    groups = [
-        ("PSO", "medium", C_PSO, "PSO\n(Med)"),
-        ("Hybrid_PSO_ABC", "medium", C_HYB, "Hyb\n(Med)"),
-        ("Hybrid_NoScout_Ablation", "medium", C_ABL_NS, "NoScout\n(Med)"),
-        ("Hybrid_NoBee_Ablation", "medium", C_ABL_NB, "NoBee\n(Med)"),
-        ("PSO", "hard", C_PSO, "PSO\n(Hard)"),
-        ("Hybrid_PSO_ABC", "hard", C_HYB, "Hyb\n(Hard)"),
-        ("Hybrid_NoScout_Ablation", "hard", C_ABL_NS, "NoScout\n(Hard)"),
-        ("Hybrid_NoBee_Ablation", "hard", C_ABL_NB, "NoBee\n(Hard)"),
-    ]
-    for i, (m, c, col, lbl) in enumerate(groups):
-        vals = [float(r["oos_mean_J"]) for r in exp_rows if r["method"] == m and r["complexity"] == c]
-        ax1.boxplot(
-            vals, positions=[i], widths=0.50, patch_artist=True,
-            showmeans=True, meanline=True,
-            meanprops=dict(color="#1D4ED8", ls="--", lw=1.2),
-            medianprops=dict(color="#0F172A", lw=1.6),
-            boxprops=dict(facecolor=col, edgecolor=col, alpha=0.65),
-            whiskerprops=dict(color=col), capprops=dict(color=col),
-            flierprops=dict(marker="o", markersize=3.0, markerfacecolor=col),
-        )
-    ax1.axvline(3.5, color="#94A3B8", ls="--", lw=1.1)
-    # Annotate R=1 -> R=5 overfitting suppression
-    m_gain = r1_r5["medium"]["Hybrid_PSO_ABC"]["oos_gain_R5_minus_R1"]
-    h_gain = r1_r5["hard"]["Hybrid_PSO_ABC"]["oos_gain_R5_minus_R1"]
-    ax1.text(0.5, 0.97, f"R=5 CRN vs R=1 Gain: Med {m_gain:+.2f}s | Hard {h_gain:+.2f}s\nAll Ablation Shifts Within +/-1.0s TOST (p<0.0001)",
-             transform=ax1.transAxes, ha="center", va="top", fontsize=6.9, fontweight="bold",
-             bbox=dict(boxstyle="round,pad=0.3", fc="#FEF3C7", ec="#D97706", alpha=0.92))
-    ax1.set_xticks(range(len(groups)))
-    ax1.set_xticklabels([g[3] for g in groups], fontsize=7.4, fontweight="bold")
-    ax1.set_ylim(38.5, 68.0)
-    ax1.set_ylabel("100-Seed Out-of-Sample J_eq [s]")
-    ax1.set_title("(a) Unconfounded Component Ablations (TOST +/-1.0s Equiv)")
+    # Panel (a): Equal-Compute 3,000-Sim Overfit Mitigation (R=5 Base vs R=5+Elite ReRank vs R=15) on PSO Medians & IQR
+    lvls = ["easy", "medium", "hard"]
+    x_l = np.arange(3)
+    bw = 0.24
+    base_med = [overfit["cells"][c]["PSO"]["R5_base_600"]["oos100_median"] for c in lvls]
+    base_iqr = [overfit["cells"][c]["PSO"]["R5_base_600"]["oos100_iqr"] / 2.0 for c in lvls]
+    rr_med = [overfit["cells"][c]["PSO"]["R5_rerank10x20"]["oos100_median"] for c in lvls]
+    rr_iqr = [overfit["cells"][c]["PSO"]["R5_rerank10x20"]["oos100_iqr"] / 2.0 for c in lvls]
+    r15_med = [overfit["cells"][c]["PSO"]["R15_200"]["oos100_median"] for c in lvls]
+    r15_iqr = [overfit["cells"][c]["PSO"]["R15_200"]["oos100_iqr"] / 2.0 for c in lvls]
+    web_v = [overfit["webster_oos100_J"][c] for c in lvls]
+    grd_v = [grid_ref[c]["test_100seed_unseen_mean_J"] for c in lvls]
+
+    b1 = ax1.bar(x_l - bw, base_med, bw, yerr=base_iqr, capsize=3, error_kw=dict(lw=0.9),
+                 label="R=5 Base (600 evals, 3k sims)", color="#94A3B8", ec="#0F172A", lw=0.6)
+    b2 = ax1.bar(x_l, rr_med, bw, yerr=rr_iqr, capsize=3, error_kw=dict(lw=0.9),
+                 label="R=5 + Elite Re-Rank (560+10x20, 3k sims)", color=C_HYB, ec="#0F172A", lw=0.6)
+    b3 = ax1.bar(x_l + bw, r15_med, bw, yerr=r15_iqr, capsize=3, error_kw=dict(lw=0.9),
+                 label="R=15 High-CRN (200 evals, 3k sims)", color="#D97706", ec="#0F172A", lw=0.6)
+    for i in range(3):
+        ax1.hlines(web_v[i], i - 0.39, i + 0.39, color=C_WEB, ls="--", lw=1.6, label="Webster Clamped" if i == 0 else "")
+        ax1.hlines(grd_v[i], i - 0.39, i + 0.39, color="#DC2626", ls=":", lw=1.6, label="Val->Test Grid Best" if i == 0 else "")
+        ax1.text(i, rr_med[i] + rr_iqr[i] + 0.7, f"{rr_med[i]:.2f}", ha="center", va="bottom", fontsize=6.8, fontweight="bold", color="#047857")
+    ax1.text(0.02, 0.56, "Active NoScout/NoBee: ±3% TOST (p<0.0001)\nEqual-Cost R=5 vs R=1@3k: Med -3.2s | Hard -1.8s",
+             transform=ax1.transAxes, ha="left", va="top", fontsize=6.3, fontweight="bold",
+             bbox=dict(boxstyle="round,pad=0.24", fc="#FEF3C7", ec="#D97706", alpha=0.92))
+    ax1.set_xticks(x_l)
+    ax1.set_xticklabels(["Easy (Midday)", "Medium (Morning)", "Hard (1.35x)"], fontsize=8.0, fontweight="bold")
+    ax1.set_ylim(28, 66)
+    ax1.set_ylabel("OOS-100 Median J_eq ± IQR/2 [s]")
+    ax1.set_title("(a) Equal-Compute 3,000-Sim Overfit Mitigation (PSO, N=50)", fontsize=8.8)
+    ax1.legend(loc="upper left", fontsize=6.1, frameon=True)
     ax1.grid(axis="y", linestyle=":", alpha=0.55)
 
-    # Panel (b): Fixed G_min Sensitivity (Hard & Medium) cleanly showing active lower-bound sensitivity
+    # Panel (b): Minimum Green Bound G_min Sensitivity (Hard & Medium)
     g_hard = [r for r in sens if r["complexity"] == "hard" and r["param_group"] == "G_min_sec"]
     g_med = [r for r in sens if r["complexity"] == "medium" and r["param_group"] == "G_min_sec"]
     x = np.arange(len(g_hard))
-    xlabs = [f"G_min={r['param_value']}s" for r in g_hard]
+    xlabs = [f"{r['param_value']}s" for r in g_hard]
 
     for arr, prefix, mk, ls_base in [(g_med, "Med", "o", "--"), (g_hard, "Hard", "s", "-")]:
-        ax2.plot(x, [float(r["Webster_oos50_J"]) for r in arr], color=C_WEB, marker=mk, lw=1.8, ls=":", label=f"Webster ({prefix})")
-        ax2.plot(x, [float(r["PSO_oos50_mean"]) for r in arr], color=C_PSO, marker=mk, lw=1.8, ls=ls_base, label=f"PSO ({prefix})")
-        ax2.plot(x, [float(r["Hybrid_oos50_mean"]) for r in arr], color=C_HYB, marker=mk, lw=1.8, ls=ls_base, label=f"Hybrid ({prefix})")
+        ax2.plot(x, [float(r["Webster_oos50_J"]) for r in arr], color=C_WEB, marker=mk, lw=1.7, ls=":", label=f"Web Clamp ({prefix})")
+        ax2.plot(x, [float(r["PSO_oos50_mean"]) for r in arr], color=C_PSO, marker=mk, lw=1.7, ls=ls_base, label=f"PSO ({prefix})")
+        ax2.plot(x, [float(r["Hybrid_oos50_mean"]) for r in arr], color=C_HYB, marker=mk, lw=1.7, ls=ls_base, label=f"Hyb ({prefix})")
 
     ax2.axvline(1, color="#DC2626", ls="--", lw=1.0, alpha=0.6)
-    ax2.annotate("Baseline G_min=10s\n(Pedestrian Clearance)", xy=(1.0, 58.3), xytext=(1.22, 83.0),
-                 fontsize=6.9, color="#B91C1C", fontweight="bold",
-                 arrowprops=dict(arrowstyle="->", color="#B91C1C", lw=1.0))
+    g15_web = [float(r["Webster_oos50_J"]) for r in g_hard][-1]
+    g15_pso = [float(r["PSO_oos50_mean"]) for r in g_hard][-1]
+    ax2.annotate(f"Pedestrian G_min=15s\nWeb={g15_web:.1f}s vs PSO={g15_pso:.1f}s",
+                 xy=(3.0, g15_web), xytext=(1.25, 48.2),
+                 fontsize=6.7, color="#0F172A", fontweight="bold",
+                 arrowprops=dict(arrowstyle="->", color="#0F172A", lw=1.0))
     ax2.set_xticks(x)
     ax2.set_xticklabels(xlabs, fontsize=8.0, fontweight="bold")
+    ax2.set_xlabel("Minimum Green Bound G_min")
     ax2.set_ylabel("50-Seed OOS J_eq [s]")
-    ax2.set_title("(b) Sensitivity to Minimum Green G_min (Active Optimizer Bounds)")
-    ax2.legend(loc="upper left", ncol=2, fontsize=6.8, frameon=True)
+    ax2.set_ylim(31.0, 66.5)
+    ax2.set_title("(b) Sensitivity to Minimum Green Bound G_min", fontsize=8.8)
+    ax2.legend(loc="upper left", ncol=2, fontsize=6.4, frameon=True)
     ax2.grid(True, linestyle=":", alpha=0.55)
 
-    plt.tight_layout(w_pad=1.3)
+    # Panels (c) & (d): Separate 2-D Operating Regime Maps for J_eq AND W_avg (N=20 runs/cell, * = C_web > 120s clamped)
+    def _draw_regime(ax, obj_mode, title_str, vmax_cap):
+        m_rows = [r for r in regime_map if r["objective_mode"] == obj_mode and abs(r["g_min"] - 10.0) < 0.1]
+        d_vals = sorted(set(r["demand_scale"] for r in m_rows))
+        l_vals = sorted(set(r["L_sec"] for r in m_rows))
+        mat = np.zeros((len(l_vals), len(d_vals)))
+        clamp_mat = np.zeros((len(l_vals), len(d_vals)), dtype=bool)
+        y_map = {}
+        for r in m_rows:
+            li = l_vals.index(r["L_sec"])
+            di = d_vals.index(r["demand_scale"])
+            mat[li, di] = r["Delta_Web_minus_PSO_mean"]
+            clamp_mat[li, di] = r["is_cycle_clamped"]
+            y_map[r["demand_scale"]] = r["Y_flow_ratio"]
+
+        im = ax.imshow(mat, cmap="RdYlGn", vmin=-vmax_cap, vmax=vmax_cap, aspect="auto", origin="lower")
+        for li in range(len(l_vals)):
+            for di in range(len(d_vals)):
+                val = mat[li, di]
+                star = "*" if clamp_mat[li, di] else ""
+                txt_c = "white" if abs(val) > 0.62 * vmax_cap else "#0F172A"
+                ax.text(di, li, f"{val:+.2f}{star}", ha="center", va="center", fontsize=6.8, fontweight="bold", color=txt_c)
+        ax.set_xticks(range(len(d_vals)))
+        ax.set_xticklabels([f"{d:.2f}x\n(Y={y_map[d]:.2f})" for d in d_vals], fontsize=6.8, fontweight="bold")
+        ax.set_yticks(range(len(l_vals)))
+        ax.set_yticklabels([f"L={int(lv)}s" for lv in l_vals], fontsize=7.6, fontweight="bold")
+        ax.set_xlabel("Demand Scale (Flow Ratio Y; * = C_web > 120s Clamped)")
+        ax.set_title(title_str, fontsize=8.8)
+        cbar = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.03)
+        cbar.ax.tick_params(labelsize=6.8)
+
+    _draw_regime(ax3, "equity_delay", "(c) 2-D Regime Trend — J_eq: Δ = Web − PSO [s] (N=20)", 5.0)
+    _draw_regime(ax4, "mean_wait_only", "(d) 2-D Regime Trend — W_avg: Δ = Web − PSO [s] (N=20)", 2.6)
+
+    plt.tight_layout(h_pad=1.3, w_pad=1.2)
     plt.savefig(OUT_DIR / "fig7_ablation_and_sensitivity.png", bbox_inches="tight", facecolor="white")
     plt.close()
     print("[OK] fig7_ablation_and_sensitivity.png")
@@ -509,12 +567,12 @@ def make_fig8_domain_impact(stats_sum):
         bars = ax1.bar(x + (idx - 2.5) * bw, vals, bw, label=lbl, color=col, ec="#0F172A", lw=0.45)
         for bar, v in zip(bars, vals):
             if m in ("CurrentPractice_RealExisting", "Webster_Optimal", "PSO", "Hybrid_PSO_ABC"):
-                ax1.text(bar.get_x() + bar.get_width() / 2, v + 0.8, f"{v:.1f}",
+                ax1.text(bar.get_x() + bar.get_width() / 2, v + 0.7, f"{v:.1f}",
                          ha="center", va="bottom", fontsize=6.3, fontweight="bold")
 
     ax1.set_xticks(x)
     ax1.set_xticklabels(labels, fontweight="bold")
-    ax1.set_ylim(0, 92)
+    ax1.set_ylim(0, 78)
     ax1.set_ylabel("100-Seed OOS Mean Vehicle Delay W_avg (s/veh)")
     ax1.set_title("(a) Mean Intersection Delay OOS across 3 Regimes (L=16s)")
     ax1.legend(loc="upper left", fontsize=7.0, ncol=2, frameon=True)
@@ -536,9 +594,9 @@ def make_fig8_domain_impact(stats_sum):
     ax2.bar(xa + bw2, s_hyb, bw2, label=f"Hybrid {hc:.1f}s", color=C_HYB, alpha=0.88, ec="#0F172A", lw=0.6)
 
     for i, (re, rw, rh) in enumerate(zip(s_ex, s_web, s_hyb)):
-        ax2.text(xa[i] - bw2, re + 1.2, f"{re:.1f}", ha="center", va="bottom", fontsize=6.7, fontweight="bold", color="#991B1B")
-        ax2.text(xa[i], rw + 1.2, f"{rw:.1f}", ha="center", va="bottom", fontsize=6.7, fontweight="bold", color=C_WEB)
-        ax2.text(xa[i] + bw2, rh + 1.2, f"{rh:.1f}", ha="center", va="bottom", fontsize=6.7, fontweight="bold", color="#047857")
+        ax2.text(xa[i] - bw2 - 0.02, re + 1.4, f"{re:.1f}", ha="center", va="bottom", fontsize=6.2, fontweight="bold", color="#991B1B")
+        ax2.text(xa[i], rw + 1.4, f"{rw:.1f}", ha="center", va="bottom", fontsize=6.2, fontweight="bold", color=C_WEB)
+        ax2.text(xa[i] + bw2 + 0.02, rh + 1.4, f"{rh:.1f}", ha="center", va="bottom", fontsize=6.2, fontweight="bold", color="#047857")
 
     ax2.set_xticks(xa)
     ax2.set_xticklabels(arms, fontweight="bold")
@@ -555,13 +613,13 @@ def make_fig8_domain_impact(stats_sum):
 
 
 if __name__ == "__main__":
-    drone, calib, cv_rep, conv, exp_rows, wait_rows, stats_sum, wait_stats, grid_ref, sens, r1_r5 = load_data()
+    drone, calib, cv_rep, conv, exp_rows, wait_rows, stats_sum, wait_stats, grid_ref, sens, regime_map, r1_r5, overfit = load_data()
     make_fig1_framework()
     make_fig2_drone_roi_tracking(cv_rep)
     make_fig3_signal_and_volume(drone)
     make_fig4_calibration(calib)
     make_fig5_convergence(conv, stats_sum)
     make_fig6_boxplots(exp_rows, wait_rows, stats_sum, wait_stats, grid_ref)
-    make_fig7_ablation_and_sensitivity(exp_rows, sens, r1_r5)
+    make_fig7_ablation_and_sensitivity(exp_rows, sens, r1_r5, regime_map, overfit, grid_ref)
     make_fig8_domain_impact(stats_sum)
-    print(f"\n[SUCCESS] Generated all 8 updated English v4 JUTI figures in {OUT_DIR}")
+    print(f"\n[SUCCESS] Generated all 8 updated English v6 JUTI figures in {OUT_DIR}")

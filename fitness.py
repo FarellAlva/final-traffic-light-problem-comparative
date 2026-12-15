@@ -301,8 +301,9 @@ FITNESS_AUDIT_CASES = [
 ]
 
 
-def run_fitness_audit(complexity: str = "medium") -> List[dict]:
-    evaluator = TrafficFitnessEvaluator(complexity=complexity, horizon_sec=275.0, eval_seed=42)
+def run_fitness_audit(complexity: str = "medium", eval_seeds: Optional[List[int]] = None) -> List[dict]:
+    seeds_use = eval_seeds if eval_seeds is not None else [42, 43, 44, 45, 46]
+    evaluator = TrafficFitnessEvaluator(complexity=complexity, horizon_sec=275.0, eval_seeds=seeds_use)
     audit_results = []
     for c in FITNESS_AUDIT_CASES:
         res = evaluator.evaluate(c["x"])
@@ -312,6 +313,7 @@ def run_fitness_audit(complexity: str = "medium") -> List[dict]:
             "x": c["x"],
             "cycle_time": res["cycle_time"],
             "avg_wait_sec": res["avg_wait_sec"],
+            "max_arm_wait_sec": res["max_arm_wait_sec"],
             "avg_queue_veh": res["avg_queue_veh"],
             "penalty": res["penalty"],
             "cost_J": res["objective_cost_J"],
@@ -328,12 +330,12 @@ def run_fitness_audit(complexity: str = "medium") -> List[dict]:
 
 
 if __name__ == "__main__":
-    print("=== RUNNING PRE-OPTIMIZATION FITNESS AUDIT ON REAL DRONE DATA (MEDIUM / PAGI 11:00, T=275s, dt=0.5s) ===")
+    print("=== RUNNING PRE-OPTIMIZATION FITNESS AUDIT ON REAL DRONE DATA (MEDIUM / PAGI 11:00, T=275s, dt=0.5s, R=5 CRN) ===")
     results = run_fitness_audit(complexity="medium")
-    print(f"{'Rank':<5} {'Case ID':<8} {'Name':<40} {'Cycle':<6} {'Wait(s)':<8} {'Queue':<7} {'Pen':<8} {'J(x)':<10} {'Feas':<5} {'Match'}")
-    print("-" * 115)
+    print(f"{'Rank':<5} {'Case ID':<8} {'Name':<38} {'C':<6} {'W_avg':<7} {'W_max':<7} {'Q_avg':<7} {'Pen':<8} {'J_eq':<10} {'Feas':<5} {'Match'}")
+    print("-" * 120)
     for r in results:
         feas_str = "YES" if r["is_feasible"] else "NO"
         match_str = "OK" if r["rank_match"] else f"MISMATCH(Exp:{r['expected_rank']})"
-        print(f"{r['computed_rank']:<5} {r['case_id']:<8} {r['name']:<40} {r['cycle_time']:<6.1f} "
-              f"{r['avg_wait_sec']:<8.2f} {r['avg_queue_veh']:<7.2f} {r['penalty']:<8.1f} {r['cost_J']:<10.4f} {feas_str:<5} {match_str}")
+        print(f"{r['computed_rank']:<5} {r['case_id']:<8} {r['name']:<38} {r['cycle_time']:<6.1f} "
+              f"{r['avg_wait_sec']:<7.2f} {r['max_arm_wait_sec']:<7.2f} {r['avg_queue_veh']:<7.2f} {r['penalty']:<8.1f} {r['cost_J']:<10.4f} {feas_str:<5} {match_str}")

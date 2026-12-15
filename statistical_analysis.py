@@ -279,9 +279,16 @@ def compute_wilcoxon_tests(rows: list, metric_key: str = "oos_mean_J", include_a
         sd_diff = float(np.std(diffs, ddof=1))
         d_z = float(np.mean(diffs) / sd_diff) if sd_diff > 1e-9 else 0.0
         hl_est, hl_ci95, hl_ci90 = _hodges_lehmann_and_ci(diffs)
+        ref_scale = max(1e-6, float(np.mean(a2)))
+        hl_pct = round(100.0 * hl_est / ref_scale, 2)
+        hl_pct_ci95 = [round(100.0 * hl_ci95[0] / ref_scale, 2), round(100.0 * hl_ci95[1] / ref_scale, 2)]
         p_tost_1s = _wilcoxon_tost(diffs, margin=1.0)
         p_tost_15s = _wilcoxon_tost(diffs, margin=1.5)
         p_tost_20s = _wilcoxon_tost(diffs, margin=2.0)
+        m_rel_3 = 0.03 * ref_scale
+        m_rel_5 = 0.05 * ref_scale
+        p_tost_3pct = _wilcoxon_tost(diffs, margin=m_rel_3)
+        p_tost_5pct = _wilcoxon_tost(diffs, margin=m_rel_5)
 
         if np.std(a1) > 1e-9 or np.std(a2) > 1e-9:
             bf_f, bf_p = stats.levene(a1, a2, center="median")
@@ -308,14 +315,22 @@ def compute_wilcoxon_tests(rows: list, metric_key: str = "oos_mean_J", include_a
             "hodges_lehmann_shift": hl_est,
             "hl_ci95": hl_ci95,
             "hl_ci90": hl_ci90,
+            "hl_pct_shift": hl_pct,
+            "hl_pct_ci95": hl_pct_ci95,
+            "margin_3pct_sec": round(m_rel_3, 3),
+            "margin_5pct_sec": round(m_rel_5, 3),
             "wilcoxon_W": round(w_stat, 2),
             "p_value": round(p_val, 6),
             "p_tost_1_0s": p_tost_1s,
             "p_tost_1_5s": p_tost_15s,
             "p_tost_2_0s": p_tost_20s,
+            "p_tost_3pct": p_tost_3pct,
+            "p_tost_5pct": p_tost_5pct,
             "equiv_1_0s": p_tost_1s < 0.05,
             "equiv_1_5s": p_tost_15s < 0.05,
             "equiv_2_0s": p_tost_20s < 0.05,
+            "equiv_3pct": p_tost_3pct < 0.05,
+            "equiv_5pct": p_tost_5pct < 0.05,
             "paired_cohens_dz": round(d_z, 4),
             "brown_forsythe_F": round(bf_f, 3),
             "brown_forsythe_p": round(bf_p, 6),

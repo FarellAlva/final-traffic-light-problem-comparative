@@ -229,9 +229,10 @@ def _run_regime_cell(args):
     de_vals, pso_vals = [], []
     for sd in range(1, 9):
         tr_seeds = [700 + sd * 10 + k for k in range(5)]
-        ev_tr = TrafficFitnessEvaluator(complexity="medium", horizon_sec=275.0, dt=0.5, eval_seeds=tr_seeds, **kw)
-        x_de = DEOptimizer(ev_tr, max_evals=600, seed=sd).optimize()["best_feasible_x"]
-        x_pso = PSOOptimizer(ev_tr, PSOConfig(max_evals=600, seed=sd)).optimize()["best_feasible_x"]
+        ev_tr_de = TrafficFitnessEvaluator(complexity="medium", horizon_sec=275.0, dt=0.5, eval_seeds=tr_seeds, **kw)
+        ev_tr_pso = TrafficFitnessEvaluator(complexity="medium", horizon_sec=275.0, dt=0.5, eval_seeds=tr_seeds, **kw)
+        x_de = DEOptimizer(ev_tr_de, max_evals=600, seed=sd).optimize()["best_feasible_x"]
+        x_pso = PSOOptimizer(ev_tr_pso, PSOConfig(max_evals=600, seed=sd)).optimize()["best_feasible_x"]
         de_vals.append(ev_w.evaluate_out_of_sample(x_de, TEST_SEEDS_50)["oos_mean_J"])
         pso_vals.append(ev_w.evaluate_out_of_sample(x_pso, TEST_SEEDS_50)["oos_mean_J"])
     swarm_best = min(float(np.mean(de_vals)), float(np.mean(pso_vals)))
@@ -284,7 +285,8 @@ def run_regime_map_2d(max_workers: int = 14):
 
 if __name__ == "__main__":
     workers = min(14, os.cpu_count() or 8)
-    if "--sens-only" not in sys.argv:
-        run_coarse_to_fine_grid(max_workers=workers)
-    run_sensitivity_analysis(max_workers=workers)
+    if "--regime-only" not in sys.argv:
+        if "--sens-only" not in sys.argv:
+            run_coarse_to_fine_grid(max_workers=workers)
+        run_sensitivity_analysis(max_workers=workers)
     run_regime_map_2d(max_workers=workers)

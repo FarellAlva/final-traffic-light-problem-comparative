@@ -5,23 +5,23 @@
       "n_blocks": 50,
       "k_methods": 5,
       "mean_ranks": {
-        "Hybrid_PSO_ABC": 2.27,
-        "PSO": 1.86,
-        "ABC": 3.66,
-        "DE": 3.11,
-        "GA": 4.1
+        "Hybrid_PSO_ABC": 2.39,
+        "PSO": 2.16,
+        "ABC": 3.82,
+        "DE": 2.64,
+        "GA": 3.99
       },
       "control_method": "PSO",
-      "friedman_chi2": 71.2286,
-      "friedman_p": 1.249001050162405e-14,
-      "iman_davenport_F": 27.1038,
-      "iman_davenport_p": 0.0,
+      "friedman_chi2": 57.5412,
+      "friedman_p": 9.524995992992976e-12,
+      "iman_davenport_F": 19.7918,
+      "iman_davenport_p": 1.0613732115416497e-13,
       "holm_posthoc": [
         {
           "method_vs_control": "GA",
           "control": "PSO",
-          "rank_diff": 2.24,
-          "z": 7.084,
+          "rank_diff": 1.83,
+          "z": 5.787,
           "p_raw": 0.0,
           "holm_family_m": 4,
           "p_holm": 0.0
@@ -29,8 +29,8 @@
         {
           "method_vs_control": "ABC",
           "control": "PSO",
-          "rank_diff": 1.8,
-          "z": 5.692,
+          "rank_diff": 1.66,
+          "z": 5.249,
           "p_raw": 0.0,
           "holm_family_m": 4,
           "p_holm": 0.0
@@ -38,20 +38,20 @@
         {
           "method_vs_control": "DE",
           "control": "PSO",
-          "rank_diff": 1.25,
-          "z": 3.953,
-          "p_raw": 7.7e-05,
+          "rank_diff": 0.48,
+          "z": 1.518,
+          "p_raw": 0.129041,
           "holm_family_m": 4,
-          "p_holm": 0.000154
+          "p_holm": 0.258083
         },
         {
           "method_vs_control": "Hybrid_PSO_ABC",
           "control": "PSO",
-          "rank_diff": 0.41,
-          "z": 1.297,
-          "p_raw": 0.194792,
+          "rank_diff": 0.23,
+          "z": 0.727,
+          "p_raw": 0.467028,
           "holm_family_m": 4,
-          "p_holm": 0.194792
+          "p_holm": 0.467028
         }
       ]
     },
@@ -60,84 +60,29 @@
       "n_blocks": 50,
       "k_methods": 5,
       "mean_ranks": {
-        "Hybrid_PSO_ABC": 2.45,
-        "PSO": 2.51,
-        "ABC": 3.62,
-        "DE": 2.78,
-        "GA": 3.64
-      },
-      "control_method": "Hybrid_PSO_ABC",
-      "friedman_chi2": 27.9516,
-      "friedman_p": 1.275805561690263e-05,
-      "iman_davenport_F": 7.9607,
-      "iman_davenport_p": 5.754914388478305e-06,
-      "holm_posthoc": [
-        {
-          "method_vs_control": "GA",
-          "control": "Hybrid_PSO_ABC",
-          "rank_diff": 1.19,
-          "z": 3.763,
-          "p_raw": 0.000168,
-          "holm_family_m": 4,
-          "p_holm": 0.000671
-        },
-        {
-          "method_vs_control": "ABC",
-          "control": "Hybrid_PSO_ABC",
-          "rank_diff": 1.17,
-          "z": 3.7,
-          "p_raw": 0.000216,
-          "holm_family_m": 4,
-          "p_holm": 0.000671
-        },
-        {
-          "method_vs_control": "DE",
-          "control": "Hybrid_PSO_ABC",
-          "rank_diff": 0.33,
-          "z": 1.044,
-          "p_raw": 0.296693,
-          "holm_family_m": 4,
-          "p_holm": 0.593386
-        },
-        {
-          "method_vs_control": "PSO",
-          "control": "Hybrid_PSO_ABC",
-          "rank_diff": 0.06,
-          "z": 0.19,
-          "p_raw": 0.849515,
-          "holm_family_m": 4,
-          "p_holm": 0.849515
-        }
-      ]
-    },
-    "hard": {
-      "metric": "oos_mean_J",
-      "n_blocks": 50,
-      "k_methods": 5,
-      "mean_ranks": {
-        "Hybrid_PSO_ABC": 2.76,
-        "PSO": 2.19,
-        "ABC": 2.96,
-        "DE": 3.42,
-        "GA": 3.67
+        "Hybrid_PSO_ABC": 2.52,
+        "PSO": 2.33,
+        "ABC": 3.56,
+        "DE": 2.8,
+        "GA": 3.79
       },
       "control_method": "PSO",
-      "friedman_chi2": 26.9467,
-      "friedman_p": 2.0377959787726948e-05,
-      "iman_davenport_F": 7.63,
-      "iman_davenport_p": 9.842116540315082e-06,
+      "friedman_chi2": 33.2064,
+      "friedman_p": 1.0837044444682927e-06,
+      "iman_davenport_F": 9.7553,
+      "iman_davenport_p": 3.2356213308659676e-07,
       "holm_posthoc": [
         {
           "method_vs_control": "GA",
           "control": "PSO",
-          "rank_diff": 1.48,
-          "z": 4.68,
-          "p_raw": 3e-06,
+          "rank_diff": 1.46,
+          "z": 4.617,
+          "p_raw": 4e-06,
           "holm_family_m": 4,
-          "p_holm": 1.1e-05
+          "p_holm": 1.6e-05
         },
         {
-          "method_vs_control": "DE",
+          "method_vs_control": "ABC",
           "control": "PSO",
           "rank_diff": 1.23,
           "z": 3.89,
@@ -146,22 +91,77 @@
           "p_holm": 0.000301
         },
         {
-          "method_vs_control": "ABC",
+          "method_vs_control": "DE",
           "control": "PSO",
-          "rank_diff": 0.77,
-          "z": 2.435,
-          "p_raw": 0.014894,
+          "rank_diff": 0.47,
+          "z": 1.486,
+          "p_raw": 0.137208,
           "holm_family_m": 4,
-          "p_holm": 0.029787
+          "p_holm": 0.274415
         },
         {
           "method_vs_control": "Hybrid_PSO_ABC",
           "control": "PSO",
-          "rank_diff": 0.57,
-          "z": 1.802,
-          "p_raw": 0.071467,
+          "rank_diff": 0.19,
+          "z": 0.601,
+          "p_raw": 0.547951,
           "holm_family_m": 4,
-          "p_holm": 0.071467
+          "p_holm": 0.547951
+        }
+      ]
+    },
+    "hard": {
+      "metric": "oos_mean_J",
+      "n_blocks": 50,
+      "k_methods": 5,
+      "mean_ranks": {
+        "Hybrid_PSO_ABC": 2.9,
+        "PSO": 2.79,
+        "ABC": 3.1,
+        "DE": 3.1,
+        "GA": 3.11
+      },
+      "control_method": "PSO",
+      "friedman_chi2": 1.7362,
+      "friedman_p": 0.7841403751257949,
+      "iman_davenport_F": 0.4291,
+      "iman_davenport_p": 0.7875275782379869,
+      "holm_posthoc": [
+        {
+          "method_vs_control": "GA",
+          "control": "PSO",
+          "rank_diff": 0.32,
+          "z": 1.012,
+          "p_raw": 0.311572,
+          "holm_family_m": 4,
+          "p_holm": 1.0
+        },
+        {
+          "method_vs_control": "ABC",
+          "control": "PSO",
+          "rank_diff": 0.31,
+          "z": 0.98,
+          "p_raw": 0.326935,
+          "holm_family_m": 4,
+          "p_holm": 1.0
+        },
+        {
+          "method_vs_control": "DE",
+          "control": "PSO",
+          "rank_diff": 0.31,
+          "z": 0.98,
+          "p_raw": 0.326935,
+          "holm_family_m": 4,
+          "p_holm": 1.0
+        },
+        {
+          "method_vs_control": "Hybrid_PSO_ABC",
+          "control": "PSO",
+          "rank_diff": 0.11,
+          "z": 0.348,
+          "p_raw": 0.727952,
+          "holm_family_m": 4,
+          "p_holm": 1.0
         }
       ]
     }
@@ -172,24 +172,24 @@
       "n_blocks": 50,
       "k_methods": 6,
       "mean_ranks": {
-        "Hybrid_PSO_ABC": 2.31,
-        "PSO": 1.88,
-        "ABC": 3.66,
-        "DE": 3.19,
-        "GA": 4.26,
-        "RandomSearch": 5.7
+        "Hybrid_PSO_ABC": 2.43,
+        "PSO": 2.22,
+        "ABC": 3.9,
+        "DE": 2.64,
+        "GA": 4.27,
+        "RandomSearch": 5.54
       },
       "control_method": "PSO",
-      "friedman_chi2": 138.4364,
-      "friedman_p": 3.845789136504686e-28,
-      "iman_davenport_F": 60.8029,
+      "friedman_chi2": 120.949,
+      "friedman_p": 1.9756696568620447e-24,
+      "iman_davenport_F": 45.9237,
       "iman_davenport_p": 0.0,
       "holm_posthoc": [
         {
           "method_vs_control": "RandomSearch",
           "control": "PSO",
-          "rank_diff": 3.82,
-          "z": 10.209,
+          "rank_diff": 3.32,
+          "z": 8.873,
           "p_raw": 0.0,
           "holm_family_m": 5,
           "p_holm": 0.0
@@ -197,8 +197,8 @@
         {
           "method_vs_control": "GA",
           "control": "PSO",
-          "rank_diff": 2.38,
-          "z": 6.361,
+          "rank_diff": 2.05,
+          "z": 5.479,
           "p_raw": 0.0,
           "holm_family_m": 5,
           "p_holm": 0.0
@@ -206,29 +206,29 @@
         {
           "method_vs_control": "ABC",
           "control": "PSO",
-          "rank_diff": 1.78,
-          "z": 4.757,
-          "p_raw": 2e-06,
+          "rank_diff": 1.68,
+          "z": 4.49,
+          "p_raw": 7e-06,
           "holm_family_m": 5,
-          "p_holm": 6e-06
+          "p_holm": 2.1e-05
         },
         {
           "method_vs_control": "DE",
           "control": "PSO",
-          "rank_diff": 1.31,
-          "z": 3.501,
-          "p_raw": 0.000463,
+          "rank_diff": 0.42,
+          "z": 1.122,
+          "p_raw": 0.261651,
           "holm_family_m": 5,
-          "p_holm": 0.000927
+          "p_holm": 0.523302
         },
         {
           "method_vs_control": "Hybrid_PSO_ABC",
           "control": "PSO",
-          "rank_diff": 0.43,
-          "z": 1.149,
-          "p_raw": 0.250464,
+          "rank_diff": 0.21,
+          "z": 0.561,
+          "p_raw": 0.574628,
           "holm_family_m": 5,
-          "p_holm": 0.250464
+          "p_holm": 0.574628
         }
       ]
     },
@@ -237,22 +237,22 @@
       "n_blocks": 50,
       "k_methods": 6,
       "mean_ranks": {
-        "Hybrid_PSO_ABC": 2.49,
-        "PSO": 2.59,
-        "ABC": 3.64,
-        "DE": 2.78,
-        "GA": 3.74,
-        "RandomSearch": 5.76
+        "Hybrid_PSO_ABC": 2.58,
+        "PSO": 2.39,
+        "ABC": 3.62,
+        "DE": 2.82,
+        "GA": 3.93,
+        "RandomSearch": 5.66
       },
-      "control_method": "Hybrid_PSO_ABC",
-      "friedman_chi2": 108.4348,
-      "friedman_p": 8.774281919296198e-22,
-      "iman_davenport_F": 37.5326,
+      "control_method": "PSO",
+      "friedman_chi2": 105.9182,
+      "friedman_p": 2.9831369318382077e-21,
+      "iman_davenport_F": 36.0211,
       "iman_davenport_p": 0.0,
       "holm_posthoc": [
         {
           "method_vs_control": "RandomSearch",
-          "control": "Hybrid_PSO_ABC",
+          "control": "PSO",
           "rank_diff": 3.27,
           "z": 8.739,
           "p_raw": 0.0,
@@ -261,80 +261,15 @@
         },
         {
           "method_vs_control": "GA",
-          "control": "Hybrid_PSO_ABC",
-          "rank_diff": 1.25,
-          "z": 3.341,
-          "p_raw": 0.000835,
+          "control": "PSO",
+          "rank_diff": 1.54,
+          "z": 4.116,
+          "p_raw": 3.9e-05,
           "holm_family_m": 5,
-          "p_holm": 0.003342
+          "p_holm": 0.000154
         },
         {
           "method_vs_control": "ABC",
-          "control": "Hybrid_PSO_ABC",
-          "rank_diff": 1.15,
-          "z": 3.074,
-          "p_raw": 0.002116,
-          "holm_family_m": 5,
-          "p_holm": 0.006347
-        },
-        {
-          "method_vs_control": "DE",
-          "control": "Hybrid_PSO_ABC",
-          "rank_diff": 0.29,
-          "z": 0.775,
-          "p_raw": 0.438306,
-          "holm_family_m": 5,
-          "p_holm": 0.876611
-        },
-        {
-          "method_vs_control": "PSO",
-          "control": "Hybrid_PSO_ABC",
-          "rank_diff": 0.1,
-          "z": 0.267,
-          "p_raw": 0.789268,
-          "holm_family_m": 5,
-          "p_holm": 0.876611
-        }
-      ]
-    },
-    "hard": {
-      "metric": "oos_mean_J",
-      "n_blocks": 50,
-      "k_methods": 6,
-      "mean_ranks": {
-        "Hybrid_PSO_ABC": 2.76,
-        "PSO": 2.19,
-        "ABC": 2.96,
-        "DE": 3.42,
-        "GA": 3.69,
-        "RandomSearch": 5.98
-      },
-      "control_method": "PSO",
-      "friedman_chi2": 125.3324,
-      "friedman_p": 2.326413565423716e-25,
-      "iman_davenport_F": 49.2613,
-      "iman_davenport_p": 0.0,
-      "holm_posthoc": [
-        {
-          "method_vs_control": "RandomSearch",
-          "control": "PSO",
-          "rank_diff": 3.79,
-          "z": 10.129,
-          "p_raw": 0.0,
-          "holm_family_m": 5,
-          "p_holm": 0.0
-        },
-        {
-          "method_vs_control": "GA",
-          "control": "PSO",
-          "rank_diff": 1.5,
-          "z": 4.009,
-          "p_raw": 6.1e-05,
-          "holm_family_m": 5,
-          "p_holm": 0.000244
-        },
-        {
-          "method_vs_control": "DE",
           "control": "PSO",
           "rank_diff": 1.23,
           "z": 3.287,
@@ -343,22 +278,87 @@
           "p_holm": 0.003034
         },
         {
-          "method_vs_control": "ABC",
+          "method_vs_control": "DE",
           "control": "PSO",
-          "rank_diff": 0.77,
-          "z": 2.058,
-          "p_raw": 0.039599,
+          "rank_diff": 0.43,
+          "z": 1.149,
+          "p_raw": 0.250464,
           "holm_family_m": 5,
-          "p_holm": 0.079197
+          "p_holm": 0.500928
         },
         {
           "method_vs_control": "Hybrid_PSO_ABC",
           "control": "PSO",
-          "rank_diff": 0.57,
-          "z": 1.523,
-          "p_raw": 0.127661,
+          "rank_diff": 0.19,
+          "z": 0.508,
+          "p_raw": 0.611596,
           "holm_family_m": 5,
-          "p_holm": 0.127661
+          "p_holm": 0.611596
+        }
+      ]
+    },
+    "hard": {
+      "metric": "oos_mean_J",
+      "n_blocks": 50,
+      "k_methods": 6,
+      "mean_ranks": {
+        "Hybrid_PSO_ABC": 2.94,
+        "PSO": 2.83,
+        "ABC": 3.14,
+        "DE": 3.16,
+        "GA": 3.19,
+        "RandomSearch": 5.74
+      },
+      "control_method": "PSO",
+      "friedman_chi2": 87.7998,
+      "friedman_p": 1.9468564154544055e-17,
+      "iman_davenport_F": 26.5239,
+      "iman_davenport_p": 0.0,
+      "holm_posthoc": [
+        {
+          "method_vs_control": "RandomSearch",
+          "control": "PSO",
+          "rank_diff": 2.91,
+          "z": 7.777,
+          "p_raw": 0.0,
+          "holm_family_m": 5,
+          "p_holm": 0.0
+        },
+        {
+          "method_vs_control": "GA",
+          "control": "PSO",
+          "rank_diff": 0.36,
+          "z": 0.962,
+          "p_raw": 0.335979,
+          "holm_family_m": 5,
+          "p_holm": 1.0
+        },
+        {
+          "method_vs_control": "DE",
+          "control": "PSO",
+          "rank_diff": 0.33,
+          "z": 0.882,
+          "p_raw": 0.377797,
+          "holm_family_m": 5,
+          "p_holm": 1.0
+        },
+        {
+          "method_vs_control": "ABC",
+          "control": "PSO",
+          "rank_diff": 0.31,
+          "z": 0.829,
+          "p_raw": 0.407382,
+          "holm_family_m": 5,
+          "p_holm": 1.0
+        },
+        {
+          "method_vs_control": "Hybrid_PSO_ABC",
+          "control": "PSO",
+          "rank_diff": 0.11,
+          "z": 0.294,
+          "p_raw": 0.768768,
+          "holm_family_m": 5,
+          "p_holm": 1.0
         }
       ]
     }

@@ -1,14 +1,14 @@
 """
 generate_juti_paper.py
-Generates the publication-ready JUTI (Jurnal Ilmiah Teknologi Informasi, ITS) journal manuscript
+Generates the publication-ready JUTI (Jurnal Ilmiah Teknologi Informasi, ITS) journal manuscript (v5)
 in English, cloned from the official JUTI template with:
   - Exact JUTI A4 layout, headers/footers, JUTI banner logo, clickable green ORCID badges
   - Three authors: Farell Alvaro Theriono (*), Mickhael Niklas, Handri Santoso (Universitas Pradita)
   - 100% Native Mendeley Word XML inline citations (ADDIN CSL_CITATION {...})
   - 100% Native Mendeley Word XML bibliography block (ADDIN Mendeley Bibliography CSL_BIBLIOGRAPHY)
   - Preserved docProps/custom.xml Mendeley document metadata (IEEE style)
-  - 33 CrossRef-verified peer-reviewed DOI references cited in strict order [1]..[33]
-  - 8 English 300-DPI figures, 11 JUTI booktabs tables, 12 native OMML equations, Algorithm 1
+  - 39 verified references (37 CrossRef/DataCite DOIs + 2 primary manuals MKJI 1997 & Webster 1958) in order [1]..[39]
+  - 8 English 300-DPI figures, 12 JUTI booktabs tables, 12 native OMML equations, Algorithm 1
 """
 
 import copy
@@ -25,9 +25,9 @@ from PIL import Image
 
 BASE = Path(r"d:\biocomputing-7\final-traffic-light-problem-comparative")
 SAMPLE_DOCX = BASE / "contoh_jurnal" / "JUTI_Theriono_SLM_University_Information_Assistants.docx"
-REFS_JSON = BASE / "paper_juti" / "verified_references_38.json"
+REFS_JSON = BASE / "paper_juti" / "verified_references_39.json"
 FIG_DIR = BASE / "paper_juti" / "figures"
-OUT_DOCX = BASE / "paper_juti" / "JUTI_Theriono_Hybrid_PSO_ABC_Drone_Traffic_Light_v4.docx"
+OUT_DOCX = BASE / "paper_juti" / "JUTI_Theriono_Hybrid_PSO_ABC_Drone_Traffic_Light_v6.docx"
 
 W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 M_NS = "http://schemas.openxmlformats.org/officeDocument/2006/math"
@@ -35,37 +35,44 @@ XML_NS = "http://www.w3.org/XML/1998/namespace"
 R_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 
 PAPER_TITLE = (
-    "Drone-calibrated point-queue simulator and unconfounded metaheuristic vs. "
-    "Webster optimization for heterogeneous urban traffic signal control"
+    "Comparative evaluation of hybrid PSO\u2013ABC, metaheuristics, and Webster "
+    "signal optimization via drone-calibrated simulation"
 )
 
 KEYWORDS = [
     "Artificial Bee Colony",
-    "Differential Evolution",
+    "Comparative Optimization",
+    "Equivalence Testing",
     "Mixed Traffic",
     "Particle Swarm Optimization",
     "Traffic Signal Control",
     "UAV Monitoring",
+    "Webster Timing",
 ]
 
 ABSTRACT_TEXT = (
-    "Isolated pretimed traffic signals in Southeast Asian cities frequently accumulate severe delays "
-    "under directional demand asymmetry and high motorcycle densities. However, many swarm-based "
-    "signal control studies rely on synthetic demands, alter parameters asymmetrically inside hybrids, "
-    "omit physical lost times, or test only in-sample seeds against incompatible objectives. We build "
-    "a verified 4K nadir unmanned aerial vehicle (UAV) extraction pipeline across Morning (3,812 veh/h) "
-    "and Midday (3,220 veh/h) sessions (106,321 detections) audited across development frames, disjoint "
-    "unseen frames (four-wheeler F1 = 0.981), and 60 moving stop-line crossings (95.0% recall). "
-    "Parameterizing per-arm Indonesian Highway Capacity Manual (MKJI 1997) saturation flows exclusively "
-    "from Morning discharges (F_calib = 0.613, physical lost time L = 16.0 s/cycle) achieves 14.60% "
-    "blind Midday saturation-flow MAPE and 7.92% blind WEST delayed-queue accuracy while diagnosing "
-    "coordinated EAST green-wave platooning. Across 3,470 unified R = 5 common-random-number "
-    "optimization runs evaluated blindly over 100 unseen test seeds, Wilcoxon Two One-Sided Tests "
-    "(TOST, +/-1.0 s) establish that unconfounded Hybrid PSO-ABC delivers zero out-of-sample gain over "
-    "canonical PSO or DE (p_TOST <= 0.0001). While analytical Webster timing matches or outperforms "
-    "metaheuristics under moderate daytime flows (p_Holm < 0.0001 on Medium mean delay), swarm "
-    "optimization cuts deployed field delay by up to 43.0% and statistically outperforms clamped "
-    "Webster under cycle-constrained high load."
+    "Fixed-time traffic controllers on motorcycle-dense Southeast Asian arterials experience substantial "
+    "delays under directional asymmetry, yet many metaheuristic signal benchmarks rely on synthetic flows, "
+    "alter operator parameters asymmetrically inside hybrid variants, omit physical lost times, or confuse "
+    "small in-sample margins with practical improvement. We build a 4K nadir unmanned aerial vehicle (UAV) "
+    "extraction pipeline across Morning (3,812 veh/h) and Midday (3,220 veh/h) recordings (106,321 "
+    "detections) audited on development frames, disjoint unseen frames (four-wheeler F1 = 0.981), and 60 "
+    "moving crossings (95.0% recall). Calibrating per-approach Indonesian Highway Capacity Manual (MKJI 1997) "
+    "saturation flows exclusively on Morning sustained waves yields 8.69% blind Midday saturation error "
+    "(1.79% on the dominant eastbound arterial; robust across 1.5\u20132.5 s headway thresholds) and 34.43% "
+    "matched-FOV delayed-queue error (eastbound +52.8%, westbound +16.0%), alongside independent main-lane "
+    "trajectory delay validation with ByteTrack canopy attrition explicitly quantified. Evaluating 50 paired "
+    "common-random-number (CRN) runs over 100 unseen test seeds under relative equivalence margins (\u00b13% "
+    "and \u00b15%) derived from local simulator green-time sensitivity, two one-sided tests show that "
+    "unconfounded Hybrid PSO\u2013ABC with active bee and scout operators is equivalent to canonical PSO and "
+    "Differential Evolution within \u00b13% across all regimes (p \u2264 0.0011). At equal 3,000-call compute "
+    "budgets, R = 5 CRN paired with Top-10 validation re-ranking suppresses stochastic overfitting and narrows "
+    "median PSO equity-delay cost within 0.13 s of a leakage-free 4-D reference grid, cutting simulated field "
+    "equity-delay cost by 17.9%\u201323.7%. Under high cycle-constrained load (cycle \u2264 120 s), "
+    "metaheuristics and clamped Webster occupy distinct non-dominated points on the delay\u2013equity Pareto "
+    "frontier rather than unilateral dominance: equity-penalized PSO lowers worst-arm wait by 6.91 s at "
+    "+0.80 s higher mean delay, whereas delay-only ABC lowers mean delay by 1.43 s (24.56 vs. 25.99 s) while "
+    "raising worst-arm wait by 2.47 s."
 )
 
 
@@ -313,11 +320,11 @@ def make_text_run(text, bold=False, italic=False, sz_halfpt=None, font_name=None
     return r
 
 
-def append_rich_text(p_el, text, cite_engine, sz_halfpt=None):
+def append_rich_text(p_el, text, cite_engine, sz_halfpt=None, bold=False, italic=False):
     pos = 0
     for m in TOKEN_RE.finditer(text):
         if m.start() > pos:
-            p_el.append(make_text_run(text[pos:m.start()], sz_halfpt=sz_halfpt))
+            p_el.append(make_text_run(text[pos:m.start()], bold=bold, italic=italic, sz_halfpt=sz_halfpt))
         tok = m.group(0)
         if tok.startswith("[[cite:"):
             raw_nums = tok[7:-2]
@@ -325,16 +332,16 @@ def append_rich_text(p_el, text, cite_engine, sz_halfpt=None):
             for run in cite_engine.build_csl_runs(nums):
                 p_el.append(run)
         elif tok.startswith("**"):
-            p_el.append(make_text_run(tok[2:-2], bold=True, sz_halfpt=sz_halfpt))
+            append_rich_text(p_el, tok[2:-2], cite_engine, sz_halfpt=sz_halfpt, bold=True, italic=italic)
         elif tok.startswith("*"):
-            p_el.append(make_text_run(tok[1:-1], italic=True, sz_halfpt=sz_halfpt))
+            append_rich_text(p_el, tok[1:-1], cite_engine, sz_halfpt=sz_halfpt, bold=bold, italic=True)
         elif tok.startswith("__"):
-            p_el.append(make_text_run(tok[2:-2], sub=True, sz_halfpt=sz_halfpt))
+            p_el.append(make_text_run(tok[2:-2], bold=bold, italic=italic, sub=True, sz_halfpt=sz_halfpt))
         elif tok.startswith("^^"):
-            p_el.append(make_text_run(tok[2:-2], sup=True, sz_halfpt=sz_halfpt))
+            p_el.append(make_text_run(tok[2:-2], bold=bold, italic=italic, sup=True, sz_halfpt=sz_halfpt))
         pos = m.end()
     if pos < len(text):
-        p_el.append(make_text_run(text[pos:], sz_halfpt=sz_halfpt))
+        p_el.append(make_text_run(text[pos:], bold=bold, italic=italic, sz_halfpt=sz_halfpt))
 
 
 def add_h1(doc, title_text):
@@ -640,7 +647,7 @@ def add_juti_table(doc, table_num, caption_text, headers, rows, col_widths_dxa, 
 
         p = w_el("p")
         pp = w_el("pPr")
-        if not is_last:
+        if is_header or (len(rows) <= 12 and not is_last):
             pp.append(w_el("keepNext"))
         pp.append(w_el("spacing", after="0", line="240", lineRule="auto"))
         if align != "left":
@@ -972,19 +979,18 @@ def populate_manuscript(doc, ce):
     ), ce)
 
     add_body_p(doc, (
-        "Scrutinizing existing swarm TSC, hybrid metaheuristic, and UAV-calibration literature exposes three "
-        "methodological weaknesses that limit scientific reliability. First, prior swarm TSC studies "
-        "[[cite:21,22,23,24]] frequently benchmark against static municipal schedules or uncalibrated microsimulations "
-        "without testing analytical Webster/MKJI timing under a matched evaluation objective [[cite:3,4,7,8]], "
-        "rely on single in-sample noise realizations, or sum average delay and queue length despite near-unit "
-        "collinearity. Second, PSO\u2013ABC hybridization designs reported outside signal control\u2014including "
-        "tour-route optimization [[cite:25]], feature selection [[cite:26]], and task scheduling [[cite:27]]\u2014often "
-        "use altered swarm inertia relative to standalone PSO [[cite:15]] or omit explicit operator ablations, "
-        "rendering hybrid superiority claims ambiguous on low-dimensional pretimed TSC. Third, UAV traffic "
-        "workflows combining oriented bounding boxes [[cite:28,29,30]] and ByteTrack trajectory association "
-        "[[cite:31,32]] seldom verify out-of-sample frame accuracy, stop-line crossing recall under tree canopy, "
-        "and blind cross-session MKJI simulator validation [[cite:33,34]] while excluding free-flow moving "
-        "occupancy under Little's Law [[cite:35]]."
+        "Scrutinizing swarm TSC, hybrid metaheuristic, and UAV-calibration literature highlights three "
+        "recurrent methodological caveats across empirical signal optimization studies. First, several prior "
+        "swarm TSC benchmarks [[cite:21,22,23,24]] evaluate against static municipal plans or synthetic "
+        "demands without comparing analytical Webster/MKJI timing under its matched objective [[cite:3,4,7,8]], "
+        "optimize over a single noise realization, or combine delay and queue linearly despite near-unit "
+        "Little's Law proportionality. Second, PSO\u2013ABC hybrid variants studied in routing [[cite:25]], "
+        "feature selection [[cite:26]], and task scheduling [[cite:27]] often change swarm inertia weights relative to "
+        "standalone PSO [[cite:15]] or leave scout abandonment inactive, leaving open whether hybridization adds "
+        "value on smooth 4-D green-split optimization [[cite:20]]. Third, aerial pipelines pairing Ultralytics "
+        "YOLO11 OBB [[cite:28,29,30,31]] with ByteTrack trajectory association [[cite:32,33]] rarely verify "
+        "out-of-sample frame accuracy, quantify tree-canopy track attrition, or test cross-session MKJI calibration "
+        "with cyclostationary arterial arrivals [[cite:34,35]]."
     ), ce)
 
     add_body_p(doc, "To resolve these gaps with full empirical transparency, this work makes four contributions:", ce, after="40")
@@ -992,32 +998,31 @@ def populate_manuscript(doc, ce):
     add_numbered_item(doc, "1.", (
         "We develop and audit a 4K nadir UAV extraction pipeline combining ORB+RANSAC homography alignment, "
         "YOLO11m-OBB four-wheeler detection with 18 px spatial deduplication, background-residual motorcycle "
-        "extraction, and Dual-Line input\u2013output (I/O) conservation, validated across three independent "
-        "ground-truth tiers: 12 development frames (427 vehicles), 12 disjoint unseen out-of-sample frames "
-        "(424 vehicles), and 60 moving stop-line crossings across all four arms, plus ByteTrack continuity checks."
+        "extraction, and Dual-Line input\u2013output (I/O) conservation, validated across three ground-truth "
+        "tiers: 12 development frames (427 vehicles), 12 disjoint unseen frames (424 vehicles), and 60 moving "
+        "stop-line crossings with 95% Wilson confidence intervals, plus explicit ByteTrack survivorship auditing."
     ), ce)
     add_numbered_item(doc, "2.", (
-        "We build and blindly validate a per-arm MKJI 1997 discrete-time point-queue simulator featuring "
-        "empirically bounded physical lost time (L = 16.0 s/cycle from 3.0 s yellow, 1.0 s all-red, "
-        "1.0 s measured start-up loss, and 1.0 s end-gain), measured left-turn-on-red (LTOR) bypass ratios, "
-        "Morning-only scalar capacity fitting (F__calib__ = 0.613), consistent validation strictly against "
-        "standing delayed queues Q\u0302__delayed__ and paired approach trajectory delays W__paired__, and "
-        "quantitative platoon-ratio diagnosis explaining green-wave departure on coordinated arterials."
+        "We construct and blindly validate a per-arm MKJI 1997 discrete-time point-queue simulator featuring "
+        "empirically bounded physical lost time (L = 16.0 s/cycle), full dedicated slip-lane LTOR removal "
+        "(EAST 25.4%, NORTH 77.0% aligned to effective width We), Morning-fitted saturation scaling "
+        "(F__calib__ = 0.5800), and a 10-decile Morning-fitted cyclostationary upstream platoon clock evaluated "
+        "blindly on unseen Midday traffic."
     ), ce)
     add_numbered_item(doc, "3.", (
-        "We formulate a fair, unconfounded dual-objective comparison covering both Equity-Penalized Delay "
-        "(J__eq__ = W__avg__ + 0.50\u00b7max__d__ W__d__ + P, in pure seconds) and Webster-aligned Mean Delay "
-        "(W__avg__ alone) across a unified 275 s (\u0394t = 0.5 s) Common Random Numbers (CRN) simulator with "
-        "R = 5 replications per evaluation, matched Clerc\u2013Kennedy coefficients across PSO and Hybrid "
-        "PSO\u2013ABC, explicit Phase-2/Phase-3 and R = 1 vs. R = 5 ablations, and a leakage-free validation-to-test "
-        "4-D grid (25,412 evaluations)."
+        "We conduct a unified, unconfounded dual-objective benchmark covering Equity-Penalized Delay "
+        "(J__eq__ = W__avg__ + 0.50\u00b7max__d__ W__d__ + P) and Webster-aligned Mean Delay (W__avg__) at "
+        "matched T = 275.0 s (\u0394t = 0.5 s), R = 5 CRN replications, identical Clerc\u2013Kennedy coefficients, "
+        "active Phase-2/Phase-3 ablations (stagnation threshold 4), equal-compute (3,000 calls/run) overfit "
+        "tests (R = 1, R = 5, R = 5 + Top-10 validation re-ranking, and R = 15), proportional-shedding and "
+        "unclamped Webster references, and a 25,250-evaluation leakage-free validation-to-test 4-D grid."
     ), ce)
     add_numbered_item(doc, "4.", (
-        "We execute 3,470 stochastic optimization runs evaluated across 100 unseen out-of-sample test seeds "
-        "(1,100 J__eq__ runs, 750 W__avg__ runs, 180 R = 1 overfitting runs, and 1,440 runs across 36 "
-        "sensitivity sweeps) analyzed with k = 5 Friedman, Iman\u2013Davenport, Holm-corrected Wilcoxon, and "
-        "Wilcoxon Two One-Sided Tests (TOST), rigorously establishing both exact PSO\u2013Hybrid equivalence and "
-        "the physical cycle-constraint boundaries where swarm optimization supersedes classical Webster timing."
+        "We execute six separately accounted experimental suites (1,100 primary J__eq__ runs, 750 W__avg__ runs, "
+        "180 compute-matched R = 1 runs, 900 equal-compute re-ranking and R = 15 runs, 1,600 sensitivity runs "
+        "across 40 parameter cells, and 1,120 dual J__eq__/W__avg__ 2-D regime-map runs with 95% confidence "
+        "intervals), deriving relative equivalence margins (\u00b13% and \u00b15%) from local simulator "
+        "|\u2202J/\u2202g| sensitivity and mapping delay\u2013equity Pareto trade-offs against analytical Webster."
     ), ce)
 
     add_body_p(doc, (
@@ -1051,10 +1056,11 @@ def populate_manuscript(doc, ce):
         "inside microscopic simulation, outperforming conventional municipal timings. Celtek et al. [[cite:22]] "
         "explored social-learning swarm controllers, Fu et al. [[cite:23]] applied ant-inspired labor division "
         "to reduce simulated urban delays, and Luki\u0107 et al. [[cite:24]] integrated hybrid swarm search with "
-        "multi-criteria evaluation for urban signal plans. Nevertheless, many swarm TSC studies optimize against "
-        "a single stochastic seed without out-of-sample testing, blend delay and queue metrics linearly despite "
-        "Little's Law proportionality [[cite:35]], or omit direct comparisons against constrained analytical "
-        "Webster timing under its native mean-delay criterion."
+        "multi-criteria evaluation for urban signal plans. Because fixed-time splits depend smoothly on critical "
+        "flow ratios while stochastic queueing injects seed noise, testing metaheuristics both without and with "
+        "active scout resets clarifies true hybridization value; many prior swarm TSC benchmarks [[cite:21,22,23,24]] "
+        "also blend delay and queue linearly despite Little's Law proportionality or omit comparisons against "
+        "constrained analytical Webster timing under its native mean-delay criterion."
     ), ce)
 
     add_h2(doc, "2.2. Hybrid PSO\u2013ABC and unconfounded evolutionary benchmarking")
@@ -1077,25 +1083,25 @@ def populate_manuscript(doc, ce):
         "Nadir aerial traffic campaigns pioneered by pNEUMA [[cite:10]] and extended with automated trajectory "
         "anomaly screening and multimodal urban analytics [[cite:11,12]] capture wide intersection geometry "
         "without roadside occlusion. Because rotated top-down vehicles poorly align with axis-aligned boxes, "
-        "oriented bounding box (OBB) formulations standardized in DOTA [[cite:28]] and recent YOLO11 aerial "
-        "vehicle benchmarks [[cite:29,30]] markedly improve rotated car and heavy-vehicle localization. "
-        "Multi-object trackers such as ByteTrack [[cite:31]] and dual detection\u2013tracking pipelines "
-        "[[cite:32]] convert detections into intersection trajectories, yet downstream simulation accuracy "
+        "oriented bounding box (OBB) formulations standardized in DOTA [[cite:29]] and Ultralytics YOLO11 aerial "
+        "vehicle implementations [[cite:28,30,31]] improve localized car and heavy-vehicle orientation. "
+        "Multi-object trackers such as ByteTrack [[cite:32]] and dual detection\u2013tracking pipelines "
+        "[[cite:33]] convert detections into intersection trajectories, yet downstream simulation accuracy "
         "hinges critically on quantifying frame-level precision\u2013recall, moving crossing recall across tree "
-        "shadows, and resulting PCU sensitivity."
+        "shadows, trajectory ID attrition, and resulting PCU sensitivity."
     ), ce)
 
     add_h2(doc, "2.4. Heterogeneous capacity calibration and queuing consistency")
     add_body_p(doc, (
         "Empirical Indonesian intersection surveys [[cite:5,6]] confirm that commercial side friction, narrow "
         "effective widths, and heavy motorcycle shares significantly alter base saturation flows relative to "
-        "standardized Western defaults [[cite:3]]. Calibration studies in SUMO [[cite:13,33]] and non-lane mixed "
-        "queuing analyses [[cite:34]] further show that realistic intergreen clearance, start-up lost times, and "
+        "standardized Western defaults [[cite:3]]. Calibration studies in SUMO [[cite:13,34]] and non-lane mixed "
+        "queuing analyses [[cite:35]] further show that realistic intergreen clearance, start-up lost times, and "
         "left-turn bypass flows govern cycle stability. Crucially, when validating a point-queue simulator against "
         "long-segment UAV counts N__in__(t) \u2212 N__out__(t), researchers must strip free-flow moving "
-        "occupancy before comparing against point-queue length [[cite:35]], independently verify paired "
-        "trajectory delays rather than relying solely on Q/\u03bb identities, and calibrate capacity exclusively "
-        "on one recording session before blind cross-session testing."
+        "occupancy before comparing against point-queue length [[cite:36]], diagnose ID-loss attrition when paired "
+        "travel times diverge from segment conservation, and calibrate parameters exclusively on one session "
+        "before blind cross-session testing."
     ), ce)
 
     # ==========================================================================
@@ -1105,26 +1111,29 @@ def populate_manuscript(doc, ce):
 
     add_h2(doc, "3.1. End-to-End Research Framework and Experimental Environment")
     add_body_p(doc, (
-        "Fig. 1 presents the six-stage methodology connecting 4K nadir UAV recordings to statistically "
+        "Fig. 1 presents the seven-stage methodology connecting 4K nadir UAV recordings to statistically "
         "verified signal timing optimization. Stage 1 captures daytime UAV hover footage and eliminates wind "
         "drift via ORB+RANSAC homography registration. Stage 2 extracts four-wheelers via YOLO11m-OBB with "
         "post-track 18 px NMS deduplication and motorcycles via temporal background residuals, audited across "
-        "development frames (427 GT), unseen OOS frames (424 GT), moving stop-line crossings (60 GT), and "
-        "ByteTrack trajectory gaps. Stage 3 performs Dual-Line I/O moving decomposition, fits a single "
-        "Morning-only MKJI capacity scalar (F__calib__ = 0.613), and executes blind Morning-to-Midday and "
-        "reverse cross-session tests. Stage 4 runs 3,470 unified CRN optimization tasks (T = 275.0 s, "
-        "\u0394t = 0.5 s, R = 5 CRN per eval) across both primary equity-delay J__eq__ (1,100 runs) and "
-        "Webster-aligned mean delay W__avg__ (750 runs), supported by 180 R = 1 ablation runs, 1,440 "
-        "sensitivity runs, and a 25,412-evaluation leakage-free validation-to-test 4-D grid. Stage 5 evaluates "
-        "every solution blindly over 100 unseen test seeds via k = 5 Friedman, Holm-Wilcoxon, and Wilcoxon "
-        "TOST equivalence testing. Table 1 lists hardware and software specifications."
+        "development frames (427 GT), unseen OOS frames (424 GT), moving stop-line crossings (60 GT with 95% "
+        "Wilson CIs), and ByteTrack survivorship bias. Stage 3 performs Dual-Line I/O moving decomposition, fits a "
+        "Morning-only MKJI capacity scalar (F__calib__ = 0.5800, audited across 1.5\u20132.5 s saturation gaps) "
+        "plus a Morning 10-decile cyclostationary arterial feeder, and executes blind Morning-to-Midday "
+        "cross-session tests with matched 44 m/38 m FOV truncation and independent main-lane delay intervals. "
+        "Stages 4\u20136 run 1,100 primary J__eq__ runs (900 core + 200 active ablations), 750 W__avg__ runs, "
+        "180 compute-matched R = 1 runs, 900 equal-compute re-ranking and R = 15 runs, 1,600 sensitivity sweeps "
+        "(40 cells incl. uniform vs. cyclostationary arrival invariance), 1,120 dual J__eq__/W__avg__ 2-D "
+        "regime-map runs, and a 25,250-evaluation leakage-free validation-to-test 4-D grid. Stage 7 evaluates "
+        "every solution blindly over 100 unseen test seeds via k = 5 Friedman, Holm-Wilcoxon, and multi-margin "
+        "Wilcoxon TOST (\u00b13% and \u00b15% relative margins grounded in local |\u2202J/\u2202g|, plus \u00b11.0, "
+        "\u00b11.5, and \u00b12.0 s). Table 1 lists hardware and software specifications."
     ), ce)
 
     add_juti_figure(
         doc, 1, FIG_DIR / "fig1_research_framework.png",
-        "End-to-end research pipeline connecting 4K nadir UAV visual validation, blind cross-session MKJI "
-        "point-queue calibration (L = 16.0 s), dual-objective R = 5 CRN optimization, 100-seed out-of-sample "
-        "TOST statistical analysis, leakage-free reference grid, and 36-cell sensitivity analysis.",
+        "End-to-end research pipeline connecting 4K nadir UAV visual validation, blind cyclostationary MKJI "
+        "point-queue calibration (F_calib = 0.5800, L = 16.0 s, matched FOV truncation), dual-objective R = 5 CRN "
+        "and elite re-ranking optimization, multi-margin TOST (+/-3%/+/-5%), paired grid checks, and dual 2-D regime maps.",
         width_in=6.60
     )
 
@@ -1133,10 +1142,10 @@ def populate_manuscript(doc, ce):
         "Experimental hardware and software environment.",
         ["Component", "Specification"],
         [
-            ["CPU / Parallelization", "Intel Core i5-12500H (12 cores / 16 threads, ProcessPoolExecutor 12 workers)"],
+            ["CPU / Parallelization", "Intel Core i5-12500H (12 cores / 16 threads, ProcessPoolExecutor 14 workers)"],
             ["GPU Acceleration", "NVIDIA GeForce RTX 3050 Mobile (4 GB GDDR6 VRAM, CUDA YOLO11m-OBB inference)"],
             ["Memory / OS", "16 GB DDR4-3200 MHz RAM / Windows 11 64-bit"],
-            ["Vision & Tracking", "Python 3.12, Ultralytics YOLO11m-OBB (DOTAv1, imgsz = 1280), OpenCV 4.10, ByteTrack"],
+            ["Vision & Tracking", "Python 3.12, Ultralytics YOLO11m-OBB [28] (DOTAv1, imgsz = 1280), OpenCV 4.10, ByteTrack [32]"],
             ["Sim / Optimizers / Stats", "Pure Python 3.12 point-queue & metaheuristic kernels; NumPy/SciPy statistical suite"],
         ],
         [2400, 7200],
@@ -1152,9 +1161,9 @@ def populate_manuscript(doc, ce):
         "1920 \u00d7 1080 px, calibrated GSD = 13.85 px/m from median 60.9 px sedan length). ORB+RANSAC "
         "registration achieved 95.5% alignment inliers, correcting wind drift up to 35.1 px (Morning) and "
         "53.6 px (Midday). Because standard axis-aligned COCO detectors failed on rotated top-down bikes, we "
-        "paired DOTAv1-pretrained YOLO11m-OBB [[cite:28,29,30]] for four-wheelers with an object-masked temporal "
-        "median background-residual contour detector (120\u20131,150 px\u00b2, aspect ratio \u2264 3.5) for "
-        "motorcycles, linked via dual ByteTrack [[cite:31,32]] across calibrated ROI gates (Fig. 2)."
+        "paired Ultralytics DOTAv1-pretrained YOLO11m-OBB [[cite:28,29,30,31]] for four-wheelers with an object-masked "
+        "temporal median background-residual contour detector (120\u20131,150 px\u00b2, aspect ratio \u2264 3.5) for "
+        "motorcycles, linked via dual ByteTrack [[cite:32,33]] across calibrated ROI gates (Fig. 2)."
     ), ce)
 
     add_juti_figure(
@@ -1183,42 +1192,43 @@ def populate_manuscript(doc, ce):
         "snapshots, we manually verified 60 live moving vehicles crossing the stop line across all four legs "
         "(Cycle 2 full waves on WEST 157.6\u2013181.0 s, NORTH 185.2\u2013206.9 s, and SOUTH 215.2\u2013227.7 s, "
         "plus a peak EAST RHK discharge flush 114.1\u2013125.6 s). When longitudinal movement separates queued "
-        "riders, moving recall rose to 96.4% for four-wheelers (27/28) and 93.8% for motorcycles (30/32; pooled "
-        "57/60 = 95.0% recall, 100.0% precision). Across full session CSVs, ByteTrack gap interpolation occurred "
-        "on only 1.08% (547/50,462 steps across 700 clean Morning tracks) and 1.55% (744/48,153 steps across "
-        "634 clean Midday tracks). Propagating these verified detection biases shifts average PCU/vehicle "
-        "(0.6316 baseline) by only \u22122.07% under moving crossing recall (0.6186) and at most \u22125.74% "
-        "(0.5954) under extreme static RHK recall."
+        "riders, moving recall reaches 96.4% for four-wheelers (27/28, 95% Wilson CI [82.3%, 99.4%]) and 93.8% "
+        "for motorcycles (30/32, 95% Wilson CI [79.9%, 98.3%]; pooled 57/60 = 95.0%, 95% Wilson CI [86.3%, "
+        "98.3%], 100.0% precision). Across full session CSVs, ByteTrack gap interpolation occurred on only 1.08% "
+        "(547/50,462 steps across 700 clean Morning tracks) and 1.55% (744/48,153 steps across 634 clean Midday "
+        "tracks). Propagating these verified detection biases shifts average PCU/vehicle (0.6316 baseline) by "
+        "only \u22122.07% under moving crossing recall (0.6186) and at most \u22125.74% (0.5954) under static RHK recall."
     ), ce)
 
     add_juti_table(
         doc, 2,
-        "Three-tier computer vision audit: Dev-12 threshold calibration, Unseen-12 OOS frames, and 4-arm moving Line-B crossings.",
-        ["Audit Tier & Vehicle Class", "GT", "Det", "TP", "FP", "FN", "Precision", "Recall", "F1-Score", "MAE / Bias or Notes"],
+        "Three-tier computer vision audit: Dev-12 threshold calibration, Unseen-12 OOS frames, and 4-arm moving crossings (with 95% Wilson CIs).",
+        ["Audit Tier & Vehicle Class", "GT", "Det", "TP", "FP", "FN", "Precision", "Recall", "F1-Score", "MAE / Bias / 95% CI"],
         [
-            ["Dev-12: 4-Wheeler (Raw / Post-18 px NMS)", "247", "231*", "229", "2*", "18", "**0.991**", "0.927", "**0.958**", "1.33 / \u22126.5% (NMS tuned)"],
+            ["Dev-12: 4-Wheeler (Post-18 px NMS)", "247", "231", "229", "2", "18", "**0.991**", "0.927", "**0.958**", "1.33 / \u22126.5% (NMS tuned)"],
             ["Dev-12: Motorcycle / All Post-NMS", "180 / 427", "147 / 378", "135 / 364", "12 / 14", "45 / 63", "0.918 / 0.963", "0.750 / 0.853", "0.826 / 0.904", "4.08 / \u221211.5% (pooled)"],
             ["**Unseen-12 (OOS): 4W Raw \u2192 Post-NMS**", "**247**", "245 \u2192 **238**", "238", "7 \u2192 **0**", "9", "0.971 \u2192 **1.000**", "**0.964**", "0.968 \u2192 **0.981**", "0.75 / \u22123.6% (7/7 FP pruned)"],
             ["Unseen-12 (OOS): Moto / All Post-NMS", "177 / **424**", "148 / 386", "144 / 382", "4 / 4", "33 / 42", "0.973 / **0.990**", "0.814 / **0.901**", "0.886 / **0.943**", "3.17 / \u22129.0% (OOS frames)"],
-            ["**Moving Crossings (WEST/NORTH/SOUTH/EAST)**", "**60**", "**57**", "**57**", "**0**", "**3**", "**1.000**", "**0.950**", "**0.974**", "4W 27/28 (96.4%), MC 30/32 (93.8%)"],
+            ["**Moving Crossings (4 Arms, 95% CI)**", "**60**", "**57**", "**57**", "**0**", "**3**", "**1.000**", "**0.950**", "**0.974**", "**95% CI [86.3%, 98.3%]** (4W 96.4%, MC 93.8%)"],
             ["CSV Track Gap & PCU Shift Audit", "700 / 634 trk", "\u2014", "\u2014", "\u2014", "\u2014", "\u2014", "\u2014", "Gap: 1.08% / 1.55%", "PCU \u0394: \u22122.07% mov / \u22125.74% stat"],
         ],
-        [2480, 720, 620, 520, 520, 520, 880, 760, 1020, 1560],
+        [2420, 720, 620, 520, 520, 520, 860, 720, 1000, 1700],
         ["left", "center", "center", "center", "center", "center", "center", "center", "center", "left"]
     )
 
-    add_h2(doc, "3.3. Per-Arm MKJI 1997 Simulator Physics, Lost Time, and Blind Cross-Session Validation")
+    add_h2(doc, "3.3. Cyclostationary MKJI 1997 Simulator Physics, LTOR Coherency, and Survivorship Audit")
     add_body_p(doc, (
         "Because overhanging street foliage obscures the mid-block WEST approach while stop-line Line B remains "
         "completely unoccluded on all four approaches (Fig. 2a), Dual-Line I/O conservation N__in__(t) \u2212 "
         "N__out__(t) tracks segment vehicle count on the long-FOV EAST (43.96 m) and WEST (38.22 m) arterials. "
         "To eliminate two inconsistencies in point-queue validation, we decompose raw segment occupancy Q\u0304__IO__ "
         "strictly into delayed standing queues Q\u0302__delayed__ using empirical 10th-percentile free-flow traverse "
-        "times \u03c4__free__ (5.50 s Morning / 5.61 s Midday on EAST; 5.14 s / 4.25 s on WEST) via (1), and we "
-        "also compute a cycle-closed delayed estimate Q\u0302__del,cc__ removing start-to-end boundary imbalance. "
-        "Rather than inferring delay solely from Q\u0304__IO__/\u03bb (which algebraically duplicates Q under Little's "
-        "Law [[cite:35]]), we measure independent trajectory approach delay W__paired__ directly across tracked "
-        "vehicles observed crossing both Line A and Line B via (2):"
+        "times \u03c4__free__ (5.50 s Morning / 5.61 s Midday on EAST; 5.14 s / 4.25 s on WEST) via (1), alongside "
+        "cycle-closed Q\u0302__del,cc__ removing start-to-end boundary imbalance. Across all approaches, segment "
+        "conservation yields all-vehicle control delay W__cons__ = Q\u0302__delayed__ / \u03bb__B__ via Little's "
+        "Law [[cite:36]], while trajectory pairing between Line A and Line B measures individual transit excess "
+        "W__paired__ via (2), explicitly stratified into main-lane vehicles (W__paired,main__) versus free slip-lane "
+        "movers (W__paired,LTOR__) to diagnose ByteTrack ID-loss attrition under tree shadows and stalled queues:"
     ), ce)
 
     # Eq (1): Q_hat_delayed = max(0, Q_bar_IO - lambda_eff * tau_free)
@@ -1249,8 +1259,15 @@ def populate_manuscript(doc, ce):
     ], 2)
 
     add_body_p(doc, (
-        "Excluding continuous left-turn-on-red (LTOR) slip movements measured directly on stop-line trajectories "
-        "(77% on minor NORTH bypass, 14% on EAST, 0% on SOUTH and WEST), discharge wave tracking establishes the "
+        "To reconcile approach pavement geometry with signal demand coherently, continuous left-turn slip-lane "
+        "movements measured directly on stop-line trajectories are excluded from the signal queue on NORTH "
+        "(77.0% bypass) and EAST (pooled 25.4%, corresponding to the dedicated bottom slip lane y > 685 px "
+        "measuring 28.5% Morning and 21.7% Midday crossings that was subtracted when measuring main-lane effective "
+        "width W__e__ = 8.41 m; session-specific EAST LTOR sensitivity is audited in Section 4.1), while SOUTH and "
+        "WEST have 0% LTOR. To match camera field-of-view spatial censoring identically during queue validation, "
+        "simulated standing queues on EAST (43.96 m corridor) and WEST (38.22 m corridor) are capped at physical "
+        "jam capacities of 22 and 19 vehicles (3 lanes at ~6.0 m mixed-traffic jam spacing), respectively. "
+        "Discharge wave tracking establishes the "
         "phase order EAST \u2192 WEST \u2192 NORTH \u2192 SOUTH across eight onset gaps spanning 111.29\u2013116.44 s "
         "(median C = 115.1 s; note that without municipal controller logs, mild semi-actuated jitter cannot be "
         "excluded). Across nine discharge waves following green initiation, empirical start-up headway excess above "
@@ -1281,22 +1298,23 @@ def populate_manuscript(doc, ce):
     )
 
     add_body_p(doc, (
-        "To eliminate constant-headway overestimation on narrower minor legs, our discrete-time point-queue "
-        "simulator implements per-arm MKJI 1997 lane capacity [[cite:3,5,6]]. Measured non-LTOR stop-line "
-        "effective widths W__e__ = {NORTH: 6.23, EAST: 8.41, SOUTH: 6.35, WEST: 8.99} m produce basic "
-        "saturation flows S__0,d__ = 600W__e,d__ = {3,738; 5,046; 3,810; 5,394} PCU/h. With protected "
+        "Our discrete-time point-queue simulator implements per-arm MKJI 1997 lane capacity [[cite:3,5,6]]. Measured "
+        "non-LTOR stop-line effective widths W__e__ = {NORTH: 6.23, EAST: 8.41, SOUTH: 6.35, WEST: 8.99} m yield "
+        "basic saturation flows S__0,d__ = 600W__e,d__ = {3,738; 5,046; 3,810; 5,394} PCU/h. With protected "
         "emp__MC__ = 0.20 and emp__HV__ = 1.30 on observed composition (51.1% car, 46.8% motorcycle, 2.1% "
-        "truck/bus \u21d2 0.6316 PCU/veh), fitting the single combined MKJI environment/side-friction adjustment "
-        "scalar F__calib__ strictly to Morning dense saturation discharge (EAST 4,922 veh/h, WEST 5,214 veh/h) "
-        "gives F__calib__ = 0.613 (leaving Midday completely unseen for blind cross-session testing). Each leg's "
-        "discharge rate S__d__ = (S__0,d__ F__calib__ / 0.6316) / 3600 equals {NORTH: 1.0078, EAST: 1.3604, "
-        "SOUTH: 1.0272, WEST: 1.4542} veh/s (3,628 to 5,235 veh/h). After a 120 s warm-up, Poisson thinned "
-        "queued arrivals A__d__(t) \u223c Poisson(\u03bb__d__(1 \u2212 ltor__d__)\u0394t) and continuous sub-step "
-        "green overlap \u03b4__ov,d__(t) over [t__start__ + 1.0, t__start__ + g__d__ + 1.0] update point queues "
-        "and mean intersection delay via (4)\u2013(5). Analytical Webster timing [[cite:4]] derives cycles via "
-        "(6) from critical flow ratios y__d__ = \u03bb__d__(1 \u2212 ltor__d__)/S__d__ and Y = \u2211y__d__, "
-        "clamping C \u2208 [C__min__, C__max__] and projecting g__d__ onto [G__min__, G__max__] without "
-        "starving minor phases:"
+        "truck/bus \u21d2 0.6316 PCU/veh), fitting the single adjustment scalar F__calib__ strictly to Morning "
+        "duration-weighted sustained saturation waves (gaps \u2264 1.8 s: EAST 4,538.0 veh/h, WEST 5,055.7 veh/h) "
+        "gives F__calib__ = 0.5800 (leaving Midday completely unseen). Resulting capacities S__d__ = (S__0,d__ "
+        "F__calib__ / 0.6316) / 3600 equal {NORTH: 0.9535, EAST: 1.2872, SOUTH: 0.9719, WEST: 1.3759} veh/s "
+        "(3,433 to 4,953 veh/h). Furthermore, rather than assuming uniform Poisson arrivals on coordinated "
+        "arterials, upstream Line-A timestamps from Morning only are normalized into 10 cycle deciles modulo the "
+        "fixed upstream clock C__up__ = 115.1 s (EAST: 0.970, 1.866, 1.493, 0.821, 0.746, 0.970, 0.746, 1.045, "
+        "0.746, 0.597; WEST: 0.690, 1.724, 0.345, 1.552, 0.862, 0.690, 1.724, 0.862, 0.517, 1.034), driving "
+        "cyclostationary arrivals A__d__(t) after a 120 s warm-up via (4)\u2013(5) while retaining stationary "
+        "uniform arrivals in sensitivity checks. Analytical Webster timing [[cite:4]] derives cycles via (6) from "
+        "y__d__ = \u03bb__d__(1 \u2212 ltor__d__)/S__d__ and Y = \u2211y__d__, clamping C \u2208 [C__min__, "
+        "C__max__] via iterative proportional shedding across ALL legs strictly exceeding G__min__ (preventing "
+        "artificial infeasibility when boundary legs saturate at G__max__) alongside an unclamped reference:"
     ), ce)
 
     # Eq (4): Q_d(t+dt) = max(0, Q_d(t) + A_d(t) - delta_ov,d(t) * S_d)
@@ -1335,12 +1353,12 @@ def populate_manuscript(doc, ce):
     add_h2(doc, "3.4. Dual-Objective Formulations, Constraints, and Sanity Audit")
     add_body_p(doc, (
         "Legacy objectives summing delay and queue (W__avg__ + 2Q__avg__) mix units and exhibit near-exact "
-        "collinearity via Little's Law [[cite:35]]. We therefore adopt the dimensionally homogeneous Equity-Penalized "
+        "collinearity via Little's Law [[cite:36]]. We therefore adopt the dimensionally homogeneous Equity-Penalized "
         "Delay J__eq__(x) in pure seconds as primary objective (7)\u2013(8), with ABC fitness mapping F(x) in "
-        "(9). Crucially, because Webster's formula minimizes mean delay W__avg__ rather than worst-arm equity, "
-        "we ALSO execute a separate complete benchmark under single-objective Mean Delay (\u03b1__eq__ = 0.0, "
+        "(9). Because Webster's formula minimizes mean delay W__avg__ rather than worst-arm equity, "
+        "we also execute a separate complete benchmark under single-objective Mean Delay (\u03b1__eq__ = 0.0, "
         "evaluating J = W__avg__ + P) across all five competitive metaheuristics versus Webster. Minimum "
-        "green G__min__ = 10.0 s is justified from measured crosswalk widths ({13.36, 12.02, 10.91, 10.41} m "
+        "green G__min__ = 10.0 s is derived from measured crosswalk widths ({13.36, 12.02, 10.91, 10.41} m "
         "\u21d2 8.7\u201311.1 s pedestrian crossing at 1.2 m/s), capped at G__max__ = 60.0 s at 0.1 s controller "
         "granularity:"
     ), ce)
@@ -1378,37 +1396,38 @@ def populate_manuscript(doc, ce):
     add_body_p(doc, (
         "Here v__b,d__ = max(0, G__min__ \u2212 g__d__, g__d__ \u2212 G__max__) and v__c__ = max(0, 60 \u2212 C, "
         "C \u2212 180) enforce feasibility, with I__hard__ tightening C \u2264 120 s on Hard. Pre-optimization "
-        "sanity verification across five canonical candidate plans (fitness.py, 900 s Morning scenario, seed 42, "
-        "Table 3) achieves an exact 5/5 ranking match: EAST-priority [13, 26, 10, 12] s scores 42.9650 s versus "
-        "55.3020 s for Existing field timing and 194.2950 s for an inverted SOUTH-priority schedule, while "
-        "infeasible bounds escalate costs monotonically."
+        "sanity verification across five canonical candidate plans under the unified T = 275.0 s, \u0394t = 0.5 s "
+        "Morning simulator (R = 5 CRN seeds 42\u201346, Table 3) achieves a 5/5 ranking match: EAST-priority "
+        "[13, 26, 10, 12] s scores 42.3742 s (W__avg__ = 23.10 s, W__max__ = 38.55 s, Q__avg__ = 24.89 veh) "
+        "versus 48.2376 s for Existing field timing and 157.3686 s for an inverted SOUTH-priority schedule, "
+        "while infeasible boundary violations escalate penalties monotonically."
     ), ce)
 
     add_juti_table(
         doc, 3,
-        "Pre-optimization five-case sanity check under per-arm MKJI capacity and L = 16.0 s (Morning, seed = 42, 900 s).",
-        ["Rank", "Case ID", "Candidate Plan [N, E, S, W] (s)", "C (s)", "W_avg (s)", "Q_avg (veh)", "Penalty", "Cost J_eq (s)", "Feasible"],
+        "Pre-optimization five-case sanity check under cyclostationary MKJI capacity and L = 16.0 s (Morning, R = 5 CRN seeds 42-46, T = 275.0 s, dt = 0.5 s).",
+        ["Rank", "Case ID", "Candidate Plan [N, E, S, W] (s)", "C (s)", "W_avg (s)", "W_max (s)", "Q_avg (veh)", "Penalty", "Cost J_eq (s)"],
         [
-            ["1 (OK)", "CASE-2", "EAST-Priority [13.0, 26.0, 10.0, 12.0]", "77.0", "25.91", "26.86", "0.0", "**42.9650**", "Yes"],
-            ["2 (OK)", "CASE-1", "Real Existing [15.88, 41.32, 11.28, 30.62]", "115.1", "26.69", "27.66", "0.0", "55.3020", "Yes"],
-            ["3 (OK)", "CASE-3", "Inverted SOUTH [12.0, 10.0, 48.0, 12.0]", "98.0", "103.68", "107.45", "0.0", "194.2950", "Yes"],
-            ["4 (OK)", "CASE-4", "Under-Cycle [10.0, 10.0, 10.0, 10.0]", "56.0", "72.23", "74.86", "400.0", "537.7500", "No"],
-            ["5 (OK)", "CASE-5", "Bound Violation [5.0, 70.0, 5.0, 75.0]", "171.0", "43.01", "44.10", "18,750.0", "18,899.5900", "No"],
+            ["1 (OK)", "CASE-2", "EAST-Priority [13.0, 26.0, 10.0, 12.0]", "77.0", "23.10", "38.55", "24.89", "0.0", "**42.3742**"],
+            ["2 (OK)", "CASE-1", "Real Existing [15.88, 41.32, 11.28, 30.62]", "115.1", "25.16", "46.16", "27.09", "0.0", "48.2376"],
+            ["3 (OK)", "CASE-3", "Inverted SOUTH [12.0, 10.0, 48.0, 12.0]", "98.0", "87.87", "139.00", "94.25", "0.0", "157.3686"],
+            ["4 (OK)", "CASE-4", "Under-Cycle [10.0, 10.0, 10.0, 10.0] (No)", "56.0", "58.46", "95.76", "62.84", "400.0", "506.3416"],
+            ["5 (OK)", "CASE-5", "Bound Violation [5.0, 70.0, 5.0, 75.0] (No)", "171.0", "42.74", "143.49", "44.52", "18,750.0", "18,864.4912"],
         ],
-        [720, 820, 3100, 620, 760, 820, 840, 1000, 720],
+        [680, 780, 2860, 620, 760, 780, 840, 860, 1020],
         ["center", "center", "left", "center", "center", "center", "center", "center", "center"]
     )
 
     add_h2(doc, "3.5. Three Demand Regimes and Constrained Parametric Stress Test")
     add_body_p(doc, (
-        "Measured daytime UAV counts assigned Midday 12:00 (3,220 veh/h, MKJI critical flow ratio Y = 0.504) to "
-        "Easy and Morning 11:00 (3,812 veh/h, +18.4%, Y = 0.593) to Medium, both tagged OBSERVED_REAL_DRONE. "
-        "To examine high-load behavior near saturation, Hard (5,146 veh/h, Y = 0.801, tagged "
+        "Measured daytime UAV counts assigned Midday 12:00 (3,220 veh/h, MKJI critical flow ratio Y = 0.491) to "
+        "Easy and Morning 11:00 (3,812 veh/h, +18.4%, Y = 0.575) to Medium, both tagged OBSERVED_REAL_DRONE. "
+        "To examine high-load behavior near saturation, Hard (5,146 veh/h, Y = 0.776, tagged "
         "PROJECTED_DIURNAL_PM_PEAK) multiplies Morning approach rates by a parametric high-load stress factor "
         "k__PM__ = 1.35 via (10) alongside cycle cap C \u2264 120.0 s; this factor is explicitly introduced as a "
         "synthetic stress multiplier preserving daytime asymmetry rather than an empirical evening recording or "
-        "prescriptive MKJI constant. Crucially, under Y = 0.801 and L = 16.0 s, unconstrained Webster expands "
-        "to C__web,raw__ = 145.16 s, cleanly triggering the Hard C \u2264 120.0 s constraint:"
+        "prescriptive MKJI constant. Under Y = 0.776 and L = 16.0 s, unconstrained Webster expands to "
+        "C__web,raw__ = 129.66 s, strictly activating the Hard C \u2264 120.0 s cycle constraint:"
     ), ce)
 
     # Eq (10): lambda_d^PM = 1.35 * lambda_d^Morning
@@ -1418,9 +1437,9 @@ def populate_manuscript(doc, ce):
         om_subsup([om_run("\u03bb")], [om_run("d")], [om_run("Morning", plain=True)]),
         om_run(",    ", plain=True),
         om_sub([om_run("Y")], [om_run("PM", plain=True)]),
-        om_run(" = 0.801,    ", plain=True),
+        om_run(" = 0.776,    ", plain=True),
         om_sub([om_run("C")], [om_run("web,raw", plain=True)]),
-        om_run(" = 145.16 s > 120 s", plain=True),
+        om_run(" = 129.66 s > 120 s", plain=True),
     ], 10)
 
     add_juti_table(
@@ -1432,7 +1451,7 @@ def populate_manuscript(doc, ce):
             ["EAST (3L, 8.41 m)", "1,689 veh/h (\u0394t = 2.13 s)", "2,091 veh/h (\u0394t = 1.72 s)", "2,823 veh/h (\u0394t = 1.28 s)"],
             ["SOUTH (2L, 6.35 m)", "170 veh/h (\u0394t = 21.15 s)", "172 veh/h (\u0394t = 20.92 s)", "232 veh/h (\u0394t = 15.50 s)"],
             ["WEST (3L, 8.99 m)", "589 veh/h (\u0394t = 6.11 s)", "635 veh/h (\u0394t = 5.67 s)", "858 veh/h (\u0394t = 4.20 s)"],
-            ["**Total / Flow Ratio Y**", "**3,220 veh/h (Y = 0.504)**", "**3,812 veh/h (Y = 0.593)**", "**5,146 veh/h (Y = 0.801)**"],
+            ["**Total / Flow Ratio Y**", "**3,220 veh/h (Y = 0.491)**", "**3,812 veh/h (Y = 0.575)**", "**5,146 veh/h (Y = 0.776)**"],
             ["Provenance / C Cap", "OBSERVED_REAL_DRONE / \u2264180 s", "OBSERVED_REAL_DRONE / \u2264180 s", "PARAMETRIC_1.35X / **Strict \u2264120 s**"],
         ],
         [2050, 2350, 2400, 2800],
@@ -1479,18 +1498,17 @@ def populate_manuscript(doc, ce):
 
     add_body_p(doc, (
         "Algorithm 1 details the interleaved Hybrid PSO\u2013ABC architecture (30 Phase-1 PSO evaluations + 15 "
-        "Phase-2 elite coordinate refinements + optional scout reset at stagnation 20; note that under "
-        "E__max__ = 600 candidate evaluations with R = 5 CRN, 45 evals/generation spans \u224813\u201315 "
-        "generations so stagnation 20 never activates, isolating Phase 2 cleanly alongside No-Bee and No-Scout "
-        "flags). Competitive continuous baselines comprise DE/rand/1/bin (F = 0.5, CR = 0.9) [[cite:18]], "
+        "Phase-2 elite coordinate refinements + Phase-3 scout resets triggered at stagnation limit 4 so scout "
+        "abandonment activates repeatedly inside the 600-candidate budget alongside explicit No-Bee and No-Scout "
+        "ablations). Competitive continuous baselines comprise DE/rand/1/bin (F = 0.5, CR = 0.9) [[cite:18]], "
         "real-coded GA (tournament k = 3, SBX crossover p__c__ = 0.9, \u03b7__c__ = 15, polynomial mutation "
-        "p__m__ = 0.25, \u03b7__m__ = 20, 2-elitism) [[cite:19]], Random Search, deterministic Webster [[cite:4]], "
-        "Real Existing, and Static 25 s (Table 5)."
+        "p__m__ = 0.25, \u03b7__m__ = 20, 2-elitism) [[cite:19]], Random Search, clamped & unclamped analytical "
+        "Webster [[cite:4]], Real Existing, and Static 25 s (Table 5)."
     ), ce)
 
-    add_algorithm_box(doc, "Algorithm 1: Unconfounded Interleaved Hybrid PSO\u2013ABC (Unified R = 5 CRN Cap)", [
+    add_algorithm_box(doc, "Algorithm 1: Unconfounded Interleaved Hybrid PSO\u2013ABC (Active Scout Threshold = 4, R = 5 CRN)", [
         "Input:  R=5 CRN evaluator (275 s, dt=0.5 s), N = 30, Budget E_max = 600 (3,000 sims), w=0.7298, c1=c2=1.49618",
-        "        Bounds [G_min, G_max]^4, elite_ratio = 0.50, stag_lim = 20, flags enable_bee, enable_scout",
+        "        Bounds [G_min, G_max]^4, elite_ratio = 0.50, stag_lim = 4, flags enable_bee, enable_scout",
         "Output: Feasible optimal timing plan gbest = [g_N, g_E, g_S, g_W] and objective value",
         "01: Sample N positions uniformly in [G_min, G_max]^4, velocities in [-10, 10]^4; evaluate (evals = N)",
         "02: while evals < E_max do",
@@ -1498,7 +1516,7 @@ def populate_manuscript(doc, ce):
         "04:   Evaluate R=5 CRN objective; update feasibility-first pbest_i, gbest, and counter stag_i",
         "05:   if enable_bee: Phase 2 (Elite ABC Refinement, <= 15 evals): sort ascending, refine Top-50% elites",
         "06:     for each elite i: perturb single coord j via Eq. (12); accept if improved or feasible",
-        "07:   if enable_scout and max_i(stag_i) >= 20: Phase 3 (Scout Reset, 1 eval): re-sample stagnant agent",
+        "07:   if enable_scout and max_i(stag_i) >= 4: Phase 3 (Scout Reset, 1 eval): re-sample stagnant agent",
         "08: return gbest, score(gbest)",
     ])
 
@@ -1511,27 +1529,37 @@ def populate_manuscript(doc, ce):
             ["ABC (Canonical)", "Employed (15) + roulette Onlooker (15), Eq. (12), limit = 60", "SN = 15 / 600 CRN5 (3,000 sims)"],
             ["DE (DE/rand/1/bin)", "Differential weight F = 0.50, binomial crossover CR = 0.90", "N = 30 / 600 CRN5 (3,000 sims)"],
             ["GA (Real-Coded)", "Tournament k = 3, SBX (pc = 0.9, \u03b7c = 15), Poly-Mut (pm = 0.25, \u03b7m = 20), 2-elites", "N = 30 / 600 CRN5 (3,000 sims)"],
-            ["Hybrid PSO\u2013ABC", "Matched w = 0.7298, c1 = c2 = 1.49618 + Top-50% ABC + Scout=20", "N = 30 / 600 CRN5 (3,000 sims)"],
-            ["Ablations (NoBee / NoScout / R=1)", "Toggle enable_bee=False / enable_scout=False; plus R = 1 CRN overfitting test", "N = 30 / 600 evals (Med & Hard)"],
-            ["Random & Deterministic Baselines", "Uniform [10, 60]^4 (600 evals); Webster Eq. (6); Real Existing; Static 25 s", "Deterministic = 1 analytic eval"],
+            ["Hybrid PSO\u2013ABC", "Matched w = 0.7298, c1 = c2 = 1.49618 + Top-50% ABC + Active Scout = 4", "N = 30 / 600 CRN5 (3,000 sims)"],
+            ["Ablations (NoBee / NoScout / R=1)", "Disable Bee or Scout; compute-matched R = 1 (3,000 evals) vs. R = 5 (600 evals)", "3,000 sims/run parity"],
+            ["Random & Deterministic Baselines", "Uniform [10, 60]^4 (600 evals); Clamped/Unclamped Webster; Real Existing; Static 25 s", "Deterministic = 1 analytic eval"],
         ],
         [2400, 5000, 2200],
         ["left", "left", "center"]
     )
 
     add_body_p(doc, (
-        "All 3,470 stochastic optimizer outputs (1,100 J__eq__ runs, 750 W__avg__ runs, 180 R = 1 runs, and "
-        "1,440 sensitivity sweeps) were evaluated blindly out-of-sample across 100 unseen test seeds (5000\u20135099, "
-        "and 50 OOS test seeds for sensitivity sweeps). Separately, our leakage-free coarse-to-fine heuristic grid "
-        "(3 s lattice: 9,313 Easy/Med + 4,824 Hard feasible points; 1 s local refinement: 522/675/765 points; "
-        "25,412 total evals) ranked candidates strictly on a separate 50-seed validation set (4000\u20134049) before "
-        "scoring the validation winner once blindly on unseen test seeds 5000\u20135099. Nonparametric statistical "
-        "analysis [[cite:36,37]] applies k = 5 Friedman and Iman\u2013Davenport omnibus tests exclusively over the five "
-        "competitive metaheuristics (excluding RandomSearch to avoid trivial omnibus inflation), followed by "
-        "Holm-adjusted paired Wilcoxon signed-rank tests reporting Win/Tie/Loss (W/T/L), explicit Holm family "
-        "sizes m, Hodges\u2013Lehmann shift [95% CI], paired Cohen's d__z__, Brown\u2013Forsythe variance p-values, "
-        "and Wilcoxon Two One-Sided Tests (TOST) equivalence verification [[cite:38]] with practical equivalence "
-        "bound \u0394__eq__ = \u00b11.0 s."
+        "Experimental suites are accounted separately to preserve complete workload transparency: (i) 1,100 primary "
+        "J__eq__ runs (900 core across 6 solvers \u00d7 3 regimes \u00d7 50 seeds + 200 active M/H ablations), (ii) "
+        "750 secondary single-objective W__avg__ runs (5 competitive solvers \u00d7 3 regimes \u00d7 50 seeds), (iii) "
+        "180 compute-matched R = 1 runs (3,000 candidates \u00d7 1 sim = 3,000 sim calls/run matching R = 5), (iv) "
+        "900 equal-compute overfit-mitigation runs across Easy/Medium/Hard (3 solvers \u00d7 50 seeds comparing R = 5 "
+        "@ 560 + Top-10 distinct elite re-ranking on 20 independent validation seeds 4000\u20134019 = 3,000 sims vs. "
+        "R = 15 @ 200 = 3,000 sims), (v) 1,600 parametric sensitivity runs (40 cells \u00d7 10 seeds \u00d7 4 "
+        "optimizers, including uniform vs. cyclostationary invariance), and (vi) 1,120 dual 2-D regime-map runs "
+        "(28 grid points over Y, L, and G__min__ \u00d7 2 objectives J__eq__ and W__avg__ \u00d7 20 paired runs). "
+        "Every main and re-ranked solution is evaluated blindly over 100 unseen test seeds (5000\u20135099; 50 OOS "
+        "seeds for sensitivity and regime maps). Our leakage-free coarse-to-fine grid (25,250 evals: 9,313 + 9,313 + "
+        "4,824 3 s lattice + 495/585/720 1 s refinement) ranks candidates strictly on 50 held-out validation seeds "
+        "(4000\u20134049) before testing validation winners once blindly on 5000\u20135099 alongside paired 100-seed "
+        "comparisons against Webster. Statistical testing [[cite:37,38]] applies k = 5 Friedman and Iman\u2013Davenport "
+        "omnibus tests over competitive metaheuristics (excluding RandomSearch), Holm-adjusted paired Wilcoxon "
+        "signed-rank tests (family size m), Hodges\u2013Lehmann shift [95% CI], paired Cohen's d__z__, "
+        "Brown\u2013Forsythe variance p-values, and multi-margin Wilcoxon TOST equivalence [[cite:39]]. Rather than "
+        "fixing an ad-hoc absolute margin in seconds across disparate baseline scales (17.6 s Easy W__avg__ to "
+        "56.7 s Hard J__eq__), we derive scale-invariant relative equivalence bounds (\u00b13% and \u00b15% of the "
+        "reference cost) directly from local finite-difference simulator sensitivity |\u2202J/\u2202g| to \u00b10.5 s "
+        "green-time quantization, and report sensitivity across five margins (\u00b11.0 s, \u00b11.5 s, \u00b12.0 s, "
+        "\u00b13%, and \u00b15%)."
     ), ce)
 
     # ==========================================================================
@@ -1539,292 +1567,394 @@ def populate_manuscript(doc, ce):
     # ==========================================================================
     add_h1(doc, "4. Result and discussion")
 
-    add_h2(doc, "4.1. Drone Dynamics and Blind Cross-Session Simulator Validation")
+    add_h2(doc, "4.1. Drone Dynamics, Matched-FOV Validation, and ByteTrack Survivorship")
     add_body_p(doc, (
-        "Across both recordings, 106,321 detections and 534 stop-line crossings establish strong modal and "
-        "directional heterogeneity (Table 6): 3L EAST handles 54.9% of Morning traffic (2,091 veh/h) versus "
-        "2L SOUTH (172 veh/h, 4.5%), with 46.8% motorcycles, 51.1% cars, and 2.1% heavy vehicles. Reconciling "
-        "per-arm MKJI 1997 capacity via F__calib__ = 0.613 fitted solely on Morning dense saturation flows fits "
-        "Morning WEST and EAST saturation within 0.45% MAPE (4,897 vs. 4,922 and 5,235 vs. 5,214 veh/h) and "
-        "generalizes **blind** to unseen Midday saturation rates at 14.60% EW MAPE (Table 7; reverse "
-        "Midday\u2192Morning calibration F__mid__ = 0.537 yields 12.44% blind Morning saturation MAPE)."
+        "Across both recordings, 106,321 detections and 534 stop-line crossings capture pronounced directional "
+        "and modal asymmetry (Table 6): 3L EAST carries 54.9% of Morning flow (2,091 veh/h) versus 2L SOUTH "
+        "(172 veh/h, 4.5%), with 46.8% motorcycles, 51.1% cars, and 2.1% heavy vehicles (0.6316 PCU/veh). Fitting "
+        "F__calib__ = 0.5800 exclusively to Morning sustained saturation waves (gaps \u2264 1.8 s on non-LTOR lanes) "
+        "fits Morning saturation within **2.07% MAPE** (EAST 4,634 vs. 4,538.0 veh/h; WEST 4,953 vs. 5,055.7 veh/h) "
+        "and transfers **blindly** to unseen Midday saturation at **8.69% EW MAPE**, including **1.79% error** on "
+        "EAST (4,634 vs. 4,552.3 veh/h; reverse Midday\u2192Morning fit F__mid__ = 0.536 gives 7.55% blind Morning "
+        "MAPE). Auditing threshold sensitivity across \u0394t__gap__ \u2208 {1.5, 1.8, 2.0, 2.5} s shifts Morning-fitted "
+        "F__calib__ across {0.6606, 0.5800, 0.5435, 0.4859}, yet blind Midday EAST error remains bounded at "
+        "1.44%\u20132.51% and blind EW MAPE stays within 5.55%\u20138.69% (1.8 s being the most conservative blind "
+        "EW error)."
     ), ce)
 
     add_body_p(doc, (
-        "Evaluating point-queue fidelity strictly against delayed queues Q\u0302__delayed__ and independent paired "
-        "trajectory delays W__paired__ (Fig. 4, Table 7) reveals a clean empirical dichotomy between approaches. "
-        "On WEST, blind Midday uniform Poisson prediction matches Q\u0302__delayed__ within **7.92%** (5.86 vs. "
-        "5.43 veh; 23.11% vs. closed-cycle 4.76 veh) and Morning WEST closely brackets field delayed queues "
-        "(7.56 vs. 9.59 veh). On NORTH and SOUTH, short 15\u201320 m camera coverage agrees reasonably with minor "
-        "simulated standing queues (1.58\u20132.87 vs. 2.02\u20132.48 veh). Conversely, on heavy-platoon EAST "
-        "(1,689\u20132,091 veh/h), stationary uniform Poisson arrivals over-predict standing delayed queues "
-        "(17.79 vs. 8.78 Morning; 16.24 vs. 6.89 blind Midday) and paired approach delays (30.40 vs. 11.37 s "
-        "Morning; 34.16 vs. 13.68 s Midday), raising pooled unadjusted Uniform Q__delayed__ MAPE to 61.89% "
-        "(Morning) and 71.81% (blind Midday). We quantify two exact physical causes from the UAV data: first, "
-        "FOV spatial censoring across the 43.96 m upstream corridor caps observable EAST queues (clipping uniform "
-        "predictions to 14.70 / 14.04 veh); second, upstream coordinated signals deliver vehicles in favorable green "
-        "waves (measured empirical Platoon Ratios R__p__ = 1.15 on Morning EAST and 1.35 on Midday EAST; applying "
-        "Morning R__p__ narrows blind Midday EAST predictions to 14.52 veh and 30.27 s). Disclosing this "
-        "61.9%\u201371.8% delayed-queue discrepancy honestly establishes that point-queue surrogates with "
-        "uniform arrivals provide conservative upper bounds on coordinated arterials."
+        "To compare point-queue outputs on the same spatial support as field observations, Table 7 and Fig. 4a "
+        "apply matched 43.96 m EAST (22 veh) and 38.22 m WEST (19 veh) FOV truncation across 50 simulation seeds "
+        "(95% bootstrap CIs). Replacing stationary uniform arrivals with the Morning 10-decile cyclostationary "
+        "feeder reduces matched-FOV Q__delayed__ MAPE from 32.97% to 25.77% in Morning calibration and from "
+        "39.94% to 34.43% on the two blind Midday points (uncapped: 41.31%\u219228.63% Morning; 46.49%\u219236.99% "
+        "blind). However, two limitations must be stated plainly. First, improvement stems entirely from EAST, "
+        "which still over-predicts field Q__delayed__ by +27.4% in Morning (11.19 [10.67, 11.76] vs. 8.78 veh) "
+        "and **+52.8% (1.53\u00d7) in blind Midday** (10.53 [10.07, 10.98] vs. 6.89 veh; session-specific EAST "
+        "LTOR of 28.5% Morning / 21.7% Midday shifts matched-FOV EAST to 10.34 Morning and 11.50 blind Midday). "
+        "Second, on sparse WEST, the 10-decile feeder **degrades** accuracy in both sessions (blind error rising "
+        "from 8.66% uniform to 16.02% cyclostationary; Morning from 20.4% to 24.1%) because only ~5.8 upstream "
+        "vehicles fall per decile bin (\u00b141.5% Poisson sampling noise), and the feeder assumes C__up__ = 115.1 s "
+        "with unchanged inter-session phase alignment."
+    ), ce)
+
+    add_body_p(doc, (
+        "Because conservation delay W__cons__ = Q\u0302__delayed__/\u03bb__in__ repeats Q\u0302__delayed__ by "
+        "identity, we adopt independent paired main-lane trajectory delay W__paired,main__ (with 95% bootstrap "
+        "CIs, Table 7 and Fig. 4b) as the primary independent delay check, subject to explicit ByteTrack attrition "
+        "disclosure. On EAST, 51.3%\u201356.6% of crossings pair continuously (48 main-lane + 33 LTOR Morning; "
+        "54 main-lane + 19 LTOR Midday); independent field W__paired,main__ measures 17.95 s [11.49, 25.11] "
+        "(Morning) and 18.13 s [11.55, 25.78] (blind Midday) versus simulated cyclostationary main-lane delay of "
+        "25.71 s [24.54, 26.84] and 28.96 s [27.82, 30.13] (uniform: 32.78 and 36.13 s). Notably, green-onset "
+        "attrition occurs on **both** arterials: surviving EAST tracks cross later into green (+22.7 vs. +13.6 s "
+        "Morning; +17.7 vs. +10.9 s Midday), while tree-occluded WEST retains only 25.0% (12/48) and 28.9% "
+        "(13/45) of tracks, with Midday survivors entering green +11.74 s later (+20.35 vs. +8.61 s), yielding "
+        "downward-biased W__paired,main__ = 12.51 s [3.04, 25.33] versus simulated 39.21 s [37.81, 40.52]. "
+        "Consequently, simulated delay magnitudes should be interpreted as calibrated surrogate outputs rather "
+        "than exact field delay measurements."
     ), ce)
 
     add_juti_table(
         doc, 6,
-        "Per-arm 4K UAV observations, MKJI 1997 widths (We), calibrated capacities, LTOR ratios, and field splits.",
-        ["Approach (Lanes, We)", "MKJI S0 / Calib Sat", "LTOR Bypass", "Flow Morn / Mid", "Tau_free / W_paired", "Q_del (cc) M / Mid", "Reconciled G / R (s)"],
+        "Per-arm 4K UAV observations, MKJI 1997 effective widths (We), calibrated capacities (F_calib = 0.5800), LTOR ratios, and field splits.",
+        ["Approach (Lanes, We)", "MKJI S0 / Calib Sat", "LTOR Bypass", "Flow Morn / Mid", "Tau_free / W_paired,m", "Q_del (cc) M / Mid", "Reconciled G / R (s)"],
         [
-            ["EAST (3L, 8.41 m)", "5,046 / 4,897 veh/h", "14%", "2,091 / 1,689", "5.50 s / 11.4\u201313.7 s", "8.78 (3.79) / 6.89 (4.36)", "41.32 / 73.78"],
-            ["WEST (3L, 8.99 m)", "5,394 / 5,235 veh/h", "0%", "635 / 589", "5.14 s / 30.3\u201312.5 s", "9.59 (7.20) / 5.43 (4.76)", "30.62 / 84.48"],
-            ["NORTH (2L, 6.23 m)", "3,738 / 3,628 veh/h", "77%", "913 / 772", "Short FOV", "1.58* / 1.62* (vis)", "15.88 / 99.22"],
-            ["SOUTH (2L, 6.35 m)", "3,810 / 3,698 veh/h", "0%", "172 / 170", "Short FOV", "2.19* / 2.87* (vis)", "11.28 / 103.82"],
-            ["**Summary (F_calib=0.613)**", "**Morning Fit 0.45%**", "**51.1% C / 46.8% M**", "**3,812 / 3,220**", "**2.1% Heavy Veh**", "**L = 16.0 s/cyc**", "**C = 115.1 s**"],
+            ["EAST (3L, 8.41 m)", "5,046 / 4,634 veh/h", "25.4% (28.5/21.7)", "2,091 / 1,689", "5.50 s / 18.0\u201318.1 s", "8.78 (3.79) / 6.89 (4.36)", "41.32 / 73.78"],
+            ["WEST (3L, 8.99 m)", "5,394 / 4,953 veh/h", "0.0%", "635 / 589", "5.14 s / 30.3\u201312.5 s", "9.59 (7.20) / 5.43 (4.76)", "30.62 / 84.48"],
+            ["NORTH (2L, 6.23 m)", "3,738 / 3,433 veh/h", "77.0%", "913 / 772", "Short FOV", "1.58* / 1.62* (vis)", "15.88 / 99.22"],
+            ["SOUTH (2L, 6.35 m)", "3,810 / 3,499 veh/h", "0.0%", "172 / 170", "Short FOV", "2.19* / 2.87* (vis)", "11.28 / 103.82"],
+            ["**Summary (F_calib=0.5800)**", "**Morning Fit 2.07%**", "**51.1% C / 46.8% M**", "**3,812 / 3,220**", "**2.1% HV (0.6316 PCU)**", "**L = 16.0 s/cyc**", "**C = 115.1 s**"],
         ],
-        [1680, 1540, 880, 1180, 1460, 1600, 1260],
+        [1640, 1500, 1080, 1140, 1440, 1560, 1240],
         ["left", "center", "center", "center", "center", "center", "center"]
     )
 
     add_juti_table(
         doc, 7,
-        "Cross-session calibration (Morning fit, F_calib = 0.613) and blind Midday test against Q_delayed and W_paired (50 seeds).",
-        ["Session & Approach (Role)", "Dense Sat Obs / Sim", "Field Q_del (Closed-Cyc)", "Sim Q_unif / FOV / Rp", "Field W_paired (N)", "Sim W_unif / Platoon Rp", "Session Platoon Rp"],
+        "Cross-session Morning calibration (F_calib = 0.5800) and blind Midday test with matched 44 m/38 m FOV truncation, independent W_paired,main [95% CI], and attrition diagnostics (50 seeds).",
+        ["Session & Approach", "Dense Sat Obs vs. Sim", "Field Q_del (cc)", "Sim Q FOV Unif / Cyclo [95% CI]", "Field W_paired,m [95% CI]", "Sim Cyclo W_main [95% CI]", "Paired % & Green Offset"],
         [
-            ["Morning 11:00 \u2014 EAST (Calib)", "4,922 / 4,897 veh/h", "8.78 (3.79)", "17.79 / 14.70 / 16.48", "11.37 s (n=81)", "30.40 s / 27.47 s", "1.15 (fav. green wave)"],
-            ["Morning 11:00 \u2014 WEST (Calib)", "5,214 / 5,235 veh/h", "9.59 (7.20)", "7.56 / 7.56 / 7.19", "30.27 s (n=12)", "42.61 s / 41.70 s", "1.41 (burst arrival)"],
-            ["Midday 12:00 \u2014 EAST (Blind)", "4,007 / 4,897 veh/h", "6.89 (4.36)", "16.24 / 14.04 / 14.52", "13.68 s (n=73)", "34.16 s / 30.27 s", "1.35 (fav. green wave)"],
-            ["**Midday 12:00 \u2014 WEST (Blind)**", "4,894 / 5,235 veh/h", "5.43 (4.76)", "**5.86 (7.9% Err)** / 4.85", "12.51 s (n=13)", "34.34 s / 30.76 s", "1.53 (fav. green wave)"],
-            ["**Cross-Session Summary**", "**Blind Sat MAPE 14.6%**", "**Reverse Sat 12.4%**", "**Unif Q_del MAPE 61.9/71.8%**", "**FOV+Rp 56.4%**", "**Platoon Wave Confirmed**", "**Unbiased Zero-Leakage**"],
+            ["Morning EAST (Calib)", "4,538.0 vs. 4,634", "8.78 (3.79)", "12.72 / 11.19 [10.7, 11.8]", "17.95 [11.5, 25.1] (n=48)", "25.71 [24.5, 26.8]", "51.3% (+22.7 vs +13.6s)"],
+            ["Morning WEST (Calib)", "5,055.7 vs. 4,953", "9.59 (7.20)", "7.57 / 7.28 [7.0, 7.6]", "30.27 [15.7, 46.8] (n=12)", "41.73 [40.4, 43.2]", "25.0% (+13.2 vs +8.8s)"],
+            ["Midday EAST (Blind)", "**4,552.3 vs. 4,634 (1.8%)**", "6.89 (4.36)", "11.81 / 10.53 [10.1, 11.0]", "18.13 [11.6, 25.8] (n=54)", "28.96 [27.8, 30.1]", "56.6% (+17.7 vs +10.9s)"],
+            ["Midday WEST (Blind)", "4,285.1 vs. 4,953", "5.43 (4.76)", "5.89 / 6.30 [6.0, 6.6]", "12.51 [3.0, 25.3] (n=13)", "39.21 [37.8, 40.5]", "**28.9% (+20.4 vs +8.6s)**"],
+            ["**Audit Summary**", "**Blind 8.69% (1.5-2.5s: 5.6-8.7%)**", "**Rev. Mid 7.55%**", "**FOV MAPE 33\u219226% / 40\u219234%**", "**EAST +53% / WEST +16% blind**", "**Sess LTOR E: 10.3/11.5**", "**WEST bin CV = \u00b141.5%**"],
         ],
-        [1850, 1400, 1280, 1480, 1200, 1340, 1050],
+        [1520, 1340, 960, 1580, 1520, 1320, 1360],
         ["left", "center", "center", "center", "center", "center", "center"]
     )
 
     add_juti_figure(
         doc, 4, FIG_DIR / "fig4_calibration_and_holdout.png",
-        "Cross-session calibration and blind Midday test (L = 16.0 s, 50 seeds): (a) MKJI point-queue validation "
-        "strictly against delayed standing queues Q_delayed (7.9% blind Midday WEST error); (b) independent "
-        "paired Line-A to Line-B trajectory delays W_paired demonstrating green-wave platooning on EAST.",
+        "Cross-session calibration and blind Midday test (F_calib = 0.5800, L = 16.0 s, 50 seeds): "
+        "(a) matched 44 m/38 m FOV-truncated standing queue validation with 95% CIs (Morning 25.8%, blind Midday 34.4% MAPE); "
+        "(b) independent paired main-lane delay W_paired,main (95% bootstrap CIs) versus simulated main-lane delay with attrition caveats.",
         width_in=6.60
     )
 
-    add_h2(doc, "4.2. Dual-Objective Out-of-Sample Benchmarks and Leakage-Free Grid")
+    add_h2(doc, "4.2. Dual-Objective Out-of-Sample Benchmarks, Grid vs. Webster, and Delay\u2013Equity Trade-Off")
     add_body_p(doc, (
-        "Table 8, Fig. 5, and Fig. 6 synthesize both experimental objectives across N = 50 paired runs evaluated on "
-        "100 unseen test seeds under unified horizon T = 275 s (\u0394t = 0.5 s) and R = 5 CRN. On the primary "
-        "equity objective J__eq__, three clear conclusions emerge. First, EVERY continuous optimizer (PSO, Hybrid "
-        "PSO\u2013ABC, DE, ABC) cuts network cost drastically versus deployed field timing (Easy \u221225.4% vs. "
-        "51.51 s; Medium \u221225.8% vs. 56.62 s; Hard \u221233.9% vs. 88.24 s) and Static 25 s schedules "
-        "(96.76\u2013146.94 s). Second, canonical PSO (38.16 \u00b1 1.65 s Easy; 58.37 \u00b1 0.67 s Hard), DE "
-        "(42.01 \u00b1 1.68 s Medium), ABC (39.57\u201358.75 s), and Hybrid PSO\u2013ABC (38.51, 42.56, 58.45 s) "
-        "converge within ~0.8\u20132.1 s of the leakage-free Val\u2192Test brute-force grid winners (37.58 s "
-        "[10, 24, 10, 11]; 40.43 s [10, 32, 10, 12]; 57.57 s [10, 50, 10, 19]) while beating Random Search "
-        "(46.99\u201374.17 s) and GA (42.12\u201359.90 s). Third, under baseline G__min__ = 10.0 s and L = 16.0 s, "
-        "analytical Webster achieves 38.65 s (Easy), **41.91 s (best Medium OOS)**, and 58.30 s (Hard), matching "
-        "swarm mean quality within \u00b10.79 s."
+        "Table 8 (primary J__eq__), Table 9 (Webster-aligned W__avg__), Fig. 5, and Fig. 6 report 100-seed unseen "
+        "test outcomes (5000\u20135099) across N = 50 paired runs under T = 275.0 s (\u0394t = 0.5 s) and R = 5 CRN. "
+        "Using primary J__eq__ consistently as the headline metric, continuous metaheuristics reduce simulated "
+        "network cost by **17.9%\u201323.7%** relative to the deployed 115.1 s field timing (Easy: 35.57\u201336.17 vs. "
+        "47.40 s; Medium: 39.96\u201340.17 vs. 48.78 s; Hard: 54.04\u201354.14 vs. 67.22 s) and outperform Static 25 s "
+        "(73.72\u2013119.24 s), Random Search (44.04\u201364.26 s), and GA (40.59\u201354.90 s) at 4.7\u201310.7 s "
+        "runtime versus 0.01 s for deterministic Webster."
     ), ce)
 
     add_body_p(doc, (
-        "Testing single-objective Mean Delay (W__avg__, Table 8 bottom and Fig. 6b) cleanly isolates WHY analytical "
-        "versus metaheuristic timing diverges under active cycle constraints. Under uncongested Easy demand "
-        "(Y = 0.504, C__web__ = 71.9 s), Webster (20.314 s) is statistically indistinguishable from DE (20.288 s), "
-        "PSO (20.331 s), ABC (20.366 s), and Hybrid PSO\u2013ABC (20.378 s; k = 5 Friedman p = 0.5687 ns). Under "
-        "Medium load (Y = 0.593, C__web__ = 81.5 s), **analytical Webster (20.996 s) significantly beats every "
-        "metaheuristic** (21.205\u201321.505 s; Hybrid vs. Webster HL = +0.196 s, p__Holm__ < 0.0001) because "
-        "unconstrained Webster solves its exact continuous target without stochastic noise. Under Hard surge "
-        "(Y = 0.801), however, Webster's raw 145.16 s cycle breaches C \u2264 120.0 s and must clamp to 117.5 s "
-        "(W__avg__ = 29.969 s); **continuous swarm search genuinely beats clamped Webster on its own metric**, "
-        "with ABC reaching **29.510 \u00b1 0.284 s**, PSO 29.726 s, and Hybrid 29.748 s via balanced ~109 s cycles "
-        "(40/50 seeds won, HL = \u22120.450 to \u22120.466 s, p__Holm__ < 0.0001)."
+        "A direct paired 100-seed Wilcoxon test between the leakage-free Val\u2192Test reference grid and analytical "
+        "Webster clarifies the relationship between global landscape optima and stochastic optimization noise. On "
+        "J__eq__, the validation-selected grid beats Webster on **all three regimes**: Easy 33.85 vs. 34.57 s "
+        "(63/100 seeds, HL = \u22120.430 s [\u22120.773, \u22120.183], \u22121.25%, p = 0.00033), Medium 37.38 vs. "
+        "38.50 s (61/100, HL = \u22120.825 s [\u22121.445, \u22120.303], \u22122.14%, p = 0.00456), and Hard 52.49 "
+        "vs. 56.72 s (70/100, HL = \u22123.619 s [\u22125.222, \u22122.044], \u22126.38%, p = 0.000018). Crucially, "
+        "however, on every single regime the grid lowers J__eq__ by **trading higher mean delay W__avg__** "
+        "(+0.254 s Easy, p = 0.00030; +0.596 s Medium, p = 0.000011; +1.446 s Hard, p = 0.000008) for lower "
+        "worst-arm wait W__max__. Furthermore, Webster's lead over raw R = 5 metaheuristics on Easy/Medium J__eq__ "
+        "reflects **residual stochastic overfitting** rather than landscape optimality: raw R = 5 train\u2192OOS "
+        "gaps span +2.31 to +2.98 s on Easy/Medium and +4.63 to +5.19 s on Hard (Table 8), exceeding typical "
+        "inter-method margins."
+    ), ce)
+
+    add_body_p(doc, (
+        "Comparing Table 8 and Table 9 on Hard load (Y = 0.776, C__web,raw__ = 129.66 s > 120 s) establishes a "
+        "clean **non-dominated delay\u2013equity Pareto trade-off** rather than unilateral dominance. Under J__eq__, "
+        "PSO/Hybrid lower cost by \u22122.78 to \u22122.95 s (\u22124.9% to \u22125.2%) relative to clamped Webster "
+        "(56.72 s; unclamped 59.16 s at C = 123.4 s) entirely by reducing worst-arm W__max__ from 61.46 s to "
+        "54.55\u201354.66 s while conceding +0.80 s higher W__avg__ (26.79\u201326.80 vs. 25.99 s). Conversely, under "
+        "Webster's native W__avg__ objective (Table 9 and Fig. 6b), Webster leads Easy W__avg__ by 4.3% (17.59 vs. "
+        "18.28\u201318.83 s), matches metaheuristics on Medium (18.98 vs. 18.83\u201318.98 s), and already cuts "
+        "simulated Hard field delay by 33.0% (25.99 vs. 38.78 s); optimizing W__avg__ directly lets ABC reach "
+        "24.56 \u00b1 0.45 s (\u221236.7% vs. field, adding 3.7 percentage points over Webster; Hybrid/PSO HL = "
+        "\u22121.60 s, 48/50 wins), but at the explicit cost of increasing worst-arm W__max__ to 63.93\u201365.29 s "
+        "(+12.4% above field and +4.0% above clamped Webster). Neither plan dominates across both metrics."
     ), ce)
 
     add_juti_table(
         doc, 8,
-        "Unified 100-seed out-of-sample (OOS) benchmarks across Equity-Delay J_eq (top) and Mean-Delay W_avg (bottom) (N = 50 runs, R = 5 CRN).",
-        ["Level", "Method (Objective Mode)", "Train Mean \u00b1 SD", "OOS Mean \u00b1 SD", "OOS Med (IQR)", "OOS W_avg / W_max", "Cycle C (s)", "Time (s)"],
+        "Primary 100-seed out-of-sample Equity-Delay benchmarks (J_eq = W_avg + 0.5*W_max, N = 50 paired runs, R = 5 CRN, unified 275 s horizon).",
+        ["Level", "Method", "Train Mean \u00b1 SD", "OOS Mean \u00b1 SD", "OOS Med (IQR)", "W_avg (s)", "W_max (s)", "Cycle C (s)"],
         [
-            ["Easy", "Real Existing / Static 25 s (J_eq)", "51.80 / 93.81", "51.51 / 96.76", "51.51 / 96.76", "27.45 / 48.12", "115.1 / 116", "0.01"],
-            ["Easy", "Webster Optimal (C=71.9 s)", "37.54 \u00b1 2.07", "38.65 \u00b1 0.00", "38.65 (0.00)", "20.31 / 36.66", "71.9", "0.01"],
-            ["Easy", "Val\u2192Test Grid [10, 24, 10, 11]", "36.45 (Val50)", "37.58 \u00b1 5.89*", "36.28 (5.28)", "20.76 / 33.64", "71.0", "25k eval*"],
-            ["Easy", "RandomSearch / GA (SBX)", "45.36 / 39.54", "46.99 / 42.12", "46.47 / 40.00", "25.09 / 21.82", "97.5 / 90.9", "5.37 / 4.69"],
-            ["Easy", "**PSO** / ABC / DE (J_eq)", "34.7 / 37.1 / 35.8", "**38.16** / 39.57 / 39.25", "**37.75** / 39.25 / 38.40", "20.77 / 34.78", "74.5 / 81.5", "6.63"],
-            ["Easy", "Hybrid PSO\u2013ABC (J_eq)", "34.97 \u00b1 2.35", "38.51 \u00b1 2.99", "37.74 (0.78)", "20.91 / 35.21", "75.3", "4.88"],
-            ["Med", "Real Existing / **Webster Optimal**", "58.59 / 42.16", "56.62 / **41.91**", "56.62 / **41.91**", "**21.00 / 41.83**", "115.1 / 81.5", "0.01"],
-            ["Med", "Val\u2192Test Grid [10, 32, 10, 12]", "39.59 (Val50)", "40.43 \u00b1 5.59*", "39.67 (5.43)", "21.56 / 37.75", "80.0", "25k eval*"],
-            ["Med", "PSO / ABC / **DE** / GA (J_eq)", "40.5 / 41.4 / 39.9 / 42.8", "42.79 / 43.00 / **42.01** / 44.52", "41.39 / 42.60 / 41.53", "22.29 / 22.15 / 22.05", "87.3 / 85.3", "5.06\u20136.19"],
-            ["Med", "Hybrid / NoScout / NoBee (J_eq)", "39.98 / 39.98 / 40.50", "42.56 / 42.56 / 42.79", "41.46 / 41.46 / 41.39", "22.18 / 40.76", "86.4 / 87.3", "4.99"],
-            ["Hard", "Real Existing / Clamped Webster", "88.45 / 58.63", "88.24 / **58.30**", "88.24 / 58.30", "29.97 / 56.66", "115.1 / 117.5", "0.01"],
-            ["Hard", "Val\u2192Test Grid [10, 50, 10, 19]", "57.53 (Val50)", "57.57 \u00b1 8.24*", "56.46 (9.49)", "30.38 / 54.38", "105.0", "25k eval*"],
-            ["Hard", "RandomSearch / GA (J_eq)", "73.49 / 57.46", "74.17 / 59.90", "73.65 / 58.67", "42.02 / 32.49", "109.0 / 101.8", "6.74 / 5.08"],
-            ["Hard", "**PSO** / ABC / DE (J_eq)", "55.3 / 56.2 / 56.0", "**58.37** / 58.75 / 58.80", "**58.27** / 58.37 / 58.55", "30.81 / 55.14", "106.1 / 104.3", "7.62"],
-            ["Hard", "Hybrid / NoScout / NoBee (J_eq)", "55.37 / 55.37 / 55.26", "58.45 / 58.45 / 58.37", "58.28 / 58.28 / 58.27", "30.79 / 55.33", "107.1 / 106.1", "4.92"],
-            ["W_avg", "Easy: Webster / DE / PSO / Hyb", "\u2014", "20.31 / **20.29** / 20.33 / 20.38", "20.31 / 20.21 / 20.21", "W_max ~36.7\u201342", "71.9 / 83.2\u201384.9", "5\u20137s"],
-            ["W_avg", "Med: **Webster** / DE / Hyb / PSO", "\u2014", "**21.00** / 21.21 / 21.28 / 21.40", "**21.00** / 21.18 / 21.17", "Webster sig. best", "81.5 / 93.4\u201394.3", "5\u20137s"],
-            ["W_avg", "Hard: Clamp Web / **ABC** / PSO / Hyb", "\u2014", "29.97 / **29.51** / 29.73 / 29.75", "29.97 / **29.42** / 29.41", "Swarm beats Web (sig.)", "117.5 / 108.8\u2013109.2", "5\u20137s"],
+            ["Easy", "RealExisting", "46.89 \u00b1 2.13", "47.40 \u00b1 0.00", "47.40 (0.00)", "22.00", "50.81", "115.1"],
+            ["Easy", "Static25s", "72.80 \u00b1 4.69", "73.72 \u00b1 0.00", "73.72 (0.00)", "43.57", "60.30", "116.0"],
+            ["Easy", "**Webster_Optimal**", "35.06 \u00b1 1.75", "**34.57 \u00b1 0.00**", "**34.57 (0.00)**", "**17.59**", "33.96", "71.1"],
+            ["Easy", "Val\u2192Test Grid [10,23,10,12]", "33.20 (Val50)", "33.85 \u00b1 4.25", "33.73 (4.51)", "17.86", "31.98", "71.0"],
+            ["Easy", "RandomSearch", "42.99 \u00b1 2.84", "44.04 \u00b1 2.91", "44.01 (3.99)", "22.49", "43.09", "97.2"],
+            ["Easy", "GA (SBX / Poly-Mut)", "38.02 \u00b1 4.80", "40.59 \u00b1 4.71", "43.11 (8.71)", "19.91", "41.35", "94.6"],
+            ["Easy", "DE (rand/1/bin)", "33.27 \u00b1 2.31", "35.57 \u00b1 2.14", "35.30 (1.71)", "18.37", "34.41", "75.7"],
+            ["Easy", "PSO (Canonical)", "33.37 \u00b1 2.91", "36.08 \u00b1 3.86", "34.90 (1.68)", "18.56", "35.04", "77.2"],
+            ["Easy", "ABC (Canonical)", "35.96 \u00b1 3.58", "37.92 \u00b1 3.40", "36.90 (4.10)", "19.48", "36.88", "81.6"],
+            ["Easy", "Hybrid_PSO_ABC", "33.50 \u00b1 2.95", "36.17 \u00b1 3.77", "34.77 (1.81)", "18.63", "35.08", "77.5"],
+            ["Med", "RealExisting", "49.28 \u00b1 2.70", "48.78 \u00b1 0.00", "48.78 (0.00)", "23.79", "49.99", "115.1"],
+            ["Med", "Static25s", "93.95 \u00b1 6.67", "93.67 \u00b1 0.00", "93.67 (0.00)", "55.00", "77.33", "116.0"],
+            ["Med", "**Webster_Optimal**", "38.70 \u00b1 2.90", "**38.50 \u00b1 0.00**", "**38.50 (0.00)**", "**18.98**", "39.05", "78.3"],
+            ["Med", "Val\u2192Test Grid [10,28,10,13]", "37.37 (Val50)", "37.38 \u00b1 5.18", "36.40 (5.76)", "19.61", "35.54", "77.0"],
+            ["Med", "RandomSearch", "46.13 \u00b1 3.51", "47.38 \u00b1 2.88", "47.49 (3.39)", "23.74", "47.29", "103.8"],
+            ["Med", "GA (SBX / Poly-Mut)", "40.19 \u00b1 4.20", "42.62 \u00b1 3.40", "43.66 (5.62)", "20.52", "44.18", "97.0"],
+            ["Med", "DE (rand/1/bin)", "37.71 \u00b1 2.82", "39.96 \u00b1 2.90", "38.95 (2.74)", "20.12", "39.67", "84.8"],
+            ["Med", "PSO (Canonical)", "37.39 \u00b1 3.35", "40.17 \u00b1 3.27", "38.59 (3.41)", "19.96", "40.42", "85.6"],
+            ["Med", "ABC (Canonical)", "39.12 \u00b1 3.00", "41.19 \u00b1 2.76", "40.21 (5.35)", "20.75", "40.89", "86.6"],
+            ["Med", "Hybrid_PSO_ABC", "37.13 \u00b1 2.86", "40.11 \u00b1 3.24", "38.84 (3.19)", "19.98", "40.27", "85.0"],
+            ["Med", "Hybrid NoScout (Abl.)", "37.12 \u00b1 2.87", "39.89 \u00b1 3.10", "38.65 (2.70)", "19.84", "40.11", "84.8"],
+            ["Med", "Hybrid NoBee (Abl.)", "37.65 \u00b1 4.33", "40.38 \u00b1 4.08", "38.76 (2.98)", "20.04", "40.68", "86.4"],
+            ["Hard", "RealExisting", "65.68 \u00b1 4.01", "67.22 \u00b1 0.00", "67.22 (0.00)", "38.78", "56.89", "115.1"],
+            ["Hard", "Static25s", "118.14 \u00b1 5.22", "119.24 \u00b1 0.00", "119.24 (0.00)", "69.00", "100.49", "116.0"],
+            ["Hard", "Webster_Optimal (Clamped)", "56.06 \u00b1 4.40", "56.72 \u00b1 0.00", "56.72 (0.00)", "25.99", "61.46", "120.0"],
+            ["Hard", "Webster_Unclamped", "58.33 \u00b1 4.49", "59.16 \u00b1 0.00", "59.16 (0.00)", "27.22", "63.89", "123.4"],
+            ["Hard", "Val\u2192Test Grid [10,41,10,19]", "51.53 (Val50)", "52.49 \u00b1 8.46", "50.13 (8.93)", "27.50", "49.98", "96.0"],
+            ["Hard", "RandomSearch", "61.17 \u00b1 6.03", "64.26 \u00b1 6.40", "64.20 (8.52)", "33.77", "60.99", "108.2"],
+            ["Hard", "GA (SBX / Poly-Mut)", "50.72 \u00b1 5.55", "54.90 \u00b1 3.57", "53.66 (1.60)", "28.12", "53.56", "100.3"],
+            ["Hard", "DE (rand/1/bin)", "49.49 \u00b1 3.03", "54.11 \u00b1 1.17", "53.84 (1.05)", "26.81", "54.61", "102.2"],
+            ["Hard", "PSO (Canonical)", "48.89 \u00b1 2.90", "54.07 \u00b1 1.50", "53.63 (1.16)", "26.79", "54.55", "101.0"],
+            ["Hard", "**ABC (Canonical)**", "49.43 \u00b1 2.86", "**54.04 \u00b1 1.39**", "**53.55 (1.22)**", "27.05", "**53.98**", "100.7"],
+            ["Hard", "Hybrid_PSO_ABC", "48.95 \u00b1 2.82", "54.14 \u00b1 1.31", "53.81 (1.55)", "26.80", "54.66", "101.4"],
+            ["Hard", "Hybrid NoScout (Abl.)", "48.93 \u00b1 2.84", "54.28 \u00b1 1.59", "53.71 (1.60)", "26.85", "54.85", "101.5"],
+            ["Hard", "Hybrid NoBee (Abl.)", "48.87 \u00b1 2.87", "54.12 \u00b1 1.62", "53.65 (1.44)", "27.05", "54.15", "100.3"],
         ],
-        [620, 2000, 1280, 1460, 1340, 1240, 960, 700],
+        [560, 2120, 1340, 1380, 1360, 940, 940, 960],
         ["center", "left", "center", "center", "center", "center", "center", "center"]
+    )
+
+    add_juti_table(
+        doc, 9,
+        "Single-objective Mean-Delay (W_avg) benchmarks aligned directly to analytical Webster 1958 (100 unseen test seeds, N = 50 runs, R = 5 CRN).",
+        ["Level", "Method", "OOS W_avg Mean \u00b1 SD", "OOS Med (IQR)", "OOS W_max (s)", "Cycle C (s)"],
+        [
+            ["Easy", "RealExisting", "22.00 \u00b1 0.00", "22.00 (0.00)", "50.81", "115.1"],
+            ["Easy", "**Webster_Optimal**", "**17.59 \u00b1 0.00**", "**17.59 (0.00)**", "**33.96**", "71.1"],
+            ["Easy", "DE (rand/1/bin)", "18.28 \u00b1 0.55", "18.51 (0.82)", "44.34", "91.4"],
+            ["Easy", "Hybrid_PSO_ABC", "18.37 \u00b1 0.55", "18.50 (0.74)", "45.75", "93.8"],
+            ["Easy", "PSO (Canonical)", "18.42 \u00b1 0.55", "18.53 (0.83)", "46.83", "95.7"],
+            ["Easy", "ABC (Canonical)", "18.50 \u00b1 0.59", "18.53 (0.80)", "43.93", "90.7"],
+            ["Easy", "GA (SBX / Poly-Mut)", "18.83 \u00b1 0.86", "18.71 (0.48)", "48.70", "101.6"],
+            ["Med", "RealExisting", "23.79 \u00b1 0.00", "23.79 (0.00)", "49.99", "115.1"],
+            ["Med", "Webster_Optimal", "18.98 \u00b1 0.00", "18.98 (0.00)", "**39.05**", "78.3"],
+            ["Med", "**Hybrid_PSO_ABC**", "**18.83 \u00b1 0.38**", "**18.71 (0.40)**", "51.51", "101.7"],
+            ["Med", "GA (SBX / Poly-Mut)", "18.90 \u00b1 0.40", "18.81 (0.47)", "51.11", "102.9"],
+            ["Med", "DE (rand/1/bin)", "18.92 \u00b1 0.44", "18.79 (0.44)", "50.72", "101.4"],
+            ["Med", "PSO (Canonical)", "18.93 \u00b1 0.82", "18.70 (0.46)", "52.98", "102.9"],
+            ["Med", "ABC (Canonical)", "18.98 \u00b1 0.52", "18.81 (0.53)", "51.94", "103.8"],
+            ["Hard", "RealExisting", "38.78 \u00b1 0.00", "38.78 (0.00)", "**56.89**", "115.1"],
+            ["Hard", "Webster_Optimal (Clamped)", "25.99 \u00b1 0.00", "25.99 (0.00)", "61.46", "120.0"],
+            ["Hard", "Webster_Unclamped", "27.22 \u00b1 0.00", "27.22 (0.00)", "63.89", "123.4"],
+            ["Hard", "**ABC (Canonical)**", "**24.56 \u00b1 0.45**", "24.39 (0.44)", "63.93", "107.1"],
+            ["Hard", "Hybrid_PSO_ABC", "24.63 \u00b1 1.29", "**24.32 (0.44)**", "65.29", "107.3"],
+            ["Hard", "PSO (Canonical)", "24.65 \u00b1 1.28", "24.37 (0.41)", "65.28", "107.3"],
+            ["Hard", "DE (rand/1/bin)", "24.88 \u00b1 1.06", "24.54 (0.60)", "64.00", "106.8"],
+            ["Hard", "GA (SBX / Poly-Mut)", "25.22 \u00b1 2.32", "24.49 (0.74)", "63.58", "106.2"],
+        ],
+        [700, 2600, 1900, 1750, 1350, 1300],
+        ["center", "left", "center", "center", "center", "center"]
     )
 
     add_juti_figure(
         doc, 5, FIG_DIR / "fig5_convergence_all_levels.png",
-        "Unified CRN (R = 5 replications/eval, 600 candidates) convergence curves (mean +/- 1 SD across 50 runs) "
+        "Unified R = 5 CRN convergence curves (600 candidates = 3,000 simulator calls/run, mean +/- 1 SD over 50 runs) "
         "on (a) Easy, (b) Medium, and (c) Hard regimes relative to analytical Webster.",
         width_in=6.60
     )
 
-    add_h2(doc, "4.3. Friedman Ranks, TOST Equivalence, Unconfounded Ablations, and R = 5 CRN Stabilization")
+    add_h2(doc, "4.3. Friedman Ranks, Multi-Margin TOST, Active Ablations, and Equal-Compute Re-Ranking")
     add_body_p(doc, (
-        "Fig. 5 displays training convergence across the 600-candidate budget: PSO and Hybrid PSO\u2013ABC descend "
-        "most rapidly in early evaluations via Clerc\u2013Kennedy momentum, whereas GA converges slower with wider "
-        "spread. Crucially, the k = 5 Friedman omnibus tests (excluding RandomSearch) and Holm-Wilcoxon + TOST "
-        "table (Table 9) decisively prove an **honest null result for Hybrid PSO\u2013ABC**. On Easy J__eq__ "
-        "(\u03c7\u00b2__F__ = 71.23, p = 1.25 \u00d7 10\u207b\u00b9\u2074), PSO ranks best (1.86 vs. Hybrid 2.27, "
-        "p__Holm__ = 0.219 ns); on Medium (\u03c7\u00b2__F__ = 27.95, p = 1.28 \u00d7 10\u207b\u2075), Hybrid (2.45) "
-        "and PSO (2.51) tie mathematically (HL = 0.000 s, W/T/L = 22/6/22, p__Holm__ = 0.949 ns); on Hard "
-        "(\u03c7\u00b2__F__ = 26.95, p = 2.04 \u00d7 10\u207b\u2075), **canonical PSO outperforms Hybrid PSO\u2013ABC** "
-        "(rank 2.19 vs. 2.76, W/T/L = 16/4/30, HL = +0.054 s in PSO's favor, p__Holm__ = 0.044*)."
+        "Fig. 5 shows faster early descent for PSO and Hybrid PSO\u2013ABC under Clerc\u2013Kennedy momentum, whereas GA "
+        "converges more slowly with wider spread. Across k = 5 Friedman omnibus tests (excluding Random Search), "
+        "canonical PSO ranks first on Easy J__eq__ (\u03c7\u00b2__F__ = 57.54, p = 9.52 \u00d7 10\u207b\u00b9\u00b2; "
+        "PSO 2.16 vs. Hybrid 2.39, p__Holm__ = 0.467 ns) and Medium (\u03c7\u00b2__F__ = 33.21, p = 1.08 \u00d7 "
+        "10\u207b\u2076; PSO 2.33 vs. Hybrid 2.52, p__Holm__ = 0.548 ns), while on Hard (\u03c7\u00b2__F__ = 1.74, "
+        "p = 0.784 ns) all five continuous optimizers are statistically indistinguishable (ranks 2.79\u20133.11)."
     ), ce)
 
     add_juti_figure(
         doc, 6, FIG_DIR / "fig6_boxplot_complexities.png",
-        "100-seed out-of-sample distributions (N = 50 runs) across (a) primary J_eq vs. Webster and leakage-free "
-        "Val->Test grid, and (b) single-objective W_avg demonstrating clamped Webster inferiority under Hard surge.",
+        "100-seed out-of-sample distributions (N = 50 runs) across (a) Equity-Delay J_eq vs. Webster and leakage-free "
+        "Val->Test grid, and (b) single-objective W_avg illustrating the Hard delay-equity Pareto trade-off.",
         width_in=6.60
     )
 
     add_body_p(doc, (
-        "Applying Wilcoxon TOST equivalence bounds (\u0394__eq__ = \u00b11.0 s [[cite:38]], Table 9) establishes "
-        "**strict statistical equivalence** rather than merely failing to reject the null: Hybrid PSO\u2013ABC "
-        "and PSO are TOST-equivalent at every complexity level in both J__eq__ (p__TOST__ \u2264 0.0001) and "
-        "W__avg__ (p__TOST__ < 0.0001), as are Hybrid vs. DE on Medium/Hard (p__TOST__ \u2264 0.0029) and "
-        "Hybrid vs. ABC on Hard (p__TOST__ < 0.0001). Component ablations (Fig. 7a) explain why: Phase-3 "
-        "NoScout produces 50/50 exact ties with Complete Hybrid (stagnation \u2265 20 never reached in \u226415 "
-        "hybrid generations), while disabling Phase-2 elite bee search (NoBee, removing 114\u2013116 accepted "
-        "coordinate perturbations) leaves OOS performance statistically equivalent to Complete Hybrid (Med HL = "
-        "0.000 s, p__TOST__ = 0.0001; Hard HL = +0.054 s favoring NoBee/PSO, p__TOST__ < 0.0001). Conversely, "
-        "upgrading from R = 1 to R = 5 CRN replications per candidate evaluation cuts 100-seed OOS J__eq__ "
-        "overfitting substantially (\u22122.28 to \u22123.06 s on Medium; \u22122.18 to \u22122.23 s on Hard) while "
-        "slashing Hard PSO/Hybrid run-to-run SD by 76%\u201379% (3.66 \u2192 0.78 s; 3.58 \u2192 0.85 s)."
+        "To ground equivalence testing in simulator physics rather than an arbitrary constant, local finite-difference "
+        "evaluation of |\u2202J/\u2202g| over 100 unseen test seeds shows that a single-arm \u00b10.5 s controller "
+        "quantization step shifts J__eq__ and W__avg__ by 0.61%\u20132.12% (0.16\u20130.71 s), while worst-case "
+        "joint 4-arm \u00b10.5 s rounding shifts cost by 1.12%\u20135.82% (0.29\u20131.97 s). Accordingly, Table 10 "
+        "reports scale-invariant relative TOST bounds at **\u00b13%** (tight quantization band) and **\u00b15%** "
+        "(joint rounding band) alongside absolute \u00b11.0, \u00b11.5, and \u00b12.0 s sensitivity [[cite:39]]. "
+        "**Hybrid PSO\u2013ABC is equivalent to canonical PSO and DE across all five margins** (HL shifts within "
+        "\u22120.67% to +0.23%, p__TOST__ \u2264 0.0011 even at \u00b13% and \u00b11.0 s). With stagnation limit 4, "
+        "Phase-3 scouts genuinely trigger 4.9 resets/run on Medium (113.4 accepted bee updates) and 4.8 resets/run "
+        "on Hard (112.5 bee updates), yet disabling either mechanism (NoScout or NoBee) remains equivalent within "
+        "\u00b13% and \u00b11.0 s (p__TOST__ \u2264 0.0001). Against Webster, multi-margin sensitivity removes "
+        "threshold ambiguity: Medium W__avg__ (\u22121.11%) is equivalent under all five margins, Easy W__avg__ "
+        "(+4.29% favoring Webster) exceeds \u00b13% (p = 0.999) and \u00b15% (p = 0.109), and Hard W__avg__ "
+        "(\u22121.605 s, \u22126.17%) lies outside \u00b13% (0.78 s) and \u00b15% (1.30 s, p = 0.9999) yet flips "
+        "to equivalent at absolute \u00b12.0 s (p = 0.0000)."
+    ), ce)
+
+    add_body_p(doc, (
+        "Equal-compute variance and overfitting ablations (3,000 simulator calls/run across N = 50 runs, Fig. 7a) "
+        "isolate the true source of generalization quality. Upgrading from R = 1 (3,000 candidates) to R = 5 CRN "
+        "(600 candidates) cuts Medium OOS cost by \u22123.23 s (PSO) and \u22122.44 s (Hybrid) and Hard OOS cost "
+        "by \u22121.69 to \u22121.76 s with 50%\u201368% lower SD. Re-allocating 200 of those 3,000 calls to **Top-10 "
+        "Elite Validation Re-Ranking** (R = 5 @ 560 + 10 distinct elites evaluated on 20 held-out validation seeds "
+        "4000\u20134019 = 3,000 sims) further reduces residual overfitting across all three regimes: **median PSO "
+        "J__eq__ drops from 34.90 (IQR 1.68) to 33.98 s (IQR 0.41) on Easy** (HL = \u22120.541 s, p = 0.00002, "
+        "39/50 runs below Webster 34.57 s), **from 38.59 (IQR 3.41) to 37.51 s (IQR 0.94) on Medium** (HL = "
+        "\u22120.649 s, p < 0.000001, 38/50 below Webster 38.50 s), and **mean Hard PSO/Hybrid improve to "
+        "53.60 \u00b1 1.02 s and 53.55 \u00b1 0.84 s** (49\u201350/50 below Webster; p \u2264 0.0006), bringing "
+        "median Easy/Medium PSO within 0.13 s of the 25,250-eval grid while Hybrid remains indistinguishable from "
+        "PSO. Conversely, raising CRN to R = 15 @ 200 (3,000 sims) cuts the train\u2013OOS gap to 0.40\u20132.13 s "
+        "but starves evolutionary generations (~6.7 generations), degrading DE (+3.91 to +4.60 s) and Hybrid "
+        "(+1.17 to +1.78 s)."
     ), ce)
 
     add_juti_table(
-        doc, 9,
-        "Friedman (k = 5 excl. Random), Holm-corrected Wilcoxon (family m), and Wilcoxon TOST (+/-1.0 s) across N = 50 runs (bold p_Holm = sig., bold p_TOST = equiv.).",
-        ["Level / Mode: Pair (Family m)", "W / T / L (M1)", "HL Shift [95% CI]", "p_Holm", "Paired d_z", "BF Var p", "p_TOST (1.0 s)", "Stat. Inference"],
+        doc, 10,
+        "Paired Holm-Wilcoxon and multi-margin TOST equivalence tests (+/-3% and +/-5% derived from |dJ/dg|, plus +/-1.0/1.5/2.0 s sensitivity; N = 50 runs; bold p_TOST <= 0.05 = equiv.).",
+        ["Level / Mode: Pair (Family m)", "W / T / L", "HL Shift (% Ref)", "p_Holm", "p_TOST (\u00b13%)", "p_TOST (\u00b15%)", "p_TOST 1.0/1.5/2.0s", "Inference"],
         [
-            ["Easy J_eq: Hybrid vs. PSO (m=6)", "14 / 13 / 23", "+0.023 [-0.002, +0.123]", "0.2189 (ns)", "+0.103", "0.443", "**<0.0001**", "Equivalent (ns)"],
-            ["Easy J_eq: Hybrid vs. ABC (m=6)", "40 / 0 / 10", "-1.230 [-1.857, -0.721]", "**<0.0001**", "-0.344", "0.377", "0.824", "Hybrid > ABC"],
-            ["Easy J_eq: Hybrid vs. DE / GA (m=6)", "33/1/16 | 42/1/7", "-0.526 | -3.248", "**0.0024** | **0.0**", "-0.18 | -0.62", "0.40 | 0.00", "**0.0177** | 0.998", "Hyb > DE (Equiv), GA"],
-            ["Easy J_eq: Hybrid vs. Webster (m=3)", "42 / 0 / 8", "-0.787 [-0.952, -0.510]", "**0.0002**", "-0.045", "0.014", "**0.0058**", "Hyb > Web (Within 1s)"],
-            ["Med J_eq: Hybrid vs. PSO (m=6)", "22 / 6 / 22", "+0.000 [-0.130, +0.123]", "0.9488 (ns)", "-0.077", "0.662", "**0.0001**", "Exact Parity (Equiv)"],
-            ["Med J_eq: Hybrid vs. ABC / DE (m=6)", "34/0/16 | 32/0/18", "-0.757 | -0.133", "0.128 | 0.798", "-0.14 | +0.17", "0.53 | 0.10", "0.213 | **0.0029**", "Hyb \u2248 DE (Equiv)"],
-            ["Med J_eq: Hybrid vs. Webster (m=3)", "28 / 0 / 22", "+0.035 [-0.477, +0.542]", "1.0000 (ns)", "+0.240", "0.000", "**0.0028**", "Equivalent to Web"],
-            ["Med J_eq: NoScout / NoBee (m=2)", "0/50/0 | 22/6/22", "0.000 | 0.000", "1.000 | 1.000", "0.00 | -0.08", "1.00 | 0.66", "**0.0** | **0.0001**", "Zero Ablation Effect"],
-            ["Hard J_eq: Hybrid vs. PSO (m=6)", "16 / 4 / 30", "+0.054 [+0.006, +0.129]", "**0.0441** (PSO)", "+0.232", "0.551", "**<0.0001**", "PSO Edges & Equiv"],
-            ["Hard J_eq: Hybrid vs. ABC / DE (m=6)", "27/0/23 | 32/0/18", "-0.096 | -0.202", "0.241 | **0.009**", "-0.20 | -0.40", "0.30 | 0.18", "**<0.0001**", "Equiv Across Solvers"],
-            ["Hard J_eq: Hybrid vs. Webster (m=3)", "26 / 0 / 24", "+0.039 [-0.082, +0.173]", "1.0000 (ns)", "+0.199", "0.000", "**<0.0001**", "Equiv on Baseline"],
-            ["Hard J_eq: Hybrid vs. RealEx (m=3)", "50 / 0 / 0", "-29.908 [-30.03, -29.77]", "**<0.0001**", "**-38.25**", "0.000", "1.000", "-33.9% Field Cut"],
-            ["Hard J_eq: NoScout / NoBee (m=2)", "0/50/0 | 16/4/30", "0.000 | +0.054", "1.000 | **0.044**", "0.00 | +0.23", "1.00 | 0.55", "**<0.0001**", "NoBee Matches/Beats"],
-            ["W_avg Med: Hybrid vs. Webster (m=3)", "12 / 0 / 38", "+0.196 [+0.111, +0.328]", "**<0.0001** (Web)", "+0.440", "0.000", "**<0.0001**", "Webster Beats Hyb"],
-            ["**W_avg Hard: Hybrid vs. Webster (m=3)**", "**40 / 0 / 10**", "**-0.450 [-0.573, -0.283]**", "**<0.0001** (Hyb)", "**-0.441**", "0.000", "**<0.0001**", "Swarm Beats Clamped Web"],
-            ["**W_avg Hard: PSO vs. Webster (m=3)**", "**40 / 0 / 10**", "**-0.466 [-0.587, -0.312]**", "**<0.0001** (PSO)", "**-0.483**", "0.000", "**<0.0001**", "PSO Beats Clamped Web"],
+            ["Easy J_eq: Hybrid vs. PSO (m=6)", "17/5/28", "+0.026 (+0.07%)", "0.5938 (ns)", "**0.0000**", "**0.0000**", "**0.0/0.0/0.0**", "Equiv (all 5)"],
+            ["Easy J_eq: Hybrid vs. DE (m=6)", "32/0/18", "\u22120.127 (\u22120.36%)", "0.5938 (ns)", "**0.0011**", "**0.0008**", "**0.001/0.001/0.001**", "Equiv (all 5)"],
+            ["Easy J_eq: Hybrid vs. ABC (m=6)", "39/0/11", "\u22121.830 (\u22124.83%)", "**0.0055**", "0.9185", "0.4429", "0.96/0.75/0.37", "Hybrid < ABC"],
+            ["Easy J_eq: Hybrid vs. GA (m=6)", "40/0/10", "\u22124.716 (\u221211.6%)", "**<0.0001**", "0.9997", "0.9899", "1.0/1.0/0.99", "Hybrid < GA"],
+            ["Easy J_eq: Hybrid vs. Web (m=4)", "23/0/27", "+0.393 (+1.14%)", "0.2913 (ns)", "0.0581", "**0.0043**", "0.06/**0.008/0.002**", "Equiv (\u00b15%)"],
+            ["Med J_eq: Hybrid vs. PSO (m=6)", "21/1/28", "+0.043 (+0.11%)", "0.6361 (ns)", "**0.0000**", "**0.0000**", "**0.0/0.0/0.0**", "Equiv (all 5)"],
+            ["Med J_eq: Hybrid vs. DE (m=6)", "28/0/22", "\u22120.075 (\u22120.19%)", "0.6361 (ns)", "**0.0006**", "**0.0000**", "**0.001/0.000/0.0**", "Equiv (all 5)"],
+            ["Med J_eq: Hybrid vs. Web (m=4)", "21/0/29", "+0.788 (+2.05%)", "0.0892 (ns)", "0.2543", "0.1075", "0.31/0.15/0.09", "Inconclusive (noise)"],
+            ["Med J_eq: NoScout / NoBee (m=2)", "25/2/23 | 22/1/27", "+0.00 | +0.05", "0.95 | 0.75", "**0.0000**", "**0.0000**", "**0.0/0.0/0.0**", "Equiv (all 5)"],
+            ["Hard J_eq: Hybrid vs. PSO (m=6)", "22/6/22", "+0.019 (+0.04%)", "1.0000 (ns)", "**0.0000**", "**0.0000**", "**0.0/0.0/0.0**", "Equiv (all 5)"],
+            ["Hard J_eq: Hybrid vs. ABC/DE (m=6)", "25/0/25 | 27/0/23", "+0.06 | \u22120.06", "1.0 | 1.0", "**0.0000**", "**0.0000**", "**0.0/0.0/0.0**", "All 5 Tied"],
+            ["Hard J_eq: NoScout / NoBee (m=2)", "21/3/26 | 23/3/24", "\u22120.04 | +0.03", "0.88 | 0.88", "**0.0000**", "**0.0000**", "**0.0/0.0/0.0**", "Equiv (all 5)"],
+            ["**Hard J_eq: Hybrid vs. Web (m=4)**", "**49/0/1**", "**\u22122.777 (\u22124.90%)**", "**<0.0001**", "1.0000", "0.3545", "1.0/1.0/1.0", "Pareto Equity Shift"],
+            ["Hard J_eq: Hybrid vs. RealEx (m=4)", "50/0/0", "\u221213.28 (\u221219.8%)", "**<0.0001**", "1.0000", "1.0000", "1.0/1.0/1.0", "Field Reduction"],
+            ["Easy W_avg: Hybrid vs. Web (m=4)", "5/0/45", "+0.754 (+4.29%)", "**<0.0001**", "0.9986", "0.1093", "**0.003/0.0/0.0**", "Web Leads (4.3%)"],
+            ["Med W_avg: Hybrid vs. Web (m=4)", "39/0/11", "\u22120.211 (\u22121.11%)", "**0.0032**", "**0.0000**", "**0.0000**", "**0.0/0.0/0.0**", "Equiv (all 5)"],
+            ["**Hard W_avg: Hybrid vs. Web (m=4)**", "**48/0/2**", "**\u22121.605 (\u22126.17%)**", "**<0.0001**", "1.0000", "0.9999", "1.0/0.97/**0.0**", "Pareto Delay (\u2265\u00b15%)"],
+            ["**Hard W_avg: PSO vs. Web (m=4)**", "**48/0/2**", "**\u22121.595 (\u22126.13%)**", "**<0.0001**", "1.0000", "0.9992", "1.0/0.92/**0.0**", "Pareto Delay (\u2265\u00b15%)"],
         ],
-        [2040, 960, 1580, 1020, 760, 720, 880, 1640],
+        [1920, 880, 1340, 860, 840, 840, 1460, 1460],
         ["left", "center", "center", "center", "center", "center", "center", "left"]
     )
 
-    add_h2(doc, "4.4. Multi-Parameter Sensitivity and Engineering Re-Timing Analysis")
+    add_h2(doc, "4.4. Structural Parameter Sensitivity, Dual 2-D Regime Trends, and Engineering Re-Timing")
     add_body_p(doc, (
-        "All 36 parametric sensitivity sweeps (10 paired runs \u00d7 50 OOS seeds each = 1,440 optimizer runs, "
-        "Table 10 and Fig. 7b) isolate the physical regimes that favor swarm timing over Webster. Crucially, "
-        "fixing the optimizer bound bug confirms genuine sensitivity to active minimum green bounds: lowering "
-        "G__min__ from 10.0 to 7.0 s enables metaheuristics to compress Hard J__eq__ from 58.23 to 53.53\u2013"
-        "53.61 s (vs. Webster 58.94 s) and Medium from 42.13 to 36.10 s, because optimal SOUTH/NORTH splits "
-        "genuinely lie on G__min__. Conversely, raising pedestrian clearance to G__min__ = 15.0 s on Hard causes "
-        "clamped Webster's cycle projection to break down violently (J__eq__ surging to **107.36 s**), while PSO "
-        "and Hybrid hold **69.80\u201370.05 s (\u221237.6 s failure rescue)**. Across capacity perturbations "
-        "(sat_scale \u2208 [0.80\u00d7, 1.25\u00d7], conservatively bracketing CV and side-friction errors) and "
-        "lost-time sweeps (L \u2208 [12, 24] s), analytical Webster holds slight advantage at moderate loads unless "
-        "L \u2265 24 s (Medium Webster 50.25 vs. Hybrid 47.35 s) or peak constraints activate on Hard."
+        "Because comparative margins between analytical Webster and metaheuristics depend directly on physical "
+        "model constants (critical flow ratio Y, lost time L, minimum green G__min__, saturation scaling, and "
+        "LTOR bypass), Table 11 and Fig. 7b\u2013d report 40 parametric sensitivity sweeps alongside **separate 2-D "
+        "(Y, L) operating regime maps for both J__eq__ and W__avg__** (N = 20 paired runs/cell, 95% bootstrap CIs). "
+        "Separating the two objectives prevents conflating cycle-constraint activation with equity re-weighting. "
+        "At Y = 0.776 and L = 12 s (Fig. 7c\u2013d), raw Webster cycle length is C__web,raw__ = 102.9 s < 120 s "
+        "(unclamped): under J__eq__, PSO lowers cost by +1.61 s [+1.02, +2.22] (+3.2%, p = 0.0001) solely via "
+        "the 0.5\u00b7W__max__ equity term, whereas under W__avg__ Webster actually leads PSO by \u22120.26 s "
+        "[\u22120.44, \u22120.08] (\u22121.2%, p = 0.019). Across all six cycle-clamped cells where C__web,raw__ "
+        "> 120 s (* in Fig. 7c\u2013d: Y = 0.661 at L = 24 s; Y = 0.719 at L \u2265 20 s; Y = 0.776 at L \u2265 16 s), "
+        "PSO improves both J__eq__ (+2.64 to +4.86 s, +4.1%\u20138.6%, all p < 0.0001) and W__avg__ (+0.50 to "
+        "+2.49 s, +1.7%\u201310.1%, all p \u2264 0.0007). Meanwhile, lowering G__min__ from 10.0 to 7.0 s activates "
+        "the lower bound strongly (\u22126.2 to \u22127.2 s vs. Webster on Hard), raising pedestrian clearance to "
+        "G__min__ = 15.0 s keeps proportional-shedding clamped Webster (61.47 s; unclamped 60.27 s) close to PSO "
+        "(60.87 s) and ABC (60.96 s), and replacing cyclostationary waves with uniform Poisson arrivals leaves "
+        "algorithmic equivalence and peak rankings invariant (Table 11)."
     ), ce)
 
     add_juti_figure(
         doc, 7, FIG_DIR / "fig7_ablation_and_sensitivity.png",
-        "Ablations and active-bound sensitivity: (a) R = 5 vs. R = 1 CRN overfitting suppression and "
-        "TOST-equivalent NoScout/NoBee ablations; (b) G_min sweep (7 to 15 s) with active optimizer bounds "
-        "showing Hard Webster surge (107.36 s) vs. stable PSO/Hybrid (69.8-70.1 s) at G_min = 15.0 s.",
+        "Equal-compute overfit mitigation, bound sensitivity, and separate dual 2-D regime maps: "
+        "(a) 3,000-sim parity comparing R = 5 Base, R = 5 + Top-10 Elite Re-Ranking, and R = 15 (PSO, N = 50); "
+        "(b) G_min sweep (7 to 15 s); (c) 2-D J_eq trend and (d) 2-D W_avg trend (Delta = Web - PSO, N = 20; * = C_web > 120 s clamped).",
         width_in=6.60
     )
 
     add_juti_table(
-        doc, 10,
-        "Multi-parameter sensitivity audit (36 sweeps x 10 paired runs x 50 OOS seeds; active G_min/sat_scale/L bounds).",
-        ["Sweep Parameter", "Tested Value", "Regime", "Webster OOS", "PSO OOS", "ABC OOS", "Hybrid OOS", "Key Insight"],
+        doc, 11,
+        "Selected parametric sensitivity sweeps (50 OOS seeds) and dual 2-D (Y, L) operating regime highlights (N = 20, 95% CIs).",
+        ["Parameter / Regime Cell", "Setting", "Web Clamp (Uncl.)", "PSO OOS", "ABC / Hybrid OOS", "Primary Observation"],
         [
-            ["G_min_sec", "7.0 / 10.0 / 12.0 s", "Hard", "58.9 / 57.7 / 61.1", "53.5 / 58.2 / 61.8", "54.2 / 58.3 / 62.1", "53.6 / 58.2 / 61.6", "True lower bound active at 7s"],
-            ["**G_min_sec**", "**15.0 s (Pedestrian)**", "Med / **Hard**", "50.31 / **107.36**", "49.60 / **70.05**", "50.44 / 70.48", "49.83 / **69.80**", "Swarm rescues Web failure (-37.6 s)"],
-            ["alpha_eq", "0.0 / 0.25 / 1.0", "Hard", "29.7 / 43.7 / 85.7", "30.0 / 44.3 / 85.0", "29.4 / 44.0 / 85.3", "30.5 / 44.2 / 85.2", "Parity holds across equity weights"],
-            ["legacy W+2Q", "alpha_Q = 2.0", "Med / Hard", "64.49 / 114.13", "66.98 / 115.39", "66.54 / 113.04", "66.03 / 115.56", "Little's Law collinearity verified"],
-            ["sat_scale", "0.80x / 1.00x / 1.25x", "Med", "54.3 / 41.5 / 35.1", "53.2 / 42.1 / 34.3", "53.3 / 41.8 / 36.0", "53.0 / 43.2 / 34.3", "Swarm beats Web at 0.80x & 1.25x"],
-            ["sat_scale", "0.80x / 1.15x / 1.25x", "Hard", "83.6 / 49.8 / 43.8", "84.6 / 48.2 / 43.9", "84.8 / 47.9 / 43.1", "84.5 / 49.5 / 43.1", "Qualitative findings robust to CV error"],
-            ["lost_time_L", "12 / 16 / 20 / 24 s", "Med", "37.8 / 41.5 / 44.3 / 50.3", "38.9 / 42.1 / 45.5 / 48.6", "37.7 / 41.8 / 45.0 / 49.2", "37.2 / 43.2 / 44.6 / **47.4**", "Swarm beats Web when L = 24 s"],
+            ["G_min (Hard)", "7.0 s", "57.94 (58.34)", "51.69", "51.31 / 50.70", "Lower bound strongly active"],
+            ["G_min (Hard)", "15.0 s", "61.47 (60.27)", "60.87", "60.96 / 62.21", "Clamped Web matches PSO/ABC"],
+            ["Arrival Mode (Med)", "Uniform vs. Cyclo", "38.78 vs. 37.42", "39.83 vs. 39.89", "39.81 vs. 40.35 (Hyb)", "Parity invariant to waveform"],
+            ["Arrival Mode (Hard)", "Uniform vs. Cyclo", "59.04 vs. 55.75", "54.97 vs. 52.51", "54.59 vs. 52.53 (Hyb)", "Peak gap persists on Uniform"],
+            ["sat_scale (Hard)", "0.80x / 1.25x", "80.50 / 42.55", "76.03 / 41.40", "75.73 / 40.52 (ABC)", "Qualitative ranking robust \u00b120%"],
+            ["lost_time L (Med)", "12 s / 24 s", "35.31 / 47.51", "36.40 / 46.21", "36.62 / 45.68 (Hyb)", "High L favors swarm search"],
+            ["2-D Unclamped (Y=0.776, L=12)", "C_raw = 102.9 s", "J: 50.45 | W: 21.70", "J: 48.84 | W: 21.96", "\u0394J=+1.61 | \u0394W=\u22120.26", "Equity shift only (Web leads W)"],
+            ["2-D Clamped (Y=0.776, L=16*)", "C_raw = 129.8 s", "J: 55.76 | W: 25.70", "J: 53.11 | W: 24.16", "\u0394J=+2.64 | \u0394W=+1.54", "Cycle cap shifts both J and W"],
+            ["2-D Clamped (Y=0.661, L=24*)", "C_raw = 121.1 s", "J: 56.71 | W: 24.82", "J: 51.85 | W: 22.32", "\u0394J=+4.86 | \u0394W=+2.49", "Largest clamped gap (p<0.0001)"],
         ],
-        [1140, 1480, 800, 1280, 1140, 1140, 1160, 1460],
-        ["left", "center", "center", "center", "center", "center", "center", "left"]
+        [2040, 1280, 1480, 1340, 1660, 1800],
+        ["left", "center", "center", "center", "center", "left"]
     )
 
     add_body_p(doc, (
-        "Table 11 and Fig. 8 convert Hard stress results into operational engineering guidelines. Against the "
-        "deployed 115.1 s field controller (OOS mean wait W__avg__ = 51.78 s, worst-arm W__max__ = 72.92 s, "
-        "J__eq__ = 88.24 s), both clamped Webster (C = 117.5 s, W__avg__ = 29.97 s) and metaheuristics under "
-        "J__eq__ mode (Hybrid C = 107.1 s, PSO C = 106.1 s, ABC C = 104.3 s) reduce total intersection delay "
-        "by ~40.5%\u201342.1%, while compressing minor-leg red wait spans (Fig. 8b) and holding W__max__ lower "
-        "than Webster (54.89\u201355.33 s vs. 56.66 s). When minimizing W__avg__ directly, **ABC (C = 109.2 s, "
-        "[10.00, 56.20, 10.00, 17.02] s)** lowers mean delay to **29.51 s (\u221243.0% vs. field)**, beating clamped "
-        "Webster's 29.97 s statistically. Practically, engineers can deploy analytical Webster timing for light "
-        "unconstrained daytime traffic (Easy/Medium), and switch to swarm optimization (canonical PSO or ABC "
-        "with R \u2265 5 CRN) whenever cycle caps or high pedestrian G__min__ bounds force Webster clamping."
+        "Table 12 and Fig. 8 summarize the **model-conditional Hard-regime timing trade-offs** (noting that exact "
+        "percentage reductions relative to the 115.1 s field timing depend directly on calibrated F__calib__, L, "
+        "and LTOR assumptions). Clamped Webster (C = 120.0 s) reduces simulated W__avg__ from 38.78 to 25.99 s "
+        "(\u221233.0%) while raising worst-arm W__max__ from 56.89 to 61.46 s (+8.0%; unclamped C = 123.4 s degrades "
+        "both to 27.22 / 63.89 s). Optimizing J__eq__ yields compact ~101 s cycles: PSO ([10.01, 44.63, 10.31, "
+        "20.09] s, C = 101.0 s) delivers W__avg__ = 26.79 s (\u221230.9%) while keeping **W__max__ = 54.55 s** "
+        "(\u22124.1% below field and \u22126.91 s below clamped Webster; Hybrid C = 101.4 s yields nearly identical "
+        "26.80 / 54.66 s). Conversely, optimizing W__avg__ directly lets ABC (C = 107.1 s, [10.09, 51.73, 10.00, "
+        "19.30] s) lower mean delay further to 24.56 s (\u221236.7% vs. field, \u22121.43 s vs. clamped Webster), "
+        "but pushes worst-arm W__max__ to 63.93 s (+12.4% above field). Selecting between these plans is therefore "
+        "an engineering policy choice along the delay\u2013equity Pareto frontier."
     ), ce)
 
     add_juti_table(
-        doc, 11,
-        "Operational engineering timing comparison under Hard 1.35x stress (C <= 120 s, L = 16.0 s, 100-seed OOS).",
-        ["Approach / Delay Metric", "Real Existing (115.1 s)", "Clamp Webster (117.5 s)", "PSO [J_eq] (106.1 s)", "Hybrid [J_eq] (107.1 s)", "ABC [W_avg] (109.2 s)"],
+        doc, 12,
+        "Model-conditional operational timing trade-offs under Hard 1.35x stress (C <= 120 s, L = 16.0 s, 100-seed OOS; non-dominated Pareto plans).",
+        ["Approach / Delay Metric", "Real Existing (115.1\u00a0s)", "Clamp Webster (120.0\u00a0s)", "Uncl. Webster (123.4\u00a0s)", "PSO [J_eq] (101.0\u00a0s)", "ABC [W_avg] (107.1\u00a0s)"],
         [
-            ["EAST (3L) Green / Non-Green", "41.32 / 73.78 s", "60.00 / 57.50 s", "51.01 / 55.11 s", "51.72 / 55.35 s", "56.20 / **53.03 s**"],
-            ["WEST (3L) Green / Non-Green", "30.62 / 84.48 s", "21.30 / 96.20 s", "19.10 / **87.02 s**", "19.36 / 87.71 s", "17.02 / 92.21 s"],
-            ["NORTH (2L) Green / Non-Green", "15.88 / 99.22 s", "10.20 / 107.30 s", "10.00 / **96.12 s**", "10.00 / 97.07 s", "10.00 / 99.23 s"],
-            ["SOUTH (2L) Green / Non-Green", "11.28 / 103.82 s", "10.00 / 107.50 s", "10.00 / **96.12 s**", "10.00 / 97.07 s", "10.00 / 99.23 s"],
-            ["**OOS W_avg (s/veh)**", "51.78 s", "29.97 s (\u221242.1%)", "30.81 s (\u221240.5%)", "30.79 s (\u221240.5%)", "**29.51 s (\u221243.0%)**"],
-            ["**OOS Worst W_max (s/veh)**", "72.92 s", "56.66 s (\u221222.3%)", "**55.14 s (\u221224.4%)**", "55.33 s (\u221224.1%)", "64.82 s (W_avg only)"],
+            ["EAST (3L) Green / Non-Green", "41.32 / 73.78 s", "59.80 / 60.20 s", "60.00 / 63.40 s", "44.63 / 56.41 s", "51.73 / **55.39 s**"],
+            ["WEST (3L) Green / Non-Green", "30.62 / 84.48 s", "23.10 / 96.90 s", "25.30 / 98.10 s", "20.09 / **80.95 s**", "19.30 / 87.82 s"],
+            ["NORTH (2L) Green / Non-Green", "15.88 / 99.22 s", "11.10 / 108.90 s", "12.10 / 111.30 s", "10.01 / **91.03 s**", "10.09 / 97.03 s"],
+            ["SOUTH (2L) Green / Non-Green", "11.28 / 103.82 s", "10.00 / 110.00 s", "10.00 / 113.40 s", "10.31 / **90.73 s**", "10.00 / 97.12 s"],
+            ["**OOS W_avg (s/veh)**", "38.78 s", "25.99 s (\u221233.0%)", "27.22 s (\u221229.8%)", "26.79 s (\u221230.9%)", "**24.56 s (\u221236.7%)**"],
+            ["**OOS Worst W_max (s/veh)**", "56.89 s", "61.46 s (+8.0%)", "63.89 s (+12.3%)", "**54.55 s (\u22124.1%)**", "63.93 s (+12.4%)"],
         ],
-        [2000, 1520, 1520, 1520, 1520, 1520],
+        [1940, 1560, 1540, 1540, 1500, 1520],
         ["left", "center", "center", "center", "center", "center"]
     )
 
     add_juti_figure(
         doc, 8, FIG_DIR / "fig8_domain_impact_and_red_time.png",
-        "Operational impact over 100 unseen test seeds: (a) mean intersection delay W_avg across Easy, Medium, "
-        "and Hard regimes relative to deployed 115.1 s timing; (b) per-approach non-green wait span (red + 4.0 s "
-        "intergreen) under Hard surge showing compressed balanced wait relative to field and clamped Webster plans.",
+        "Model-conditional operational impact over 100 unseen test seeds: (a) mean intersection delay W_avg across Easy, Medium, "
+        "and Hard regimes relative to deployed 115.1 s timing; (b) per-approach non-green wait span under Hard stress surge.",
         width_in=6.60
     )
 
     add_h2(doc, "4.5. Limitations and Threats to Validity")
     add_body_p(doc, (
         "Six methodological limitations require explicit disclosure. First, field sampling covers 11 min 33 s of "
-        "daytime recording at a single junction; our Hard regime is a parametric 1.35\u00d7 multiplier preserving "
-        "daytime proportions rather than measured evening video (which could reverse arterial asymmetry). Second, "
-        "field wave gaps spanned 111.29\u2013116.44 s across eight transitions and municipal Dishub timing logs "
-        "were unavailable, leaving open possible minor semi-actuation around the ~115.1 s baseline. Third, CV "
-        "annotations across all three tiers reflect a single human annotator without multi-rater agreement scoring, "
-        "and dense static RHK motorcycle clusters exhibit \u221216.4% OOS frame bias (though verified moving recall "
-        "93.8% caps downstream PCU shifts to \u22122.07%). Fourth, uniform Poisson arrivals over-predict standing "
-        "delayed queues on coordinated upstream EAST arterials (61.9%\u201371.8% pooled MAPE) because upstream "
-        "platoons (R__p__ = 1.15\u20131.53) and 44 m FOV clipping were present in field footage, whereas blind "
-        "Midday WEST prediction succeeded within 7.92%. Fifth, vertical FOV edges censored NORTH/SOUTH queues. "
-        "Sixth, our discrete-time point-queue simulator has not yet been cross-validated inside microscopic "
-        "car-following suites such as SUMO [[cite:13]]."
+        "daytime video at a single junction; the Hard regime is a parametric 1.35\u00d7 multiplier preserving "
+        "daytime directional shares rather than empirical evening video. Second, wave transitions spanned "
+        "111.29\u2013116.44 s across eight intervals without municipal controller logs, leaving open minor "
+        "semi-actuated jitter around C = 115.1 s. Third, three-tier manual CV verification reflects a single "
+        "annotator without inter-rater agreement scoring, and static RHK motorcycle clusters retain \u221216.4% "
+        "frame recall bias (though 93.8% moving crossing recall limits downstream PCU shift to \u22122.07%). "
+        "Fourth, blind queue validation rests on two approaches (EAST and WEST) where matched-FOV EAST still "
+        "over-predicts by +52.8% (1.53\u00d7), sparse WEST deciles (~5.8 veh/bin, \u00b141.5% Poisson noise) "
+        "degrade WEST under the cyclostationary feeder assuming fixed C__up__ = 115.1 s, and ByteTrack attrition "
+        "biases paired delays downward on both EAST and canopy-occluded WEST. Fifth, vertical edges truncate "
+        "NORTH/SOUTH upstream queues. Sixth, the discrete-time point-queue surrogate has not yet been "
+        "cross-validated in a microscopic car-following simulator such as SUMO [[cite:13]]."
     ), ce)
 
     # ==========================================================================
@@ -1832,29 +1962,29 @@ def populate_manuscript(doc, ce):
     # ==========================================================================
     add_h1(doc, "5. Conclusion")
     add_body_p(doc, (
-        "This study constructed a reproducible pipeline spanning 4K nadir UAV traffic monitoring, three-tier "
-        "computer vision auditing, per-arm MKJI 1997 point-queue calibration (L = 16.0 s physical lost time, "
-        "Morning-fitted F__calib__ = 0.613), and 3,470 unified out-of-sample optimization runs across J__eq__ "
-        "and Webster-aligned W__avg__ objectives. Three-tier manual verification established 0.981 OOS four-wheeler "
-        "F1 (Unseen-12) and 95.0% pooled four-arm moving stop-line crossing recall (57/60) with only "
-        "1.08%\u20131.55% ByteTrack interpolation gaps, while blind Morning\u2192Midday validation yielded 14.60% "
-        "saturation-flow MAPE and 7.92% blind WEST delayed-queue accuracy while transparently diagnosing green-wave "
-        "platooning (R__p__ = 1.15\u20131.53) on coordinated EAST arrivals."
+        "This study developed a reproducible 4K nadir UAV extraction, MKJI 1997 point-queue calibration, and "
+        "comparative bio-inspired signal optimization benchmark spanning six separately accounted experimental "
+        "suites (1,100 primary J__eq__, 750 W__avg__, 180 R = 1, 900 equal-compute re-ranking and R = 15, "
+        "1,600 sensitivity, and 1,120 dual 2-D regime-map runs) plus a 25,250-evaluation validation-to-test "
+        "grid. Three-tier CV auditing verified 0.981 unseen four-wheeler F1 and 95.0% [86.3%, 98.3%] moving "
+        "crossing recall, while blind Morning\u2192Midday calibration yielded 8.69% saturation MAPE (1.79% EAST; "
+        "5.55%\u20138.69% across 1.5\u20132.5 s gap thresholds) and 34.43% matched-FOV delayed-queue MAPE "
+        "(disclosing +52.8% residual EAST over-prediction, WEST decile sampling noise, and ByteTrack attrition)."
     ), ce)
     add_body_p(doc, (
-        "Paired 100-seed out-of-sample tests paired with Wilcoxon TOST (\u00b11.0 s equivalence margin) support "
-        "three clear scientific conclusions. First, once Clerc\u2013Kennedy coefficients (w = 0.7298, c = 1.49618), "
-        "time resolution (275 s, \u0394t = 0.5 s), and CRN budgets (R = 5) are properly matched, **Hybrid "
-        "PSO\u2013ABC does not outperform canonical PSO or DE**, exhibiting statistical TOST equivalence across "
-        "all three regimes (p__TOST__ \u2264 0.0001) and zero benefit from Phase-2 bee nudges or Phase-3 scout "
-        "resets. Second, variance suppression and out-of-sample generalization stem from R = 5 CRN evaluation "
-        "(\u22122.18 to \u22123.06 s OOS improvement and ~78% SD reduction vs. R = 1), not hybridization. Third, "
-        "under uncongested daytime regimes analytical Webster timing matches or outperforms metaheuristics "
-        "(beating all solvers on Medium W__avg__, 21.00 s vs. 21.21\u201321.51 s, p__Holm__ < 0.0001), whereas "
-        "under active constraints (Hard cycle cap C \u2264 120 s or pedestrian G__min__ = 15.0 s), swarm optimizers "
-        "cut field delays by up to 43.0% (ABC 29.51 s vs. 51.78 s) and outperform clamped Webster statistically "
-        "(p__Holm__ < 0.0001). Future work will incorporate multi-session evening UAV footage, SUMO car-following "
-        "cross-validation, and platoon-modulated arrival streams."
+        "Evaluating 100 unseen test seeds under simulator-derived relative equivalence bounds (\u00b13% and \u00b15% "
+        "from local |\u2202J/\u2202g|, plus \u00b11.0\u20132.0 s sensitivity) supports three empirical conclusions. "
+        "First, **Hybrid PSO\u2013ABC is statistically equivalent to canonical PSO and DE across all regimes and "
+        "all five margins** (p__TOST__ \u2264 0.0011 even at \u00b13% and \u00b11.0 s), even when Phase-2 bee "
+        "updates (112.5\u2013113.4/run) and Phase-3 scout resets (4.8\u20134.9/run) are active. Second, under "
+        "equal 3,000-call simulator budgets, **R = 5 CRN paired with Top-10 validation re-ranking** drives "
+        "generalization and variance reduction, cutting OOS dispersion relative to R = 1, avoiding generation "
+        "starvation seen at R = 15 @ 200, and bringing median Easy/Medium PSO within 0.13 s of the leakage-free "
+        "grid (17.9%\u201323.7% simulated J__eq__ reduction vs. deployed timing). Third, under high cycle-constrained "
+        "loads (C \u2264 120 s), metaheuristics and clamped Webster offer **distinct non-dominated points on the "
+        "delay\u2013equity Pareto frontier**: equity-penalized PSO cuts worst-arm wait by 6.91 s at +0.80 s higher "
+        "W__avg__, whereas mean-delay ABC cuts W__avg__ by 1.43 s below clamped Webster at +2.47 s higher W__max__. "
+        "Future work will collect multi-period evening UAV footage and cross-validate inside SUMO."
     ), ce)
 
     # ==========================================================================
@@ -1885,19 +2015,21 @@ def populate_manuscript(doc, ce):
     add_h1(doc, "Data availability")
     add_body_p(doc, (
         "Complete Python source code, anonymized trajectory CSVs, 30-second observation bins, three-tier CV "
-        "validation audits, blind calibration reports, 3,470 experimental logs, leakage-free validation-to-test "
-        "grid JSONs, 36-cell sensitivity sweeps, and manuscript generation scripts are publicly available in our "
-        "GitHub repository: https://github.com/FarellAlva/final-traffic-light-problem-comparative. Due to storage "
+        "validation audits, calibration sensitivity reports, separate experimental logs (1,100 J__eq__, 750 "
+        "W__avg__, 180 R = 1 parity, 900 equal-compute re-ranking and R = 15, 1,600 sensitivity, and 1,120 dual "
+        "regime-map runs), leakage-free grid JSONs, and statistical summaries are publicly available at "
+        "https://github.com/FarellAlva/final-traffic-light-problem-comparative. Due to storage "
         "limits (~2 GB), the raw 4K UHD UAV MP4 video is archived locally by the corresponding author."
     ), ce, indent=False, after="60")
 
     add_h1(doc, "Declaration of generative AI and AI-assisted technologies in the writing process")
     add_body_p(doc, (
         "During the preparation of this manuscript, the authors used generative AI-assisted tools solely to "
-        "refine English academic phrasing, structure tables, and assist with plotting and XML formatting scripts. "
-        "All aerial recordings, three-tier CV annotations, per-arm MKJI calibrations, metaheuristic implementations, "
-        "3,470 optimization runs, nonparametric/TOST statistical tests, and scientific conclusions were independently "
-        "executed and verified by the authors, who take full responsibility for the content of the publication."
+        "refine English academic phrasing, structure tables, and assist with figure formatting. All aerial "
+        "recordings, three-tier CV annotations, per-arm MKJI calibrations, metaheuristic implementations, "
+        "experimental runs across all six benchmark suites, nonparametric/TOST statistical tests, and "
+        "scientific conclusions were independently executed and verified by the authors, who take full "
+        "responsibility for the content of the publication."
     ), ce, indent=False, after="60")
 
     add_h1(doc, "ORCID")
@@ -1952,7 +2084,7 @@ def postprocess_docx_zip(docx_path):
 
             elif name in ("word/header2.xml", "word/header3.xml"):
                 s = data.decode("utf-8")
-                s = s.replace("February 2025: 1 \u2013 13", "2026: 1 \u2013 16")
+                s = s.replace("February 2025: 1 \u2013 13", "2026: 1 \u2013 18")
                 data = s.encode("utf-8")
 
             elif name == "word/footer3.xml":
@@ -2014,10 +2146,10 @@ def main():
     postprocess_docx_zip(out_docx)
 
     # Strict Citation Coverage & Sequential Order Verification!
-    expected = list(range(1, 39))
+    expected = list(range(1, 40))
     print(f"[INFO] Output DOCX saved to: {out_docx}")
     print(f"[INFO] Total inline Mendeley CSL_CITATION fields inserted: {ce.citation_field_count}")
-    print(f"[INFO] Unique references cited: {len(ce.cited_set)}/38")
+    print(f"[INFO] Unique references cited: {len(ce.cited_set)}/39")
     print(f"[INFO] First-appearance order: {ce.first_seen_order}")
     missing = sorted(set(expected) - ce.cited_set)
     if missing:
@@ -2026,7 +2158,7 @@ def main():
         raise RuntimeError(
             f"OUT-OF-ORDER CITATION DETECTED!\n  Expected: {expected}\n  Actual:   {ce.first_seen_order}"
         )
-    print("[SUCCESS] ALL 38/38 verified DOI references cited in strict ascending order [1]..[38]!")
+    print("[SUCCESS] ALL 39/39 verified references cited in strict ascending order [1]..[39]!")
 
 
 if __name__ == "__main__":

@@ -94,10 +94,18 @@
       "blind_midday_EAST_sat_pct_err": 1.79,
       "morning_Q_delayed_unif_MAPE_pct": 41.31,
       "blind_midday_Q_delayed_unif_MAPE_pct": 46.49,
+      "morning_Q_delayed_unif_fov_MAPE_pct": 32.97,
+      "blind_midday_Q_delayed_unif_fov_MAPE_pct": 39.94,
       "morning_Q_delayed_cyclo_MAPE_pct": 28.63,
       "blind_midday_Q_delayed_cyclo_MAPE_pct": 36.99,
+      "morning_Q_delayed_cyclo_fov_MAPE_pct": 25.77,
+      "blind_midday_Q_delayed_cyclo_fov_MAPE_pct": 34.43,
       "blind_midday_EAST_Q_delayed_cyclo_pct_err": 57.76,
+      "blind_midday_EAST_Q_delayed_cyclo_fov_pct_err": 52.83,
       "blind_midday_WEST_Q_delayed_cyclo_pct_err": 16.21,
+      "blind_midday_WEST_Q_delayed_unif_pct_err": 8.66,
+      "morning_W_paired_main_EAST_err_pct": 43.23,
+      "blind_midday_W_paired_main_EAST_err_pct": 59.74,
       "morning_W_conserv_cyclo_MAPE_pct": 24.51,
       "blind_midday_W_conserv_cyclo_MAPE_pct": 33.18
     },
@@ -121,6 +129,9 @@
           "dist_m": 43.96,
           "n_stop": 158,
           "n_upstream": 134,
+          "session_ltor_frac": 0.2848,
+          "decile_mean_veh_per_bin": 13.4,
+          "decile_poisson_cv_pct": 27.3,
           "tau_free_p10_sec": 5.5,
           "moving_occupancy_veh": 3.2,
           "Q_IO_raw_veh": 11.98,
@@ -128,7 +139,15 @@
           "Q_delayed_closed_cycle_veh": 3.79,
           "W_conserv_all_sec": 15.11,
           "W_paired_sec": 11.37,
+          "W_paired_ci95": [
+            7.24,
+            15.73
+          ],
           "W_paired_main_sec": 17.95,
+          "W_paired_main_ci95": [
+            11.49,
+            25.11
+          ],
           "W_paired_ltor_sec": 1.79,
           "n_paired": 81,
           "n_paired_main": 48,
@@ -138,21 +157,79 @@
           "unpaired_green_offset_sec": 13.56,
           "platoon_ratio_Rp": 1.15,
           "dense_saturation_veh_h": 4538.0,
+          "saturation_gap_sensitivity": {
+            "1.5s": {
+              "veh_h": 5135.1,
+              "n_gaps": 84,
+              "dur_sec": 58.89
+            },
+            "1.8s": {
+              "veh_h": 4538.0,
+              "n_gaps": 93,
+              "dur_sec": 73.78
+            },
+            "2.0s": {
+              "veh_h": 4351.7,
+              "n_gaps": 96,
+              "dur_sec": 79.42
+            },
+            "2.5s": {
+              "veh_h": 3951.1,
+              "n_gaps": 102,
+              "dur_sec": 92.94
+            }
+          },
           "sim_Q_unif_pooled": 18.18,
           "sim_Q_unif_sess": 14.24,
+          "sim_Q_unif_sess_ci95": [
+            13.51,
+            15.04
+          ],
           "sim_Q_unif_sess_fov_capped": 12.72,
+          "sim_Q_unif_sess_fov_ci95": [
+            12.25,
+            13.22
+          ],
           "sim_Q_platoon_morningRp": 13.0,
           "sim_Q_cyclo_morningDecile": 11.71,
+          "sim_Q_cyclo_ci95": [
+            11.04,
+            12.39
+          ],
+          "sim_Q_cyclo_fov_capped": 11.19,
+          "sim_Q_cyclo_fov_ci95": [
+            10.67,
+            11.76
+          ],
+          "sim_Q_cyclo_sessLTOR": 10.7,
+          "sim_Q_cyclo_sessLTOR_fov": 10.34,
           "sim_W_unif_pooled": 30.65,
           "sim_W_unif_sess": 24.36,
+          "sim_W_unif_main_sec": 32.78,
+          "sim_W_unif_main_ci95": [
+            31.5,
+            34.1
+          ],
           "sim_W_platoon_morningRp": 21.69,
           "sim_W_cyclo_all_sec": 19.01,
-          "sim_W_cyclo_main_sec": 25.71
+          "sim_W_cyclo_all_ci95": [
+            18.11,
+            19.9
+          ],
+          "sim_W_cyclo_main_sec": 25.71,
+          "sim_W_cyclo_main_ci95": [
+            24.54,
+            26.84
+          ],
+          "sim_W_cyclo_sessLTOR_main_sec": 24.57
         },
         "WEST": {
           "dist_m": 38.22,
           "n_stop": 48,
           "n_upstream": 58,
+          "session_ltor_frac": 0.0,
+          "decile_mean_veh_per_bin": 5.8,
+          "decile_poisson_cv_pct": 41.5,
           "tau_free_p10_sec": 5.14,
           "moving_occupancy_veh": 0.91,
           "Q_IO_raw_veh": 10.5,
@@ -160,7 +237,15 @@
           "Q_delayed_closed_cycle_veh": 7.2,
           "W_conserv_all_sec": 54.34,
           "W_paired_sec": 30.27,
+          "W_paired_ci95": [
+            15.98,
+            46.47
+          ],
           "W_paired_main_sec": 30.27,
+          "W_paired_main_ci95": [
+            15.65,
+            46.81
+          ],
           "W_paired_ltor_sec": 0.0,
           "n_paired": 12,
           "n_paired_main": 12,
@@ -170,16 +255,71 @@
           "unpaired_green_offset_sec": 8.8,
           "platoon_ratio_Rp": 1.41,
           "dense_saturation_veh_h": 5055.7,
+          "saturation_gap_sensitivity": {
+            "1.5s": {
+              "veh_h": 5793.8,
+              "n_gaps": 31,
+              "dur_sec": 19.26
+            },
+            "1.8s": {
+              "veh_h": 5055.7,
+              "n_gaps": 34,
+              "dur_sec": 24.21
+            },
+            "2.0s": {
+              "veh_h": 4630.9,
+              "n_gaps": 36,
+              "dur_sec": 27.99
+            },
+            "2.5s": {
+              "veh_h": 4075.0,
+              "n_gaps": 39,
+              "dur_sec": 34.45
+            }
+          },
           "sim_Q_unif_pooled": 7.1,
           "sim_Q_unif_sess": 7.63,
-          "sim_Q_unif_sess_fov_capped": 7.63,
+          "sim_Q_unif_sess_ci95": [
+            7.22,
+            8.05
+          ],
+          "sim_Q_unif_sess_fov_capped": 7.57,
+          "sim_Q_unif_sess_fov_ci95": [
+            7.2,
+            7.96
+          ],
           "sim_Q_platoon_morningRp": 7.26,
           "sim_Q_cyclo_morningDecile": 7.3,
+          "sim_Q_cyclo_ci95": [
+            7.0,
+            7.6
+          ],
+          "sim_Q_cyclo_fov_capped": 7.28,
+          "sim_Q_cyclo_fov_ci95": [
+            6.98,
+            7.58
+          ],
+          "sim_Q_cyclo_sessLTOR": 7.3,
+          "sim_Q_cyclo_sessLTOR_fov": 7.28,
           "sim_W_unif_pooled": 39.4,
           "sim_W_unif_sess": 42.96,
+          "sim_W_unif_main_sec": 42.96,
+          "sim_W_unif_main_ci95": [
+            41.37,
+            44.46
+          ],
           "sim_W_platoon_morningRp": 42.1,
           "sim_W_cyclo_all_sec": 41.73,
-          "sim_W_cyclo_main_sec": 41.73
+          "sim_W_cyclo_all_ci95": [
+            40.41,
+            43.14
+          ],
+          "sim_W_cyclo_main_sec": 41.73,
+          "sim_W_cyclo_main_ci95": [
+            40.43,
+            43.15
+          ],
+          "sim_W_cyclo_sessLTOR_main_sec": 41.73
         },
         "NORTH": {
           "note": "Short vertical FOV (~15-20m); visible stops underestimate tail queue",
@@ -210,6 +350,9 @@
           "dist_m": 43.96,
           "n_stop": 129,
           "n_upstream": 115,
+          "session_ltor_frac": 0.2171,
+          "decile_mean_veh_per_bin": 11.5,
+          "decile_poisson_cv_pct": 29.5,
           "tau_free_p10_sec": 5.61,
           "moving_occupancy_veh": 2.63,
           "Q_IO_raw_veh": 9.52,
@@ -217,7 +360,15 @@
           "Q_delayed_closed_cycle_veh": 4.36,
           "W_conserv_all_sec": 14.69,
           "W_paired_sec": 13.68,
+          "W_paired_ci95": [
+            8.77,
+            19.26
+          ],
           "W_paired_main_sec": 18.13,
+          "W_paired_main_ci95": [
+            11.55,
+            25.78
+          ],
           "W_paired_ltor_sec": 1.03,
           "n_paired": 73,
           "n_paired_main": 54,
@@ -227,21 +378,79 @@
           "unpaired_green_offset_sec": 10.89,
           "platoon_ratio_Rp": 1.35,
           "dense_saturation_veh_h": 4552.3,
+          "saturation_gap_sensitivity": {
+            "1.5s": {
+              "veh_h": 5148.7,
+              "n_gaps": 70,
+              "dur_sec": 48.94
+            },
+            "1.8s": {
+              "veh_h": 4552.3,
+              "n_gaps": 78,
+              "dur_sec": 61.68
+            },
+            "2.0s": {
+              "veh_h": 4268.7,
+              "n_gaps": 82,
+              "dur_sec": 69.15
+            },
+            "2.5s": {
+              "veh_h": 3827.0,
+              "n_gaps": 88,
+              "dur_sec": 82.78
+            }
+          },
           "sim_Q_unif_pooled": 11.22,
           "sim_Q_unif_sess": 12.7,
+          "sim_Q_unif_sess_ci95": [
+            12.06,
+            13.42
+          ],
           "sim_Q_unif_sess_fov_capped": 11.81,
+          "sim_Q_unif_sess_fov_ci95": [
+            11.33,
+            12.26
+          ],
           "sim_Q_platoon_morningRp": 11.35,
           "sim_Q_cyclo_morningDecile": 10.87,
+          "sim_Q_cyclo_ci95": [
+            10.32,
+            11.4
+          ],
+          "sim_Q_cyclo_fov_capped": 10.53,
+          "sim_Q_cyclo_fov_ci95": [
+            10.07,
+            10.98
+          ],
+          "sim_Q_cyclo_sessLTOR": 12.06,
+          "sim_Q_cyclo_sessLTOR_fov": 11.5,
           "sim_W_unif_pooled": 23.44,
           "sim_W_unif_sess": 26.77,
+          "sim_W_unif_main_sec": 36.13,
+          "sim_W_unif_main_ci95": [
+            34.86,
+            37.38
+          ],
           "sim_W_platoon_morningRp": 23.68,
           "sim_W_cyclo_all_sec": 21.77,
-          "sim_W_cyclo_main_sec": 28.96
+          "sim_W_cyclo_all_ci95": [
+            20.82,
+            22.68
+          ],
+          "sim_W_cyclo_main_sec": 28.96,
+          "sim_W_cyclo_main_ci95": [
+            27.82,
+            30.13
+          ],
+          "sim_W_cyclo_sessLTOR_main_sec": 30.61
         },
         "WEST": {
           "dist_m": 38.22,
           "n_stop": 45,
           "n_upstream": 57,
+          "session_ltor_frac": 0.0,
+          "decile_mean_veh_per_bin": 5.7,
+          "decile_poisson_cv_pct": 41.9,
           "tau_free_p10_sec": 4.25,
           "moving_occupancy_veh": 0.7,
           "Q_IO_raw_veh": 6.13,
@@ -249,7 +458,15 @@
           "Q_delayed_closed_cycle_veh": 4.76,
           "W_conserv_all_sec": 33.18,
           "W_paired_sec": 12.51,
+          "W_paired_ci95": [
+            2.87,
+            24.18
+          ],
           "W_paired_main_sec": 12.51,
+          "W_paired_main_ci95": [
+            3.04,
+            25.33
+          ],
           "W_paired_ltor_sec": 0.0,
           "n_paired": 13,
           "n_paired_main": 13,
@@ -259,16 +476,71 @@
           "unpaired_green_offset_sec": 8.61,
           "platoon_ratio_Rp": 1.53,
           "dense_saturation_veh_h": 4285.1,
+          "saturation_gap_sensitivity": {
+            "1.5s": {
+              "veh_h": 5194.7,
+              "n_gaps": 26,
+              "dur_sec": 18.02
+            },
+            "1.8s": {
+              "veh_h": 4285.1,
+              "n_gaps": 31,
+              "dur_sec": 26.04
+            },
+            "2.0s": {
+              "veh_h": 4112.2,
+              "n_gaps": 32,
+              "dur_sec": 28.01
+            },
+            "2.5s": {
+              "veh_h": 3780.7,
+              "n_gaps": 34,
+              "dur_sec": 32.37
+            }
+          },
           "sim_Q_unif_pooled": 6.81,
           "sim_Q_unif_sess": 5.9,
-          "sim_Q_unif_sess_fov_capped": 5.9,
+          "sim_Q_unif_sess_ci95": [
+            5.6,
+            6.23
+          ],
+          "sim_Q_unif_sess_fov_capped": 5.89,
+          "sim_Q_unif_sess_fov_ci95": [
+            5.6,
+            6.2
+          ],
           "sim_Q_platoon_morningRp": 4.88,
           "sim_Q_cyclo_morningDecile": 6.31,
+          "sim_Q_cyclo_ci95": [
+            6.02,
+            6.63
+          ],
+          "sim_Q_cyclo_fov_capped": 6.3,
+          "sim_Q_cyclo_fov_ci95": [
+            6.0,
+            6.61
+          ],
+          "sim_Q_cyclo_sessLTOR": 6.31,
+          "sim_Q_cyclo_sessLTOR_fov": 6.3,
           "sim_W_unif_pooled": 40.85,
           "sim_W_unif_sess": 34.57,
+          "sim_W_unif_main_sec": 34.57,
+          "sim_W_unif_main_ci95": [
+            33.21,
+            35.91
+          ],
           "sim_W_platoon_morningRp": 30.96,
           "sim_W_cyclo_all_sec": 39.21,
-          "sim_W_cyclo_main_sec": 39.21
+          "sim_W_cyclo_all_ci95": [
+            37.91,
+            40.64
+          ],
+          "sim_W_cyclo_main_sec": 39.21,
+          "sim_W_cyclo_main_ci95": [
+            37.81,
+            40.52
+          ],
+          "sim_W_cyclo_sessLTOR_main_sec": 39.21
         },
         "NORTH": {
           "note": "Short vertical FOV (~15-20m); visible stops underestimate tail queue",
@@ -285,6 +557,64 @@
           "sim_W_unif_sess": 42.98
         }
       }
+    }
+  },
+  "saturation_gap_threshold_sensitivity": {
+    "1.5s": {
+      "morning_obs_E_W": [
+        5135.1,
+        5793.8
+      ],
+      "midday_obs_E_W": [
+        5148.7,
+        5194.7
+      ],
+      "fitted_F_calib_morning": 0.6606,
+      "morning_in_sample_MAPE_pct": 2.7,
+      "blind_midday_MAPE_pct": 5.55,
+      "blind_midday_EAST_err_pct": 2.51
+    },
+    "1.8s": {
+      "morning_obs_E_W": [
+        4538.0,
+        5055.7
+      ],
+      "midday_obs_E_W": [
+        4552.3,
+        4285.1
+      ],
+      "fitted_F_calib_morning": 0.58,
+      "morning_in_sample_MAPE_pct": 2.07,
+      "blind_midday_MAPE_pct": 8.69,
+      "blind_midday_EAST_err_pct": 1.79
+    },
+    "2.0s": {
+      "morning_obs_E_W": [
+        4351.7,
+        4630.9
+      ],
+      "midday_obs_E_W": [
+        4268.7,
+        4112.2
+      ],
+      "fitted_F_calib_morning": 0.5435,
+      "morning_in_sample_MAPE_pct": 0.23,
+      "blind_midday_MAPE_pct": 7.3,
+      "blind_midday_EAST_err_pct": 1.72
+    },
+    "2.5s": {
+      "morning_obs_E_W": [
+        3951.1,
+        4075.0
+      ],
+      "midday_obs_E_W": [
+        3827.0,
+        3780.7
+      ],
+      "fitted_F_calib_morning": 0.4859,
+      "morning_in_sample_MAPE_pct": 1.79,
+      "blind_midday_MAPE_pct": 5.6,
+      "blind_midday_EAST_err_pct": 1.44
     }
   }
 }

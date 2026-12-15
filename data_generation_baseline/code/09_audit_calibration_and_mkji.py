@@ -37,7 +37,8 @@ LTOR = {"NORTH": 0.77, "EAST": 0.254, "SOUTH": 0.0, "WEST": 0.0}
 WE_GEOM_M = {"NORTH": 6.23, "EAST": 8.41, "SOUTH": 6.35, "WEST": 8.99}
 PCU_MKJI_PROTECTED = 0.6316
 F_CALIB_MORNING = 0.5800
-EAST_ZONE_CAP_VEH = 22.0
+EAST_ZONE_CAP_VEH = 22.0   # 3 lanes x 43.96 m / ~6.0 m mixed jam spacing
+WEST_ZONE_CAP_VEH = 19.0   # 3 lanes x 38.22 m / ~6.0 m mixed jam spacing
 ORDER = ["EAST", "WEST", "NORTH", "SOUTH"]
 MAP_IDX = {"NORTH": 0, "EAST": 1, "SOUTH": 2, "WEST": 3}
 
@@ -47,11 +48,24 @@ MORNING_CYCLO_PROFILES = {
     "WEST": (0.690, 1.724, 0.345, 1.552, 0.862, 0.690, 1.724, 0.862, 0.517, 1.034),
 }
 
+def bootstrap_mean_ci95(vals, n_boot=2000, seed=2026):
+    arr = np.asarray(vals, dtype=float)
+    if len(arr) < 2:
+        m = float(arr[0]) if len(arr) == 1 else 0.0
+        return [round(m, 2), round(m, 2)]
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, len(arr), size=(n_boot, len(arr)))
+    means = arr[idx].mean(axis=1)
+    lo, hi = np.percentile(means, [2.5, 97.5])
+    return [round(float(lo), 2), round(float(hi), 2)]
+
 def mkji_sat_rates_vps(f_calib=F_CALIB_MORNING):
     return {d: (600.0 * WE_GEOM_M[d] * f_calib / PCU_MKJI_PROTECTED) / 3600.0 for d in ORDER}
 
 def sim_run(arr_rates, greens, f_calib=F_CALIB_MORNING, yellow_t=3.0, all_red_t=1.0,
-            startup_lost_t=1.0, end_gain_t=1.0, horizon_sec=275.0, dt=0.5, seed=42, rp_map=None, decile_profiles=None):
+            startup_lost_t=1.0, end_gain_t=1.0, horizon_sec=275.0, dt=0.5, seed=42,
+            rp_map=None, decile_profiles=None, ltor_override=None):
+    ltor_map = ltor_override if ltor_override is not None else LTOR
     g_map = {d: float(greens[MAP_IDX[d]]) for d in ORDER}
     sat_rates = mkji_sat_rates_vps(f_calib)
     phases = []
@@ -101,7 +115,7 @@ def sim_run(arr_rates, greens, f_calib=F_CALIB_MORNING, yellow_t=3.0, all_red_t=
                 else:
                     rate_d = arr_rates[d] * max(0.05, (1.0 - rp * gc) / max(1e-6, 1.0 - gc))
             n_new = int(rng.poisson(rate_d * dt))
-            eff = sum(1 for _ in range(n_new) if rng.random() >= LTOR[d]) if LTOR[d] > 0 and n_new > 0 else n_new
+            eff = sum(1 for _ in range(n_new) if rng.random() >= ltor_map[d]) if ltor_map[d] > 0 and n_new > 0 else n_new
             q[d] += eff
             if rec:
                 arr_rec[d] += n_new
@@ -112,7 +126,8 @@ def sim_run(arr_rates, greens, f_calib=F_CALIB_MORNING, yellow_t=3.0, all_red_t=
             for d in ORDER:
                 w_tot[d] += q[d] * dt
                 q_rec[d].append(q[d])
-                q_fov_rec[d].append(min(q[d], EAST_ZONE_CAP_VEH) if d == "EAST" else q[d])
+                cap_d = EAST_ZONE_CAP_VEH if d == "EAST" else (WEST_ZONE_CAP_VEH if d == "WEST" else 1e9)
+                q_fov_rec[d].append(min(q[d], cap_d))
         p_el += dt; t += dt
     avg_q = {d: float(np.mean(q_rec[d])) for d in ORDER}
     avg_q_fov = {d: float(np.mean(q_fov_rec[d])) for d in ORDER}
@@ -255,8 +270,16 @@ def extract_field_zone_observables():
                         paired_ltor_dts.append(dt_v)
                     else:
                         paired_main_dts.append(dt_v)
-            w_paired_main = float(np.mean([max(0.0, d - tau_free) for d in paired_main_dts])) if paired_main_dts else 0.0
-            w_paired_ltor = float(np.mean([max(0.0, d - tau_free) for d in paired_ltor_dts])) if paired_ltor_dts else 0.0
+            w_paired_main_vals = [max(0.0, d - tau_free) for d in paired_main_dts]
+            w_paired_ltor_vals = [max(0.0, d - tau_free) for d in paired_ltor_dts]
+            w_paired_all_vals = [max(0.0, dt_ - tau_free) for dt_ in paired_dts]
+            w_paired_main = float(np.mean(w_paired_main_vals)) if w_paired_main_vals else 0.0
+            w_paired_ltor = float(np.mean(w_paired_ltor_vals)) if w_paired_ltor_vals else 0.0
+            w_paired_main_ci95 = bootstrap_mean_ci95(w_paired_main_vals, seed=42)
+            w_paired_all_ci95 = bootstrap_mean_ci95(w_paired_all_vals, seed=43)
+            # Measured session-specific EAST bottom slip-lane bypass fraction (y > 685 px)
+            ltor_stop_cnt = sum(1 for e in st_c[arm] if arm == "EAST" and e[2] > 685)
+            session_ltor_frac = round(ltor_stop_cnt / max(1, len(st_c[arm])), 4)
             q_io_obs = metrics[sess]["arm_summary"][arm]["queue_and_delay"]["avg_io_queue_veh"]
             lam_stop = len(st_c[arm]) / horizon
             occ_move = lam_stop * tau_free
@@ -282,22 +305,34 @@ def extract_field_zone_observables():
             q_cc_raw = float(np.mean(np.maximum(0.0, np.searchsorted(tu, ts) - np.searchsorted(tst, ts))))
             q_cc_del = round(max(0.0, q_cc_raw - (len(tst) / (c1 - c0)) * tau_free), 2)
 
-            # Duration-weighted sustained saturation flow (gaps <= 1.8 s across non-LTOR discharge waves)
-            sust_n, sust_dur = 0, 0.0
-            for iv in ivals:
-                sub = [e for e in st_c[arm] if iv["t_start"] - 0.5 <= e[0] <= iv["t_end"] + 0.5 and not (arm == "EAST" and e[2] > 685)]
-                ts_w = sorted(e[0] for e in sub)
-                for j in range(1, len(ts_w)):
-                    gap = ts_w[j] - ts_w[j - 1]
-                    if 0.0 < gap <= 1.8:
-                        sust_n += 1
-                        sust_dur += gap
-            sust_sat_vh = round(sust_n / sust_dur * 3600.0, 1) if sust_dur > 0 else None
+            # Duration-weighted sustained saturation flow across threshold sensitivity sweep {1.5, 1.8, 2.0, 2.5} s
+            sat_by_gap = {}
+            for gap_thr in (1.5, 1.8, 2.0, 2.5):
+                sn, sdur = 0, 0.0
+                for iv in ivals:
+                    sub = [e for e in st_c[arm] if iv["t_start"] - 0.5 <= e[0] <= iv["t_end"] + 0.5 and not (arm == "EAST" and e[2] > 685)]
+                    ts_w = sorted(e[0] for e in sub)
+                    for j in range(1, len(ts_w)):
+                        gap = ts_w[j] - ts_w[j - 1]
+                        if 0.0 < gap <= gap_thr:
+                            sn += 1
+                            sdur += gap
+                sat_by_gap[f"{gap_thr:.1f}s"] = {
+                    "veh_h": round(sn / sdur * 3600.0, 1) if sdur > 0 else None,
+                    "n_gaps": sn,
+                    "dur_sec": round(sdur, 2),
+                }
+            sust_sat_vh = sat_by_gap["1.8s"]["veh_h"]
+            mean_bin_n = round(len(up_c[arm]) / 10.0, 1)
+            poisson_rel_se_pct = round(100.0 / math.sqrt(max(1.0, len(up_c[arm]) / 10.0)), 1)
 
             out[sess][arm] = {
                 "dist_m": round(dist_m, 2),
                 "n_stop": len(st_c[arm]),
                 "n_upstream": len(up_c[arm]),
+                "session_ltor_frac": session_ltor_frac,
+                "decile_mean_veh_per_bin": mean_bin_n,
+                "decile_poisson_cv_pct": poisson_rel_se_pct,
                 "tau_free_p10_sec": round(tau_free, 2),
                 "moving_occupancy_veh": round(occ_move, 2),
                 "Q_IO_raw_veh": round(q_io_obs, 2),
@@ -305,7 +340,9 @@ def extract_field_zone_observables():
                 "Q_delayed_closed_cycle_veh": q_cc_del,
                 "W_conserv_all_sec": round(q_delayed / lam_stop, 2),
                 "W_paired_sec": round(w_paired, 2),
+                "W_paired_ci95": w_paired_all_ci95,
                 "W_paired_main_sec": round(w_paired_main, 2),
+                "W_paired_main_ci95": w_paired_main_ci95,
                 "W_paired_ltor_sec": round(w_paired_ltor, 2),
                 "n_paired": len(paired_dts),
                 "n_paired_main": len(paired_main_dts),
@@ -315,6 +352,7 @@ def extract_field_zone_observables():
                 "unpaired_green_offset_sec": round(float(np.mean(u_offs)), 2) if u_offs else None,
                 "platoon_ratio_Rp": round(rp, 2),
                 "dense_saturation_veh_h": sust_sat_vh,
+                "saturation_gap_sensitivity": sat_by_gap,
             }
     return out
 
@@ -385,22 +423,28 @@ def main():
         g_sess_spec[1] = round(g_sess_spec[1] + round(99.1 - sum(g_sess_spec), 2), 2)
 
         qs_p, qf_p, ws_p = ({d: [] for d in ORDER} for _ in range(3))
-        qs_s, qf_s, ws_s = ({d: [] for d in ORDER} for _ in range(3))
+        qs_s, qf_s, ws_s, wsig_s = ({d: [] for d in ORDER} for _ in range(4))
         qs_rp, qf_rp, ws_rp = ({d: [] for d in ORDER} for _ in range(3))
         qs_cy, qf_cy, ws_cy, wsig_cy = ({d: [] for d in ORDER} for _ in range(4))
+        qs_cy_sessltor, qf_cy_sessltor, wsig_cy_sessltor = ({d: [] for d in ORDER} for _ in range(3))
+        sess_ltor_map = dict(LTOR)
+        sess_ltor_map["EAST"] = field_obs[sess]["EAST"]["session_ltor_frac"]
         for sd in range(50):
             aq, aqf, aw, _, _ = sim_run(full_rates, g_rec_ar1, F_CALIB_MORNING, horizon_sec=horizon, seed=1000 + sd)
             for d in ORDER:
                 qs_p[d].append(aq[d]); qf_p[d].append(aqf[d]); ws_p[d].append(aw[d])
-            aq, aqf, aw, _, _ = sim_run(full_rates, g_sess_spec, F_CALIB_MORNING, horizon_sec=horizon, seed=1500 + sd)
+            aq, aqf, aw, aw_sig, _ = sim_run(full_rates, g_sess_spec, F_CALIB_MORNING, horizon_sec=horizon, seed=1500 + sd)
             for d in ORDER:
-                qs_s[d].append(aq[d]); qf_s[d].append(aqf[d]); ws_s[d].append(aw[d])
+                qs_s[d].append(aq[d]); qf_s[d].append(aqf[d]); ws_s[d].append(aw[d]); wsig_s[d].append(aw_sig[d])
             aq, aqf, aw, _, _ = sim_run(full_rates, g_sess_spec, F_CALIB_MORNING, horizon_sec=horizon, seed=2000 + sd, rp_map=morning_rp)
             for d in ORDER:
                 qs_rp[d].append(aq[d]); qf_rp[d].append(aqf[d]); ws_rp[d].append(aw[d])
             aq, aqf, aw, aw_sig, _ = sim_run(full_rates, g_sess_spec, F_CALIB_MORNING, horizon_sec=horizon, seed=2500 + sd, decile_profiles=MORNING_CYCLO_PROFILES)
             for d in ORDER:
                 qs_cy[d].append(aq[d]); qf_cy[d].append(aqf[d]); ws_cy[d].append(aw[d]); wsig_cy[d].append(aw_sig[d])
+            aq, aqf, _, aw_sig, _ = sim_run(full_rates, g_sess_spec, F_CALIB_MORNING, horizon_sec=horizon, seed=2500 + sd, decile_profiles=MORNING_CYCLO_PROFILES, ltor_override=sess_ltor_map)
+            for d in ORDER:
+                qs_cy_sessltor[d].append(aq[d]); qf_cy_sessltor[d].append(aqf[d]); wsig_cy_sessltor[d].append(aw_sig[d])
 
         sess_out = {
             "role": "Calibration Session (in-sample F_calib=0.5800 & 10-decile feeder fitted ONLY on Morning)" if sess == "pagi_1100" else "Blind Out-of-Sample Cross-Session Test (Zero Tuning on Midday)",
@@ -413,14 +457,26 @@ def main():
                 **fo,
                 "sim_Q_unif_pooled": round(float(np.mean(qs_p[d])), 2),
                 "sim_Q_unif_sess": round(float(np.mean(qs_s[d])), 2),
+                "sim_Q_unif_sess_ci95": bootstrap_mean_ci95(qs_s[d], seed=101),
                 "sim_Q_unif_sess_fov_capped": round(float(np.mean(qf_s[d])), 2),
+                "sim_Q_unif_sess_fov_ci95": bootstrap_mean_ci95(qf_s[d], seed=102),
                 "sim_Q_platoon_morningRp": round(float(np.mean(qs_rp[d])), 2),
                 "sim_Q_cyclo_morningDecile": round(float(np.mean(qs_cy[d])), 2),
+                "sim_Q_cyclo_ci95": bootstrap_mean_ci95(qs_cy[d], seed=103),
+                "sim_Q_cyclo_fov_capped": round(float(np.mean(qf_cy[d])), 2),
+                "sim_Q_cyclo_fov_ci95": bootstrap_mean_ci95(qf_cy[d], seed=104),
+                "sim_Q_cyclo_sessLTOR": round(float(np.mean(qs_cy_sessltor[d])), 2),
+                "sim_Q_cyclo_sessLTOR_fov": round(float(np.mean(qf_cy_sessltor[d])), 2),
                 "sim_W_unif_pooled": round(float(np.mean(ws_p[d])), 2),
                 "sim_W_unif_sess": round(float(np.mean(ws_s[d])), 2),
+                "sim_W_unif_main_sec": round(float(np.mean(wsig_s[d])), 2),
+                "sim_W_unif_main_ci95": bootstrap_mean_ci95(wsig_s[d], seed=105),
                 "sim_W_platoon_morningRp": round(float(np.mean(ws_rp[d])), 2),
                 "sim_W_cyclo_all_sec": round(float(np.mean(ws_cy[d])), 2),
+                "sim_W_cyclo_all_ci95": bootstrap_mean_ci95(ws_cy[d], seed=106),
                 "sim_W_cyclo_main_sec": round(float(np.mean(wsig_cy[d])), 2),
+                "sim_W_cyclo_main_ci95": bootstrap_mean_ci95(wsig_cy[d], seed=107),
+                "sim_W_cyclo_sessLTOR_main_sec": round(float(np.mean(wsig_cy_sessltor[d])), 2),
             }
         for d in ["NORTH", "SOUTH"]:
             q_vis = m["arm_summary"][d]["queue_and_delay"]["avg_visible_queue_veh"]
@@ -451,6 +507,25 @@ def main():
     def mape_pair(pred_a, obs_a, pred_b, obs_b):
         return round(50.0 * (abs(pred_a - obs_a) / obs_a + abs(pred_b - obs_b) / obs_b), 2)
 
+    # Saturation gap threshold sensitivity summary (1.5, 1.8, 2.0, 2.5 s)
+    gap_sens_summary = {}
+    for gap_thr in ("1.5s", "1.8s", "2.0s", "2.5s"):
+        m_e = p_e["saturation_gap_sensitivity"][gap_thr]["veh_h"]
+        m_w = p_w["saturation_gap_sensitivity"][gap_thr]["veh_h"]
+        d_e = s_e["saturation_gap_sensitivity"][gap_thr]["veh_h"]
+        d_w = s_w["saturation_gap_sensitivity"][gap_thr]["veh_h"]
+        fc = round(0.5 * (m_e / s0_E + m_w / s0_W), 4)
+        pred_e, pred_w = s0_E * fc, s0_W * fc
+        gap_sens_summary[gap_thr] = {
+            "morning_obs_E_W": [m_e, m_w],
+            "midday_obs_E_W": [d_e, d_w],
+            "fitted_F_calib_morning": fc,
+            "morning_in_sample_MAPE_pct": mape_pair(pred_e, m_e, pred_w, m_w),
+            "blind_midday_MAPE_pct": mape_pair(pred_e, d_e, pred_w, d_w),
+            "blind_midday_EAST_err_pct": round(abs(pred_e - d_e) / d_e * 100.0, 2),
+        }
+
+    calibration["saturation_gap_threshold_sensitivity"] = gap_sens_summary
     calibration["cross_session_validation"] = {
         "morning_to_midday_forward": {
             "in_sample_morning_sat_EW_MAPE_pct": mape_pair(sat_rates_morning["EAST"]*3600, p_e["dense_saturation_veh_h"], sat_rates_morning["WEST"]*3600, p_w["dense_saturation_veh_h"]),
@@ -458,10 +533,18 @@ def main():
             "blind_midday_EAST_sat_pct_err": round(abs(sat_rates_morning["EAST"]*3600 - s_e["dense_saturation_veh_h"]) / s_e["dense_saturation_veh_h"] * 100.0, 2),
             "morning_Q_delayed_unif_MAPE_pct": mape_pair(p_e["sim_Q_unif_sess"], p_e["Q_delayed_veh"], p_w["sim_Q_unif_sess"], p_w["Q_delayed_veh"]),
             "blind_midday_Q_delayed_unif_MAPE_pct": mape_pair(s_e["sim_Q_unif_sess"], s_e["Q_delayed_veh"], s_w["sim_Q_unif_sess"], s_w["Q_delayed_veh"]),
+            "morning_Q_delayed_unif_fov_MAPE_pct": mape_pair(p_e["sim_Q_unif_sess_fov_capped"], p_e["Q_delayed_veh"], p_w["sim_Q_unif_sess_fov_capped"], p_w["Q_delayed_veh"]),
+            "blind_midday_Q_delayed_unif_fov_MAPE_pct": mape_pair(s_e["sim_Q_unif_sess_fov_capped"], s_e["Q_delayed_veh"], s_w["sim_Q_unif_sess_fov_capped"], s_w["Q_delayed_veh"]),
             "morning_Q_delayed_cyclo_MAPE_pct": mape_pair(p_e["sim_Q_cyclo_morningDecile"], p_e["Q_delayed_veh"], p_w["sim_Q_cyclo_morningDecile"], p_w["Q_delayed_veh"]),
             "blind_midday_Q_delayed_cyclo_MAPE_pct": mape_pair(s_e["sim_Q_cyclo_morningDecile"], s_e["Q_delayed_veh"], s_w["sim_Q_cyclo_morningDecile"], s_w["Q_delayed_veh"]),
+            "morning_Q_delayed_cyclo_fov_MAPE_pct": mape_pair(p_e["sim_Q_cyclo_fov_capped"], p_e["Q_delayed_veh"], p_w["sim_Q_cyclo_fov_capped"], p_w["Q_delayed_veh"]),
+            "blind_midday_Q_delayed_cyclo_fov_MAPE_pct": mape_pair(s_e["sim_Q_cyclo_fov_capped"], s_e["Q_delayed_veh"], s_w["sim_Q_cyclo_fov_capped"], s_w["Q_delayed_veh"]),
             "blind_midday_EAST_Q_delayed_cyclo_pct_err": round((s_e["sim_Q_cyclo_morningDecile"] - s_e["Q_delayed_veh"]) / s_e["Q_delayed_veh"] * 100.0, 2),
+            "blind_midday_EAST_Q_delayed_cyclo_fov_pct_err": round((s_e["sim_Q_cyclo_fov_capped"] - s_e["Q_delayed_veh"]) / s_e["Q_delayed_veh"] * 100.0, 2),
             "blind_midday_WEST_Q_delayed_cyclo_pct_err": round((s_w["sim_Q_cyclo_morningDecile"] - s_w["Q_delayed_veh"]) / s_w["Q_delayed_veh"] * 100.0, 2),
+            "blind_midday_WEST_Q_delayed_unif_pct_err": round((s_w["sim_Q_unif_sess"] - s_w["Q_delayed_veh"]) / s_w["Q_delayed_veh"] * 100.0, 2),
+            "morning_W_paired_main_EAST_err_pct": round((p_e["sim_W_cyclo_main_sec"] - p_e["W_paired_main_sec"]) / p_e["W_paired_main_sec"] * 100.0, 2),
+            "blind_midday_W_paired_main_EAST_err_pct": round((s_e["sim_W_cyclo_main_sec"] - s_e["W_paired_main_sec"]) / s_e["W_paired_main_sec"] * 100.0, 2),
             "morning_W_conserv_cyclo_MAPE_pct": mape_pair(p_e["sim_W_cyclo_all_sec"], p_e["W_conserv_all_sec"], p_w["sim_W_cyclo_all_sec"], p_w["W_conserv_all_sec"]),
             "blind_midday_W_conserv_cyclo_MAPE_pct": mape_pair(s_e["sim_W_cyclo_all_sec"], s_e["W_conserv_all_sec"], s_w["sim_W_cyclo_all_sec"], s_w["W_conserv_all_sec"]),
         },
