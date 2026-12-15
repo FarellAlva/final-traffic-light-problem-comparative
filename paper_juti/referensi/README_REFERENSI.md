@@ -1,85 +1,49 @@
-# Koleksi Referensi Lengkap Paper JUTI v4 (38 / 38 CrossRef DOI Terverifikasi)
+# Arsip Referensi Terverifikasi — Naskah JUTI (39 Referensi, v9)
 
-> **Status Koleksi:** **38 / 38 referensi terverifikasi DOI via CrossRef** (`references_mendeley_38.bib`, `references_mendeley_38.ris`), dengan **32 / 38 full-text PDF lokal** tervalidasi `PyMuPDF` serta **6 / 38 prosiding/chapter ber-DOI akses tertutup penerbit** (Routledge, ICE, Springer JGO, IEEE APUAVD/TSSA/Access).
+Folder ini menyinkronkan PDF referensi lokal dan metadata Mendeley (`references_mendeley_39.bib` & `references_mendeley_39.ris`) secara tepat dengan urutan sitasi **[1]–[39]** pada naskah final JUTI.
 
-| No | Status | File PDF Lokal / Keterangan | Jurnal / Prosiding | DOI Resmi |
-| :-: | :-: | :--- | :--- | :--- |
-| [1] | **PDF Valid** | [`01_shaikh2022.pdf`](./01_shaikh2022.pdf) (16 hal, 2,594 KB) | *IEEE Transactions on Intelligent Transportation Systems* | [10.1109/tits.2020.3014296](https://doi.org/10.1109/tits.2020.3014296) |
-| [2] | **PDF Valid** | [`02_Bhattacharyya_2026_A_systematic_review_of_evolutionary_and_swarm.pdf`](./02_Bhattacharyya_2026_A_systematic_review_of_evolutionary_and_swarm.pdf) (34 hal, 1,714 KB) | *Artificial Intelligence Review* | [10.1007/s10462-026-11497-7](https://doi.org/10.1007/s10462-026-11497-7) |
-| [3] | DOI Verified | *CrossRef/Metadata Verified (Publisher Paywall/Portal DOI)* | *Highway Capacity and Level of Service (Proc. Int. Symp., Routledge)* | [10.1201/9780203751916-3](https://doi.org/10.1201/9780203751916-3) |
-| [4] | DOI Verified | *CrossRef/Metadata Verified (Publisher Paywall/Portal DOI)* | *Proceedings of the Institution of Civil Engineers* | [10.1680/iicep.1964.10370](https://doi.org/10.1680/iicep.1964.10370) |
-| [5] | **PDF Valid** | [`05_Sugiarto_2024_Base_saturation_flow_rate_BSFR_and_its.pdf`](./05_Sugiarto_2024_Base_saturation_flow_rate_BSFR_and_its.pdf) (17 hal, 1,737 KB) | *PLOS ONE* | [10.1371/journal.pone.0306112](https://doi.org/10.1371/journal.pone.0306112) |
-| [6] | **PDF Valid** | [`06_Empirical-assessment-of-saturation-flow-rate-with-dynamic-PCUs-at-signalized-intersections.pdf`](./06_Empirical-assessment-of-saturation-flow-rate-with-dynamic-PCUs-at-signalized-intersections.pdf) (17 hal, 2,587 KB) | *Innovative Infrastructure Solutions* | [10.1007/s41062-025-02188-3](https://doi.org/10.1007/s41062-025-02188-3) |
-| [7] | **PDF Valid** | [`07_Kim_2023_Sustainability_Webster_Priority_SUMO.pdf`](./07_Kim_2023_Sustainability_Webster_Priority_SUMO.pdf) (18 hal, 16,257 KB) | *Sustainability* | [10.3390/su15097637](https://doi.org/10.3390/su15097637) |
-| [8] | DOI Verified | *CrossRef/Metadata Verified (Publisher Paywall/Portal DOI)* | *IEEE Access* | [10.1109/access.2021.3094270](https://doi.org/10.1109/access.2021.3094270) |
-| [9] | **PDF Valid** | [`09_drl_survey2025.pdf`](./09_drl_survey2025.pdf) (20 hal, 1,131 KB) | *Journal of Big Data* | [10.1186/s40537-025-01104-x](https://doi.org/10.1186/s40537-025-01104-x) |
-| [10] | **PDF Valid** | [`10_Barmpounakis_2020_On_the_new_era_of_urban_traffic.pdf`](./10_Barmpounakis_2020_On_the_new_era_of_urban_traffic.pdf) (29 hal, 22,849 KB) | *Transportation Research Part C: Emerging Technologies* | [10.1016/j.trc.2019.11.023](https://doi.org/10.1016/j.trc.2019.11.023) |
-| [11] | **PDF Valid** | [`11_Visual-extensions-and-anomaly-detection-in-the-pNEUMA-experiment-with-a-swarm-of-drones.pdf`](./11_Visual-extensions-and-anomaly-detection-in-the-pNEUMA-experiment-with-a-swarm-of-drones.pdf) (25 hal, 8,085 KB) | *Transportation Research Part C: Emerging Technologies* | [10.1016/j.trc.2022.103966](https://doi.org/10.1016/j.trc.2022.103966) |
-| [12] | **PDF Valid** | [`12_Barmpounakis_2025_A_New_Perspective_on_Urban_Mobility_Through.pdf`](./12_Barmpounakis_2025_A_New_Perspective_on_Urban_Mobility_Through.pdf) (18 hal, 31,248 KB) | *Drones* | [10.3390/drones9090637](https://doi.org/10.3390/drones9090637) |
-| [13] | **PDF Valid** | [`13_sumo_lopez2018.pdf`](./13_sumo_lopez2018.pdf) (8 hal, 2,267 KB) | *2018 21st International Conference on Intelligent Transportation Systems (ITSC)* | [10.1109/itsc.2018.8569938](https://doi.org/10.1109/itsc.2018.8569938) |
-| [14] | **PDF Valid** | [`14_particle-swarm-optimization.pdf`](./14_particle-swarm-optimization.pdf) (7 hal, 625 KB) | *Proceedings of ICNN'95 - International Conference on Neural Networks* | [10.1109/icnn.1995.488968](https://doi.org/10.1109/icnn.1995.488968) |
-| [15] | **PDF Valid** | [`15_clerc2002.pdf`](./15_clerc2002.pdf) (16 hal, 411 KB) | *IEEE Transactions on Evolutionary Computation* | [10.1109/4235.985692](https://doi.org/10.1109/4235.985692) |
-| [16] | **PDF Valid** | [`16_karaboga2007.pdf`](./16_karaboga2007.pdf) (13 hal, 239 KB) | *Journal of Global Optimization* | [10.1007/s10898-007-9149-x](https://doi.org/10.1007/s10898-007-9149-x) |
-| [17] | **PDF Valid** | [`17_karaboga2009.pdf`](./17_karaboga2009.pdf) (25 hal, 376 KB) | *Applied Mathematics and Computation* | [10.1016/j.amc.2009.03.090](https://doi.org/10.1016/j.amc.2009.03.090) |
-| [18] | DOI Verified | *CrossRef/Metadata Verified (Publisher Paywall/Portal DOI)* | *Journal of Global Optimization* | [10.1023/a:1008202821328](https://doi.org/10.1023/a:1008202821328) |
-| [19] | **PDF Valid** | [`19_Deb_Beyer_2001_SBX.pdf`](./19_Deb_Beyer_2001_SBX.pdf) (24 hal, 563 KB) | *Evolutionary Computation* | [10.1162/106365601750190406](https://doi.org/10.1162/106365601750190406) |
-| [20] | **PDF Valid** | [`20_Wolpert_1997_No_free_lunch_theorems_for_optimization.pdf`](./20_Wolpert_1997_No_free_lunch_theorems_for_optimization.pdf) (16 hal, 697 KB) | *IEEE Transactions on Evolutionary Computation* | [10.1109/4235.585893](https://doi.org/10.1109/4235.585893) |
-| [21] | **PDF Valid** | [`21_GarciaNieto_2013_Optimal_Cycle_Program_of_Traffic_Lights_With.pdf`](./21_GarciaNieto_2013_Optimal_Cycle_Program_of_Traffic_Lights_With.pdf) (17 hal, 1,357 KB) | *IEEE Transactions on Evolutionary Computation* | [10.1109/tevc.2013.2260755](https://doi.org/10.1109/tevc.2013.2260755) |
-| [22] | **PDF Valid** | [`22_celtek2020.pdf`](./22_celtek2020.pdf) (7 hal, 477 KB) | *Measurement* | [10.1016/j.measurement.2020.108206](https://doi.org/10.1016/j.measurement.2020.108206) |
-| [23] | **PDF Valid** | [`23_Fu_2021_How_to_Improve_Urban_Intelligent_Traffic_Swarm.pdf`](./23_Fu_2021_How_to_Improve_Urban_Intelligent_Traffic_Swarm.pdf) (12 hal, 7,043 KB) | *Sensors* | [10.3390/s21082631](https://doi.org/10.3390/s21082631) |
-| [24] | **PDF Valid** | [`24_Luki_2026_Integrated_Hybrid_Framework_for_Urban_Traffic_Signal.pdf`](./24_Luki_2026_Integrated_Hybrid_Framework_for_Urban_Traffic_Signal.pdf) (25 hal, 828 KB) | *Sustainability* | [10.3390/su18073514](https://doi.org/10.3390/su18073514) |
-| [25] | **PDF Valid** | [`25_beed2020.pdf`](./25_beed2020.pdf) (26 hal, 2,088 KB) | *Computational Intelligence* | [10.1111/coin.12276](https://doi.org/10.1111/coin.12276) |
-| [26] | **PDF Valid** | [`26_Improved-multi-layer-hybrid-adaptive-particle-swarm-optimization-based-artificial-bee-colony.pdf`](./26_Improved-multi-layer-hybrid-adaptive-particle-swarm-optimization-based-artificial-bee-colony.pdf) (23 hal, 1,929 KB) | *Multimedia Tools and Applications* | [10.1007/s11042-023-17234-4](https://doi.org/10.1007/s11042-023-17234-4) |
-| [27] | **PDF Valid** | [`27_Zhao_2024_Hybrid_Hierarchical_Particle_Swarm_Optimization_with_Evolutionary.pdf`](./27_Zhao_2024_Hybrid_Hierarchical_Particle_Swarm_Optimization_with_Evolutionary.pdf) (22 hal, 1,162 KB) | *Computers, Materials & Continua* | [10.32604/cmc.2024.045660](https://doi.org/10.32604/cmc.2024.045660) |
-| [28] | **PDF Valid** | [`28_Ding_2022_Object_Detection_in_Aerial_Images_A_Large.pdf`](./28_Ding_2022_Object_Detection_in_Aerial_Images_A_Large.pdf) (18 hal, 7,262 KB) | *IEEE Transactions on Pattern Analysis and Machine Intelligence* | [10.1109/tpami.2021.3117983](https://doi.org/10.1109/tpami.2021.3117983) |
-| [29] | DOI Verified | *CrossRef/Metadata Verified (Publisher Paywall/Portal DOI)* | *2024 IEEE 7th International Conference on Actual Problems of Unmanned Aerial Vehicles Development (APUAVD)* | [10.1109/apuavd64488.2024.10765862](https://doi.org/10.1109/apuavd64488.2024.10765862) |
-| [30] | DOI Verified | *CrossRef/Metadata Verified (Publisher Paywall/Portal DOI)* | *2025 19th International Conference on Telecommunication Systems, Services, and Applications (TSSA)* | [10.1109/tssa68467.2025.11303782](https://doi.org/10.1109/tssa68467.2025.11303782) |
-| [31] | **PDF Valid** | [`31_Zhang_2022_ByteTrack_Multi_object_Tracking_by_Associating_Every.pdf`](./31_Zhang_2022_ByteTrack_Multi_object_Tracking_by_Associating_Every.pdf) (14 hal, 8,435 KB) | *Computer Vision – ECCV 2022 (Lecture Notes in Computer Science)* | [10.1007/978-3-031-20047-2_1](https://doi.org/10.1007/978-3-031-20047-2_1) |
-| [32] | **PDF Valid** | [`32_othmani2022.pdf`](./32_othmani2022.pdf) (19 hal, 1,676 KB) | *Multimedia Tools and Applications* | [10.1007/s11042-022-12715-4](https://doi.org/10.1007/s11042-022-12715-4) |
-| [33] | **PDF Valid** | [`33_Harth_2022_Automated_Calibration_of_Traffic_Demand_and_Traffic.pdf`](./33_Harth_2022_Automated_Calibration_of_Traffic_Demand_and_Traffic.pdf) (16 hal, 4,864 KB) | *SUMO Conference Proceedings* | [10.52825/scp.v2i.120](https://doi.org/10.52825/scp.v2i.120) |
-| [34] | **PDF Valid** | [`34_Jithender_2023_Estimation_of_Queue_Length_at_Signalized_Intersection.pdf`](./34_Jithender_2023_Estimation_of_Queue_Length_at_Signalized_Intersection.pdf) (9 hal, 1,721 KB) | *Periodica Polytechnica Transportation Engineering* | [10.3311/pptr.17454](https://doi.org/10.3311/pptr.17454) |
-| [35] | **PDF Valid** | [`35_little1961.pdf`](./35_little1961.pdf) (7 hal, 246 KB) | *Operations Research* | [10.1287/opre.9.3.383](https://doi.org/10.1287/opre.9.3.383) |
-| [36] | **PDF Valid** | [`36_Wilcoxon_1945_Individual_Comparisons_by_Ranking_Methods.pdf`](./36_Wilcoxon_1945_Individual_Comparisons_by_Ranking_Methods.pdf) (5 hal, 450 KB) | *Biometrics Bulletin* | [10.2307/3001968](https://doi.org/10.2307/3001968) |
-| [37] | **PDF Valid** | [`37_Derrac_2011_A_practical_tutorial_on_the_use_of.pdf`](./37_Derrac_2011_A_practical_tutorial_on_the_use_of.pdf) (16 hal, 438 KB) | *Swarm and Evolutionary Computation* | [10.1016/j.swevo.2011.02.002](https://doi.org/10.1016/j.swevo.2011.02.002) |
-| [38] | **PDF Valid** | [`38_Lakens_2017_Equivalence_Tests_TOST.pdf`](./38_Lakens_2017_Equivalence_Tests_TOST.pdf) (21 hal, 657 KB) | *Social Psychological and Personality Science* | [10.1177/1948550617697177](https://doi.org/10.1177/1948550617697177) |
+- **Total referensi di naskah:** 39 (37 terverifikasi CrossRef/DataCite DOI + 2 manual/laporan primer: MKJI 1997 & Webster 1958)
+- **PDF tersedia di folder ini:** 32 / 39
+- **Belum ber-PDF lokal (akses tertutup / manual cetak / rilis software Zenodo):** 7
 
-## Daftar Lengkap 38 Referensi (Format IEEE)
-
-1. P. W. Shaikh, M. El-Abd, M. Khanafer, and K. Gao, “A Review on Swarm Intelligence and Evolutionary Algorithms for Solving the Traffic Signal Control Problem,” IEEE Transactions on Intelligent Transportation Systems, vol. 23, no. 1, pp. 48–63, 2022, doi: 10.1109/tits.2020.3014296.
-2. R. Bhattacharyya, S. Gupta, Marisha, A. Kumar, D. Mishra, and M. Gupta, “A systematic review of evolutionary and swarm intelligence approaches for traffic signal control optimization,” Artificial Intelligence Review, vol. 59, no. 2, p. 85, 2026, doi: 10.1007/s10462-026-11497-7.
-3. K. L. Bång, T. Bergh, N. Marler, and S. Mertasudira, “Indonesian Highway Capacity Manual,” in Highway Capacity and Level of Service (Proc. Int. Symp., Routledge), pp. 35–40, 2021, doi: 10.1201/9780203751916-3.
-4. F. V. Webster and R. F. Newby, “Research Into the Relative Merits of Roundabouts and Traffic-Signal Controlled Intersections,” Proceedings of the Institution of Civil Engineers, vol. 27, no. 1, pp. 47–76, 1964, doi: 10.1680/iicep.1964.10370.
-5. S. Sugiarto et al., “Base saturation flow rate (BSFR) and its effect on performance of pretimed signalized intersection with non-lane based urban heterogeneous traffic,” PLOS ONE, vol. 19, no. 7, p. e0306112, 2024, doi: 10.1371/journal.pone.0306112.
-6. K. Maddu, P. Potdar, M. Deb, and S. Jena, “Empirical assessment of saturation flow rate with dynamic PCUs at signalized intersections under mixed traffic conditions,” Innovative Infrastructure Solutions, vol. 10, no. 8, p. 379, 2025, doi: 10.1007/s41062-025-02188-3.
-7. M. Kim, M. Schrader, H. S. Yoon, and J. A. Bittle, “Optimal Traffic Signal Control Using Priority Metric Based on Real-Time Measured Traffic Information,” Sustainability, vol. 15, no. 9, p. 7637, 2023, doi: 10.3390/su15097637.
-8. M. E. M. Ali, A. Durdu, S. A. Celtek, and A. Yilmaz, “An Adaptive Method for Traffic Signal Control Based on Fuzzy Logic With Webster and Modified Webster Formula Using SUMO Traffic Simulator,” IEEE Access, vol. 9, pp. 102985–102997, 2021, doi: 10.1109/access.2021.3094270.
-9. A. Saadi, N. Abghour, Z. Chiba, K. Moussaid, and S. Ali, “A survey of reinforcement and deep reinforcement learning for coordination in intelligent traffic light control,” Journal of Big Data, vol. 12, no. 1, p. 84, 2025, doi: 10.1186/s40537-025-01104-x.
-10. E. Barmpounakis and N. Geroliminis, “On the new era of urban traffic monitoring with massive drone data: The pNEUMA large-scale field experiment,” Transportation Research Part C: Emerging Technologies, vol. 111, pp. 50–71, 2020, doi: 10.1016/j.trc.2019.11.023.
-11. S. Kim, G. Anagnostopoulos, E. Barmpounakis, and N. Geroliminis, “Visual extensions and anomaly detection in the pNEUMA experiment with a swarm of drones,” Transportation Research Part C: Emerging Technologies, vol. 147, p. 103966, 2023, doi: 10.1016/j.trc.2022.103966.
-12. M. Barmpounakis, J. Espadaler-Clapés, D. Tsitsokas, T. Mordan, and N. Geroliminis, “A New Perspective on Urban Mobility Through Large-Scale Drone Experiments for Smarter, Sustainable Cities,” Drones, vol. 9, no. 9, p. 637, 2025, doi: 10.3390/drones9090637.
-13. P. A. Lopez et al., “Microscopic Traffic Simulation using SUMO,” in 2018 21st International Conference on Intelligent Transportation Systems (ITSC), pp. 2575–2582, 2018, doi: 10.1109/itsc.2018.8569938.
-14. J. Kennedy and R. Eberhart, “Particle swarm optimization,” in Proceedings of ICNN'95 - International Conference on Neural Networks, vol. 4, pp. 1942–1948, 1995, doi: 10.1109/icnn.1995.488968.
-15. M. Clerc and J. Kennedy, “The particle swarm - explosion, stability, and convergence in a multidimensional complex space,” IEEE Transactions on Evolutionary Computation, vol. 6, no. 1, pp. 58–73, 2002, doi: 10.1109/4235.985692.
-16. D. Karaboga and B. Basturk, “A powerful and efficient algorithm for numerical function optimization: artificial bee colony (ABC) algorithm,” Journal of Global Optimization, vol. 39, no. 3, pp. 459–471, 2007, doi: 10.1007/s10898-007-9149-x.
-17. D. Karaboga and B. Akay, “A comparative study of Artificial Bee Colony algorithm,” Applied Mathematics and Computation, vol. 214, no. 1, pp. 108–132, 2009, doi: 10.1016/j.amc.2009.03.090.
-18. R. Storn and K. Price, “Differential Evolution – A Simple and Efficient Heuristic for global Optimization over Continuous Spaces,” Journal of Global Optimization, vol. 11, no. 4, pp. 341–359, 1997, doi: 10.1023/a:1008202821328.
-19. K. Deb and H. G. Beyer, “Self-Adaptive Genetic Algorithms with Simulated Binary Crossover,” Evolutionary Computation, vol. 9, no. 2, pp. 197–221, 2001, doi: 10.1162/106365601750190406.
-20. D. Wolpert and W. Macready, “No free lunch theorems for optimization,” IEEE Transactions on Evolutionary Computation, vol. 1, no. 1, pp. 67–82, 1997, doi: 10.1109/4235.585893.
-21. J. Garcia-Nieto, A. C. Olivera, and E. Alba, “Optimal Cycle Program of Traffic Lights With Particle Swarm Optimization,” IEEE Transactions on Evolutionary Computation, vol. 17, no. 6, pp. 823–839, 2013, doi: 10.1109/tevc.2013.2260755.
-22. S. A. Celtek, A. Durdu, and M. E. M. Alı, “Real-time traffic signal control with swarm optimization methods,” Measurement, vol. 166, p. 108206, 2020, doi: 10.1016/j.measurement.2020.108206.
-23. X. Fu, H. Gao, H. Cai, Z. Wang, and W. Chen, “How to Improve Urban Intelligent Traffic? A Case Study Using Traffic Signal Timing Optimization Model Based on Swarm Intelligence Algorithm,” Sensors, vol. 21, no. 8, p. 2631, 2021, doi: 10.3390/s21082631.
-24. B. Lukić, G. Petrović, A. Trpković, S. Ljubojević, and S. Dimić, “Integrated Hybrid Framework for Urban Traffic Signal Optimization Based on Metaheuristic Algorithm and Fuzzy Multi-Criteria Decision-Making,” Sustainability, vol. 18, no. 7, p. 3514, 2026, doi: 10.3390/su18073514.
-25. R. Beed, A. Roy, S. Sarkar, and D. Bhattacharya, “A hybrid multi‐objective tour route optimization algorithm based on particle swarm optimization and artificial bee colony optimization,” Computational Intelligence, vol. 36, no. 3, pp. 884–909, 2020, doi: 10.1111/coin.12276.
-26. S. Kiliçarslan and E. Dönmez, “Improved multi-layer hybrid adaptive particle swarm optimization based artificial bee colony for optimizing feature selection and classification of microarray data,” Multimedia Tools and Applications, vol. 83, no. 26, pp. 67259–67281, 2024, doi: 10.1007/s11042-023-17234-4.
-27. S. Zhao, H. Yan, Q. Lin, X. Feng, H. Chen, and D. Zhang, “Hybrid Hierarchical Particle Swarm Optimization with Evolutionary Artificial Bee Colony Algorithm for Task Scheduling in Cloud Computing,” Computers, Materials & Continua, vol. 78, no. 1, pp. 1135–1156, 2024, doi: 10.32604/cmc.2024.045660.
-28. J. Ding et al., “Object Detection in Aerial Images: A Large-Scale Benchmark and Challenges,” IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 44, no. 11, pp. 7778–7796, 2022, doi: 10.1109/tpami.2021.3117983.
-29. M. Bakirci, P. Dmytrovych, I. Bayraktar, and O. Anatoliyovych, “Multi-Class Vehicle Detection and Classification with YOLO11 on UAV-Captured Aerial Imagery,” in 2024 IEEE 7th International Conference on Actual Problems of Unmanned Aerial Vehicles Development (APUAVD), pp. 191–196, 2024, doi: 10.1109/apuavd64488.2024.10765862.
-30. K. Masykuroh, H. Hendrawan, and E. Mulyana, “Accuracy–Latency Trade-offs and Computational Complexity of Ultralytics YOLOv11 for Real-Time Video Object Detection,” in 2025 19th International Conference on Telecommunication Systems, Services, and Applications (TSSA), pp. 1–6, 2025, doi: 10.1109/tssa68467.2025.11303782.
-31. Y. Zhang et al., “ByteTrack: Multi-object Tracking by Associating Every Detection Box,” in Computer Vision – ECCV 2022 (Lecture Notes in Computer Science), pp. 1–21, 2022, doi: 10.1007/978-3-031-20047-2_1.
-32. M. Othmani, “A vehicle detection and tracking method for traffic video based on faster R-CNN,” Multimedia Tools and Applications, vol. 81, no. 20, pp. 28347–28365, 2022, doi: 10.1007/s11042-022-12715-4.
-33. M. Harth, M. Langer, and K. Bogenberger, “Automated Calibration of Traffic Demand and Traffic Lights in SUMO Using Real-World Observations,” SUMO Conference Proceedings, vol. 2, pp. 133–148, 2022, doi: 10.52825/scp.v2i.120.
-34. J. Jithender and A. Mehar, “Estimation of Queue Length at Signalized Intersection Under Non-Lane Based Traffic Conditions,” Periodica Polytechnica Transportation Engineering, vol. 51, no. 1, pp. 31–39, 2023, doi: 10.3311/pptr.17454.
-35. J. D. C. Little, “A Proof for the Queuing Formula: L = λW,” Operations Research, vol. 9, no. 3, pp. 383–387, 1961, doi: 10.1287/opre.9.3.383.
-36. F. Wilcoxon, “Individual Comparisons by Ranking Methods,” Biometrics Bulletin, vol. 1, no. 6, p. 80, 1945, doi: 10.2307/3001968.
-37. J. Derrac, S. García, D. Molina, and F. Herrera, “A practical tutorial on the use of nonparametric statistical tests as a methodology for comparing evolutionary and swarm intelligence algorithms,” Swarm and Evolutionary Computation, vol. 1, no. 1, pp. 3–18, 2011, doi: 10.1016/j.swevo.2011.02.002.
-38. D. Lakens, “Equivalence Tests,” Social Psychological and Personality Science, vol. 8, no. 4, pp. 355–362, 2017, doi: 10.1177/1948550617697177.
+| No | Tahun | Penulis Utama | DOI / Sumber | Status PDF Lokal |
+|---:|:---:|:---|:---|:---|
+| [1] | 2022 | Shaikh | `10.1109/tits.2020.3014296` | OK — `01_shaikh2022.pdf` |
+| [2] | 2026 | Bhattacharyya | `10.1007/s10462-026-11497-7` | OK — `02_Bhattacharyya_2026_A_systematic_review_of_evolutionary_and_swarm.pdf` |
+| [3] | 1997 | Directorate General of Highways | (Manual / Laporan Primer) | Manual/Laporan Klasik (belum diunggah lokal) |
+| [4] | 1958 | Webster | (Manual / Laporan Primer) | Manual/Laporan Klasik (belum diunggah lokal) |
+| [5] | 2024 | Sugiarto | `10.1371/journal.pone.0306112` | OK — `05_Sugiarto_2024_Base_saturation_flow_rate_BSFR_and_its.pdf` |
+| [6] | 2025 | Maddu | `10.1007/s41062-025-02188-3` | OK — `06_Empirical-assessment-of-saturation-flow-rate-with-dynamic-PCUs-at-signalized-intersections.pdf` |
+| [7] | 2023 | Kim | `10.3390/su15097637` | OK — `07_Kim_2023_Sustainability_Webster_Priority_SUMO.pdf` |
+| [8] | 2021 | Ali | `10.1109/access.2021.3094270` | OK — `08_Ali_2021_IEEE_Access_Fuzzy_Webster_SUMO.pdf` |
+| [9] | 2025 | Saadi | `10.1186/s40537-025-01104-x` | OK — `09_drl_survey2025.pdf` |
+| [10] | 2020 | Barmpounakis | `10.1016/j.trc.2019.11.023` | OK — `10_Barmpounakis_2020_On_the_new_era_of_urban_traffic.pdf` |
+| [11] | 2023 | Kim | `10.1016/j.trc.2022.103966` | OK — `11_Visual-extensions-and-anomaly-detection-in-the-pNEUMA-experiment-with-a-swarm-of-drones.pdf` |
+| [12] | 2025 | Barmpounakis | `10.3390/drones9090637` | OK — `12_Barmpounakis_2025_A_New_Perspective_on_Urban_Mobility_Through.pdf` |
+| [13] | 2018 | Lopez | `10.1109/itsc.2018.8569938` | OK — `13_sumo_lopez2018.pdf` |
+| [14] | 1995 | Kennedy | `10.1109/icnn.1995.488968` | OK — `14_particle-swarm-optimization.pdf` |
+| [15] | 2002 | Clerc | `10.1109/4235.985692` | OK — `15_clerc2002.pdf` |
+| [16] | 2007 | Karaboga | `10.1007/s10898-007-9149-x` | OK — `16_karaboga2007.pdf` |
+| [17] | 2009 | Karaboga | `10.1016/j.amc.2009.03.090` | OK — `17_karaboga2009.pdf` |
+| [18] | 1997 | Storn | `10.1023/a:1008202821328` | Closed-access (unduh via akses kampus/penerbit jika perlu) |
+| [19] | 2001 | Deb | `10.1162/106365601750190406` | OK — `19_Deb_Beyer_2001_SBX.pdf` |
+| [20] | 1997 | Wolpert | `10.1109/4235.585893` | OK — `20_Wolpert_1997_No_free_lunch_theorems_for_optimization.pdf` |
+| [21] | 2013 | Garcia-Nieto | `10.1109/tevc.2013.2260755` | OK — `21_GarciaNieto_2013_Optimal_Cycle_Program_of_Traffic_Lights_With.pdf` |
+| [22] | 2020 | Celtek | `10.1016/j.measurement.2020.108206` | OK — `22_celtek2020.pdf` |
+| [23] | 2021 | Fu | `10.3390/s21082631` | OK — `23_Fu_2021_How_to_Improve_Urban_Intelligent_Traffic_Swarm.pdf` |
+| [24] | 2026 | Lukić | `10.3390/su18073514` | OK — `24_Luki_2026_Integrated_Hybrid_Framework_for_Urban_Traffic_Signal.pdf` |
+| [25] | 2020 | Beed | `10.1111/coin.12276` | OK — `25_beed2020.pdf` |
+| [26] | 2024 | Kiliçarslan | `10.1007/s11042-023-17234-4` | OK — `26_Improved-multi-layer-hybrid-adaptive-particle-swarm-optimization-based-artificial-bee-colony.pdf` |
+| [27] | 2024 | Zhao | `10.32604/cmc.2024.045660` | OK — `27_Zhao_2024_Hybrid_Hierarchical_Particle_Swarm_Optimization_with_Evolutionary.pdf` |
+| [28] | 2024 | Jocher | `10.5281/zenodo.13371572` | Rilis Software Zenodo (bukan paper PDF) |
+| [29] | 2022 | Ding | `10.1109/tpami.2021.3117983` | OK — `29_Ding_2022_Object_Detection_in_Aerial_Images_A_Large.pdf` |
+| [30] | 2024 | Bakirci | `10.1109/apuavd64488.2024.10765862` | Closed-access (unduh via akses kampus/penerbit jika perlu) |
+| [31] | 2026 | Ahmad | `10.1016/j.dib.2026.112710` | Gold OA (Elsevier Data in Brief / PMC13092195 — unduh via browser jika perlu) |
+| [32] | 2022 | Zhang | `10.1007/978-3-031-20047-2_1` | OK — `32_Zhang_2022_ByteTrack_Multi_object_Tracking_by_Associating_Every.pdf` |
+| [33] | 2024 | Su | `10.1061/jtepbs.teeng-7871` | Closed-access (unduh via akses kampus/penerbit jika perlu) |
+| [34] | 2022 | Harth | `10.52825/scp.v2i.120` | OK — `34_Harth_2022_Automated_Calibration_of_Traffic_Demand_and_Traffic.pdf` |
+| [35] | 2023 | Jithender | `10.3311/pptr.17454` | OK — `35_Jithender_2023_Estimation_of_Queue_Length_at_Signalized_Intersection.pdf` |
+| [36] | 1961 | Little | `10.1287/opre.9.3.383` | OK — `36_little1961.pdf` |
+| [37] | 1945 | Wilcoxon | `10.2307/3001968` | OK — `37_Wilcoxon_1945_Individual_Comparisons_by_Ranking_Methods.pdf` |
+| [38] | 2011 | Derrac | `10.1016/j.swevo.2011.02.002` | OK — `38_Derrac_2011_A_practical_tutorial_on_the_use_of.pdf` |
+| [39] | 2017 | Lakens | `10.1177/1948550617697177` | OK — `39_Lakens_2017_Equivalence_Tests_TOST.pdf` |
