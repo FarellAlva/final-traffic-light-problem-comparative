@@ -1,0 +1,9 @@
+{
+  "bee_refinement_ratio": 0.5,
+  "stagnation_limit": 4,
+  "abc_limit": 60,
+  "selection_basis": "Minimum mean rank on VAL_SEEDS_20 (4000..4019) across Medium + Hard J_eq, N=10 tuning seeds (101..110).",
+  "med_val_mean_J": 39.595,
+  "hard_val_mean_J": 53.711,
+  "mean_rank": 5.5
+}

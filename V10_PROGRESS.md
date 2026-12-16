@@ -1,0 +1,20 @@
+# V10 Execution Progress Log
+
+- **Started:** 2026-12-16 09:57 WIB
+- **Frozen v9 commit:** `cde38f35d82f9f3c51281ac3a0a99a48f864fe24`
+- **Workers:** 14 CPU workers (`ProcessPoolExecutor` on 16-thread host)
+
+| Step | Description | Start (WIB) | End (WIB) | Status | Compute Used / Notes |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| Step 0 | Inventory & exact v9 regression check | 09:57 | 10:03 | **DONE (PASS)** | 19.0 s wall; bit-exact `0.000000` diff on Easy Webster-1D (`33.8411 s`) & Med Hybrid seed=1 (`38.5997 s`). Speed: `6.20 ms` (275 s), `14.15 ms` (1,800 s). SUMO not installed. |
+| Step 2 | Write immutable `PREREGISTRATION_v10.md` | 10:04 | 10:05 | **DONE (LOCKED)** | Locked BEFORE E1–E6 execution; defines WIN/MINOR_LEAD/EQUIVALENT/INCONCLUSIVE rules, budgets, seeds, hypotheses. |
+| Step 1 | Audit v9 (1a–1g) + `N=30` 1,800 s rerun & diagnostic plot | 10:03 | 10:12 | **DONE** | `319.0 s` wall (`540` long-horizon runs, `388,800` long sims = `700M` eval-s); wrote `V10_AUDIT_STEP1.md` + `fig_step1b_1800s_wavg_distribution.png`. |
+| Lib | Build modular `experiments_v10/solvers_v10.py` | 10:08 | 10:12 | **DONE** | PSO/ABC/DE/TunableHybrid/CMA-ES/NM/RS + `Webster-(C,β)` + NSGA-II/MOPSO + E3b/E4a/E4b evaluators. |
+| E5 | Hybrid hyperparameter grid (val-only) + CMA-ES | 10:13 | 10:20 | **DONE** | `321.1 s` wall (`900` runs, `2.75M` sims). Frozen `Hybrid-tuned`: `bee_ratio=0.50, stag_lim=4, abc_lim=60`. `Hybrid-tuned` EQUIVALENT to `PSO` on 6/6 cells (`-0.14%` to `+0.12%`); `Webster-1D` beats `CMA-ES` on Easy/Med $J_{\text{eq}}$ (`+5.48%`/`+10.29%`). |
+| E1 | Webster-informed search factorial (7 methods × 5 init/box × 3 regimes × 2 obj) | 10:21 | *(running)* | **IN PROGRESS** | Full `N=30` (`5,130` new runs across 14 workers, hot per-regime CRN caches). |
+| E2 | Equity & multi-objective (E2a ABC/Hybrid $\alpha_{\text{eq}}$, E2b Webster-$(C,\beta)$, E2c NSGA-II + MOPSO) | — | — | PENDING | — |
+| E3 | Robustness & transfer (E3a cross-session, E3b $\pm 15\%$ perturbation mean + CVaR) | — | — | PENDING | — |
+| E4 | Extended decision space (E4a 12-D $K=3$ periods, E4b constrained $G_{\min}$ + FOV cap) | — | — | PENDING | — |
+| E6 | Horizon verification (`T=1,800 s`, `N=30`, top-3 plans from E1–E4) | — | — | PENDING | — |
+| E7 | SUMO cross-simulator check | — | — | **SKIPPED (logged)** | SUMO / TraCI / sumolib not installed on host (checked in Step 0). |
+| Deliverables | Manifest, S8+ tables, Main MD+LaTeX tables, WIN-MAP, Changelog, `REPORT_v10.md` | — | — | PENDING | — |

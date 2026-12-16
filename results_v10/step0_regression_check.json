@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "checks": {
+    "easy_webster_1d_jeq": {
+      "got": 33.8411,
+      "expected": 33.8411,
+      "got_x": [
+        10.0,
+        22.9,
+        10.0,
+        12.1
+      ],
+      "expected_x": [
+        10.0,
+        22.9,
+        10.0,
+        12.1
+      ],
+      "abs_diff": 0.0,
+      "passed": true
+    },
+    "medium_hybrid_seed1": {
+      "got": 38.5997,
+      "expected": 38.5997,
+      "got_x": [
+        10.0,
+        31.0,
+        10.3,
+        14.7
+      ],
+      "expected_x": [
+        10.0,
+        31.0,
+        10.3,
+        14.7
+      ],
+      "v9_50run_mean": 40.1119,
+      "abs_diff": 0.0,
+      "passed": true
+    }
+  },
+  "speed_benchmark": {
+    "ms_per_275s_sim": 6.2,
+    "ms_per_1800s_sim": 14.148,
+    "ratio_1800_to_275": 2.28
+  },
+  "elapsed_sec": 18.95
+}
