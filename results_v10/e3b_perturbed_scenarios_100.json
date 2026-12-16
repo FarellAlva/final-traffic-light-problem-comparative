@@ -1,0 +1,1802 @@
+[
+  {
+    "scenario_id": 0,
+    "split": "train",
+    "seed": 8000,
+    "sat_mult": {
+      "NORTH": 0.9002,
+      "EAST": 0.8763,
+      "SOUTH": 1.0029,
+      "WEST": 0.9963
+    },
+    "arr_mult": {
+      "NORTH": 0.9213,
+      "EAST": 0.9273,
+      "SOUTH": 0.9522,
+      "WEST": 1.0253
+    },
+    "severity": 1.04094
+  },
+  {
+    "scenario_id": 1,
+    "split": "train",
+    "seed": 8001,
+    "sat_mult": {
+      "NORTH": 1.0363,
+      "EAST": 1.052,
+      "SOUTH": 1.0312,
+      "WEST": 0.9471
+    },
+    "arr_mult": {
+      "NORTH": 0.8709,
+      "EAST": 0.8863,
+      "SOUTH": 1.1161,
+      "WEST": 1.0233
+    },
+    "severity": 0.89006
+  },
+  {
+    "scenario_id": 2,
+    "split": "train",
+    "seed": 8002,
+    "sat_mult": {
+      "NORTH": 1.0942,
+      "EAST": 0.9117,
+      "SOUTH": 0.9691,
+      "WEST": 0.8525
+    },
+    "arr_mult": {
+      "NORTH": 1.0402,
+      "EAST": 1.1337,
+      "SOUTH": 1.1266,
+      "WEST": 1.095
+    },
+    "severity": 1.21021
+  },
+  {
+    "scenario_id": 3,
+    "split": "train",
+    "seed": 8003,
+    "sat_mult": {
+      "NORTH": 1.0762,
+      "EAST": 1.1379,
+      "SOUTH": 0.9198,
+      "WEST": 0.8605
+    },
+    "arr_mult": {
+      "NORTH": 1.1419,
+      "EAST": 0.8979,
+      "SOUTH": 1.0499,
+      "WEST": 1.1145
+    },
+    "severity": 0.90213
+  },
+  {
+    "scenario_id": 4,
+    "split": "train",
+    "seed": 8004,
+    "sat_mult": {
+      "NORTH": 1.1392,
+      "EAST": 0.9517,
+      "SOUTH": 1.0683,
+      "WEST": 1.1046
+    },
+    "arr_mult": {
+      "NORTH": 1.0787,
+      "EAST": 0.9502,
+      "SOUTH": 1.1092,
+      "WEST": 0.9402
+    },
+    "severity": 0.98253
+  },
+  {
+    "scenario_id": 5,
+    "split": "train",
+    "seed": 8005,
+    "sat_mult": {
+      "NORTH": 0.9826,
+      "EAST": 1.0469,
+      "SOUTH": 0.9711,
+      "WEST": 1.0709
+    },
+    "arr_mult": {
+      "NORTH": 0.9081,
+      "EAST": 1.0646,
+      "SOUTH": 1.0207,
+      "WEST": 0.9487
+    },
+    "severity": 0.99795
+  },
+  {
+    "scenario_id": 6,
+    "split": "train",
+    "seed": 8006,
+    "sat_mult": {
+      "NORTH": 1.1395,
+      "EAST": 0.9481,
+      "SOUTH": 0.939,
+      "WEST": 1.0824
+    },
+    "arr_mult": {
+      "NORTH": 1.021,
+      "EAST": 1.0892,
+      "SOUTH": 0.9951,
+      "WEST": 0.9588
+    },
+    "severity": 1.08833
+  },
+  {
+    "scenario_id": 7,
+    "split": "train",
+    "seed": 8007,
+    "sat_mult": {
+      "NORTH": 1.1001,
+      "EAST": 0.9342,
+      "SOUTH": 1.0943,
+      "WEST": 1.0404
+    },
+    "arr_mult": {
+      "NORTH": 1.1357,
+      "EAST": 1.0543,
+      "SOUTH": 1.0043,
+      "WEST": 0.8697
+    },
+    "severity": 1.0686
+  },
+  {
+    "scenario_id": 8,
+    "split": "train",
+    "seed": 8008,
+    "sat_mult": {
+      "NORTH": 0.9371,
+      "EAST": 1.0574,
+      "SOUTH": 0.9899,
+      "WEST": 1.1215
+    },
+    "arr_mult": {
+      "NORTH": 1.1261,
+      "EAST": 0.8747,
+      "SOUTH": 1.1164,
+      "WEST": 0.9312
+    },
+    "severity": 0.89503
+  },
+  {
+    "scenario_id": 9,
+    "split": "train",
+    "seed": 8009,
+    "sat_mult": {
+      "NORTH": 1.0951,
+      "EAST": 0.9774,
+      "SOUTH": 1.0829,
+      "WEST": 1.0698
+    },
+    "arr_mult": {
+      "NORTH": 1.0971,
+      "EAST": 0.9354,
+      "SOUTH": 1.0455,
+      "WEST": 0.9164
+    },
+    "severity": 0.95231
+  },
+  {
+    "scenario_id": 10,
+    "split": "train",
+    "seed": 8010,
+    "sat_mult": {
+      "NORTH": 1.1147,
+      "EAST": 0.8957,
+      "SOUTH": 0.9698,
+      "WEST": 1.0281
+    },
+    "arr_mult": {
+      "NORTH": 0.8989,
+      "EAST": 1.134,
+      "SOUTH": 1.0455,
+      "WEST": 1.1184
+    },
+    "severity": 1.18346
+  },
+  {
+    "scenario_id": 11,
+    "split": "train",
+    "seed": 8011,
+    "sat_mult": {
+      "NORTH": 0.9893,
+      "EAST": 1.1367,
+      "SOUTH": 1.0405,
+      "WEST": 0.9323
+    },
+    "arr_mult": {
+      "NORTH": 0.9574,
+      "EAST": 1.0316,
+      "SOUTH": 1.1197,
+      "WEST": 0.9723
+    },
+    "severity": 0.94396
+  },
+  {
+    "scenario_id": 12,
+    "split": "train",
+    "seed": 8012,
+    "sat_mult": {
+      "NORTH": 0.9362,
+      "EAST": 0.9363,
+      "SOUTH": 0.9231,
+      "WEST": 0.8994
+    },
+    "arr_mult": {
+      "NORTH": 1.108,
+      "EAST": 0.8746,
+      "SOUTH": 1.0335,
+      "WEST": 1.0853
+    },
+    "severity": 1.00485
+  },
+  {
+    "scenario_id": 13,
+    "split": "train",
+    "seed": 8013,
+    "sat_mult": {
+      "NORTH": 1.0198,
+      "EAST": 0.9037,
+      "SOUTH": 1.0471,
+      "WEST": 0.9474
+    },
+    "arr_mult": {
+      "NORTH": 0.8714,
+      "EAST": 0.8967,
+      "SOUTH": 0.8976,
+      "WEST": 1.0703
+    },
+    "severity": 0.97872
+  },
+  {
+    "scenario_id": 14,
+    "split": "train",
+    "seed": 8014,
+    "sat_mult": {
+      "NORTH": 0.9739,
+      "EAST": 1.079,
+      "SOUTH": 0.9989,
+      "WEST": 1.0139
+    },
+    "arr_mult": {
+      "NORTH": 0.9373,
+      "EAST": 1.0636,
+      "SOUTH": 1.031,
+      "WEST": 1.0
+    },
+    "severity": 0.98809
+  },
+  {
+    "scenario_id": 15,
+    "split": "train",
+    "seed": 8015,
+    "sat_mult": {
+      "NORTH": 0.9887,
+      "EAST": 0.8538,
+      "SOUTH": 0.8518,
+      "WEST": 0.8654
+    },
+    "arr_mult": {
+      "NORTH": 0.937,
+      "EAST": 0.8943,
+      "SOUTH": 1.0517,
+      "WEST": 1.0932
+    },
+    "severity": 1.07777
+  },
+  {
+    "scenario_id": 16,
+    "split": "train",
+    "seed": 8016,
+    "sat_mult": {
+      "NORTH": 1.0637,
+      "EAST": 0.8846,
+      "SOUTH": 1.0334,
+      "WEST": 0.9939
+    },
+    "arr_mult": {
+      "NORTH": 1.0573,
+      "EAST": 1.0991,
+      "SOUTH": 0.8967,
+      "WEST": 0.9216
+    },
+    "severity": 1.14863
+  },
+  {
+    "scenario_id": 17,
+    "split": "train",
+    "seed": 8017,
+    "sat_mult": {
+      "NORTH": 0.9702,
+      "EAST": 1.0641,
+      "SOUTH": 1.0376,
+      "WEST": 1.0087
+    },
+    "arr_mult": {
+      "NORTH": 1.0402,
+      "EAST": 0.9903,
+      "SOUTH": 1.1197,
+      "WEST": 0.9946
+    },
+    "severity": 0.96518
+  },
+  {
+    "scenario_id": 18,
+    "split": "train",
+    "seed": 8018,
+    "sat_mult": {
+      "NORTH": 0.9007,
+      "EAST": 1.0971,
+      "SOUTH": 1.1025,
+      "WEST": 0.9985
+    },
+    "arr_mult": {
+      "NORTH": 1.0372,
+      "EAST": 0.9787,
+      "SOUTH": 0.8737,
+      "WEST": 1.1124
+    },
+    "severity": 0.93026
+  },
+  {
+    "scenario_id": 19,
+    "split": "train",
+    "seed": 8019,
+    "sat_mult": {
+      "NORTH": 1.0831,
+      "EAST": 1.0361,
+      "SOUTH": 1.1296,
+      "WEST": 1.0041
+    },
+    "arr_mult": {
+      "NORTH": 1.1113,
+      "EAST": 1.0038,
+      "SOUTH": 1.0888,
+      "WEST": 1.0197
+    },
+    "severity": 0.97872
+  },
+  {
+    "scenario_id": 20,
+    "split": "train",
+    "seed": 8020,
+    "sat_mult": {
+      "NORTH": 0.857,
+      "EAST": 0.9772,
+      "SOUTH": 1.1285,
+      "WEST": 1.0836
+    },
+    "arr_mult": {
+      "NORTH": 0.954,
+      "EAST": 0.8708,
+      "SOUTH": 1.0524,
+      "WEST": 1.1268
+    },
+    "severity": 0.93234
+  },
+  {
+    "scenario_id": 21,
+    "split": "train",
+    "seed": 8021,
+    "sat_mult": {
+      "NORTH": 1.0899,
+      "EAST": 0.9241,
+      "SOUTH": 0.8792,
+      "WEST": 1.1279
+    },
+    "arr_mult": {
+      "NORTH": 0.9726,
+      "EAST": 0.9649,
+      "SOUTH": 0.9589,
+      "WEST": 0.8987
+    },
+    "severity": 1.00889
+  },
+  {
+    "scenario_id": 22,
+    "split": "train",
+    "seed": 8022,
+    "sat_mult": {
+      "NORTH": 1.1451,
+      "EAST": 0.981,
+      "SOUTH": 0.8656,
+      "WEST": 1.0139
+    },
+    "arr_mult": {
+      "NORTH": 0.9787,
+      "EAST": 0.9229,
+      "SOUTH": 0.9771,
+      "WEST": 1.0669
+    },
+    "severity": 0.96212
+  },
+  {
+    "scenario_id": 23,
+    "split": "train",
+    "seed": 8023,
+    "sat_mult": {
+      "NORTH": 0.9015,
+      "EAST": 0.8695,
+      "SOUTH": 0.8859,
+      "WEST": 1.0639
+    },
+    "arr_mult": {
+      "NORTH": 1.0571,
+      "EAST": 1.0448,
+      "SOUTH": 1.0279,
+      "WEST": 1.117
+    },
+    "severity": 1.17941
+  },
+  {
+    "scenario_id": 24,
+    "split": "train",
+    "seed": 8024,
+    "sat_mult": {
+      "NORTH": 1.0975,
+      "EAST": 0.8662,
+      "SOUTH": 1.1164,
+      "WEST": 1.036
+    },
+    "arr_mult": {
+      "NORTH": 0.9476,
+      "EAST": 1.1234,
+      "SOUTH": 1.0385,
+      "WEST": 0.9475
+    },
+    "severity": 1.17867
+  },
+  {
+    "scenario_id": 25,
+    "split": "train",
+    "seed": 8025,
+    "sat_mult": {
+      "NORTH": 1.0037,
+      "EAST": 0.9158,
+      "SOUTH": 1.1358,
+      "WEST": 0.9893
+    },
+    "arr_mult": {
+      "NORTH": 1.097,
+      "EAST": 0.9659,
+      "SOUTH": 1.0327,
+      "WEST": 1.0961
+    },
+    "severity": 1.04931
+  },
+  {
+    "scenario_id": 26,
+    "split": "train",
+    "seed": 8026,
+    "sat_mult": {
+      "NORTH": 0.879,
+      "EAST": 0.9095,
+      "SOUTH": 0.8643,
+      "WEST": 1.093
+    },
+    "arr_mult": {
+      "NORTH": 0.9614,
+      "EAST": 1.114,
+      "SOUTH": 0.8977,
+      "WEST": 0.9117
+    },
+    "severity": 1.15405
+  },
+  {
+    "scenario_id": 27,
+    "split": "train",
+    "seed": 8027,
+    "sat_mult": {
+      "NORTH": 1.0313,
+      "EAST": 0.9513,
+      "SOUTH": 0.8555,
+      "WEST": 0.9233
+    },
+    "arr_mult": {
+      "NORTH": 0.8511,
+      "EAST": 1.0896,
+      "SOUTH": 0.8683,
+      "WEST": 0.8527
+    },
+    "severity": 1.07814
+  },
+  {
+    "scenario_id": 28,
+    "split": "train",
+    "seed": 8028,
+    "sat_mult": {
+      "NORTH": 1.007,
+      "EAST": 1.0143,
+      "SOUTH": 1.0634,
+      "WEST": 1.0944
+    },
+    "arr_mult": {
+      "NORTH": 0.9249,
+      "EAST": 0.9588,
+      "SOUTH": 1.1475,
+      "WEST": 1.1254
+    },
+    "severity": 0.96429
+  },
+  {
+    "scenario_id": 29,
+    "split": "train",
+    "seed": 8029,
+    "sat_mult": {
+      "NORTH": 1.1092,
+      "EAST": 0.9716,
+      "SOUTH": 1.1287,
+      "WEST": 0.9501
+    },
+    "arr_mult": {
+      "NORTH": 0.9282,
+      "EAST": 0.9485,
+      "SOUTH": 0.9166,
+      "WEST": 0.8709
+    },
+    "severity": 0.93991
+  },
+  {
+    "scenario_id": 30,
+    "split": "train",
+    "seed": 8030,
+    "sat_mult": {
+      "NORTH": 1.1128,
+      "EAST": 1.0963,
+      "SOUTH": 1.1431,
+      "WEST": 1.0076
+    },
+    "arr_mult": {
+      "NORTH": 0.9735,
+      "EAST": 1.0439,
+      "SOUTH": 0.9721,
+      "WEST": 1.1153
+    },
+    "severity": 0.94975
+  },
+  {
+    "scenario_id": 31,
+    "split": "train",
+    "seed": 8031,
+    "sat_mult": {
+      "NORTH": 0.9389,
+      "EAST": 1.1096,
+      "SOUTH": 0.9332,
+      "WEST": 0.9643
+    },
+    "arr_mult": {
+      "NORTH": 0.8733,
+      "EAST": 0.9119,
+      "SOUTH": 1.0342,
+      "WEST": 1.0174
+    },
+    "severity": 0.88462
+  },
+  {
+    "scenario_id": 32,
+    "split": "train",
+    "seed": 8032,
+    "sat_mult": {
+      "NORTH": 0.8785,
+      "EAST": 0.8528,
+      "SOUTH": 1.1244,
+      "WEST": 1.0488
+    },
+    "arr_mult": {
+      "NORTH": 0.9982,
+      "EAST": 0.9556,
+      "SOUTH": 0.8883,
+      "WEST": 0.8931
+    },
+    "severity": 1.06216
+  },
+  {
+    "scenario_id": 33,
+    "split": "train",
+    "seed": 8033,
+    "sat_mult": {
+      "NORTH": 1.0754,
+      "EAST": 1.0134,
+      "SOUTH": 0.8689,
+      "WEST": 1.1416
+    },
+    "arr_mult": {
+      "NORTH": 0.9131,
+      "EAST": 1.0865,
+      "SOUTH": 0.8919,
+      "WEST": 0.992
+    },
+    "severity": 1.02494
+  },
+  {
+    "scenario_id": 34,
+    "split": "train",
+    "seed": 8034,
+    "sat_mult": {
+      "NORTH": 0.9636,
+      "EAST": 1.1453,
+      "SOUTH": 0.919,
+      "WEST": 0.9485
+    },
+    "arr_mult": {
+      "NORTH": 0.9902,
+      "EAST": 0.9248,
+      "SOUTH": 1.0277,
+      "WEST": 1.0348
+    },
+    "severity": 0.88892
+  },
+  {
+    "scenario_id": 35,
+    "split": "train",
+    "seed": 8035,
+    "sat_mult": {
+      "NORTH": 1.0613,
+      "EAST": 0.8878,
+      "SOUTH": 1.0881,
+      "WEST": 1.0439
+    },
+    "arr_mult": {
+      "NORTH": 0.9631,
+      "EAST": 1.1252,
+      "SOUTH": 0.9829,
+      "WEST": 0.9264
+    },
+    "severity": 1.157
+  },
+  {
+    "scenario_id": 36,
+    "split": "train",
+    "seed": 8036,
+    "sat_mult": {
+      "NORTH": 1.0879,
+      "EAST": 1.0811,
+      "SOUTH": 1.1178,
+      "WEST": 1.0824
+    },
+    "arr_mult": {
+      "NORTH": 0.926,
+      "EAST": 1.1134,
+      "SOUTH": 1.1062,
+      "WEST": 0.9303
+    },
+    "severity": 0.99094
+  },
+  {
+    "scenario_id": 37,
+    "split": "train",
+    "seed": 8037,
+    "sat_mult": {
+      "NORTH": 1.0914,
+      "EAST": 0.9885,
+      "SOUTH": 0.9668,
+      "WEST": 1.0416
+    },
+    "arr_mult": {
+      "NORTH": 0.9775,
+      "EAST": 1.1259,
+      "SOUTH": 1.0268,
+      "WEST": 1.0975
+    },
+    "severity": 1.09844
+  },
+  {
+    "scenario_id": 38,
+    "split": "train",
+    "seed": 8038,
+    "sat_mult": {
+      "NORTH": 0.9605,
+      "EAST": 0.8592,
+      "SOUTH": 1.0916,
+      "WEST": 0.9447
+    },
+    "arr_mult": {
+      "NORTH": 1.1057,
+      "EAST": 1.1099,
+      "SOUTH": 0.8979,
+      "WEST": 0.9239
+    },
+    "severity": 1.19942
+  },
+  {
+    "scenario_id": 39,
+    "split": "train",
+    "seed": 8039,
+    "sat_mult": {
+      "NORTH": 0.9589,
+      "EAST": 1.0908,
+      "SOUTH": 0.8832,
+      "WEST": 1.1168
+    },
+    "arr_mult": {
+      "NORTH": 0.9732,
+      "EAST": 1.0985,
+      "SOUTH": 0.8577,
+      "WEST": 1.1038
+    },
+    "severity": 1.00238
+  },
+  {
+    "scenario_id": 40,
+    "split": "train",
+    "seed": 8040,
+    "sat_mult": {
+      "NORTH": 0.9486,
+      "EAST": 1.0709,
+      "SOUTH": 0.9653,
+      "WEST": 1.0542
+    },
+    "arr_mult": {
+      "NORTH": 0.9366,
+      "EAST": 0.886,
+      "SOUTH": 0.9666,
+      "WEST": 0.9973
+    },
+    "severity": 0.87261
+  },
+  {
+    "scenario_id": 41,
+    "split": "train",
+    "seed": 8041,
+    "sat_mult": {
+      "NORTH": 0.8942,
+      "EAST": 0.8629,
+      "SOUTH": 0.9458,
+      "WEST": 1.1061
+    },
+    "arr_mult": {
+      "NORTH": 1.0109,
+      "EAST": 0.9677,
+      "SOUTH": 0.9878,
+      "WEST": 1.0742
+    },
+    "severity": 1.09962
+  },
+  {
+    "scenario_id": 42,
+    "split": "train",
+    "seed": 8042,
+    "sat_mult": {
+      "NORTH": 0.9842,
+      "EAST": 1.1445,
+      "SOUTH": 1.0547,
+      "WEST": 0.9043
+    },
+    "arr_mult": {
+      "NORTH": 0.8657,
+      "EAST": 1.0331,
+      "SOUTH": 0.9673,
+      "WEST": 0.9886
+    },
+    "severity": 0.92086
+  },
+  {
+    "scenario_id": 43,
+    "split": "train",
+    "seed": 8043,
+    "sat_mult": {
+      "NORTH": 0.9565,
+      "EAST": 1.0285,
+      "SOUTH": 1.1429,
+      "WEST": 1.0024
+    },
+    "arr_mult": {
+      "NORTH": 1.0624,
+      "EAST": 0.9073,
+      "SOUTH": 0.9094,
+      "WEST": 0.8505
+    },
+    "severity": 0.893
+  },
+  {
+    "scenario_id": 44,
+    "split": "train",
+    "seed": 8044,
+    "sat_mult": {
+      "NORTH": 1.1442,
+      "EAST": 0.8776,
+      "SOUTH": 1.122,
+      "WEST": 0.8943
+    },
+    "arr_mult": {
+      "NORTH": 1.0004,
+      "EAST": 1.0765,
+      "SOUTH": 1.0567,
+      "WEST": 0.9621
+    },
+    "severity": 1.14784
+  },
+  {
+    "scenario_id": 45,
+    "split": "train",
+    "seed": 8045,
+    "sat_mult": {
+      "NORTH": 1.1427,
+      "EAST": 1.0635,
+      "SOUTH": 1.1058,
+      "WEST": 0.9253
+    },
+    "arr_mult": {
+      "NORTH": 0.8986,
+      "EAST": 0.8808,
+      "SOUTH": 1.0223,
+      "WEST": 0.9684
+    },
+    "severity": 0.85549
+  },
+  {
+    "scenario_id": 46,
+    "split": "train",
+    "seed": 8046,
+    "sat_mult": {
+      "NORTH": 0.8649,
+      "EAST": 0.9089,
+      "SOUTH": 1.0103,
+      "WEST": 0.998
+    },
+    "arr_mult": {
+      "NORTH": 1.0564,
+      "EAST": 0.8538,
+      "SOUTH": 1.0874,
+      "WEST": 1.0178
+    },
+    "severity": 0.98932
+  },
+  {
+    "scenario_id": 47,
+    "split": "train",
+    "seed": 8047,
+    "sat_mult": {
+      "NORTH": 1.0,
+      "EAST": 1.0196,
+      "SOUTH": 0.8862,
+      "WEST": 0.9846
+    },
+    "arr_mult": {
+      "NORTH": 1.0909,
+      "EAST": 1.0152,
+      "SOUTH": 0.8862,
+      "WEST": 0.8822
+    },
+    "severity": 0.99567
+  },
+  {
+    "scenario_id": 48,
+    "split": "train",
+    "seed": 8048,
+    "sat_mult": {
+      "NORTH": 1.1087,
+      "EAST": 0.9272,
+      "SOUTH": 1.0041,
+      "WEST": 0.8652
+    },
+    "arr_mult": {
+      "NORTH": 1.0463,
+      "EAST": 0.942,
+      "SOUTH": 0.9975,
+      "WEST": 0.8671
+    },
+    "severity": 1.00511
+  },
+  {
+    "scenario_id": 49,
+    "split": "train",
+    "seed": 8049,
+    "sat_mult": {
+      "NORTH": 0.8726,
+      "EAST": 1.0778,
+      "SOUTH": 1.1084,
+      "WEST": 0.8784
+    },
+    "arr_mult": {
+      "NORTH": 1.0412,
+      "EAST": 0.8895,
+      "SOUTH": 1.1308,
+      "WEST": 0.9168
+    },
+    "severity": 0.90342
+  },
+  {
+    "scenario_id": 50,
+    "split": "test",
+    "seed": 8050,
+    "sat_mult": {
+      "NORTH": 1.1376,
+      "EAST": 0.9632,
+      "SOUTH": 1.0566,
+      "WEST": 0.9159
+    },
+    "arr_mult": {
+      "NORTH": 1.0708,
+      "EAST": 1.1196,
+      "SOUTH": 0.8749,
+      "WEST": 0.9633
+    },
+    "severity": 1.09577
+  },
+  {
+    "scenario_id": 51,
+    "split": "test",
+    "seed": 8051,
+    "sat_mult": {
+      "NORTH": 0.8868,
+      "EAST": 1.0608,
+      "SOUTH": 0.8594,
+      "WEST": 0.851
+    },
+    "arr_mult": {
+      "NORTH": 1.1036,
+      "EAST": 0.8593,
+      "SOUTH": 1.0956,
+      "WEST": 0.9816
+    },
+    "severity": 0.93431
+  },
+  {
+    "scenario_id": 52,
+    "split": "test",
+    "seed": 8052,
+    "sat_mult": {
+      "NORTH": 0.9582,
+      "EAST": 0.9431,
+      "SOUTH": 0.9991,
+      "WEST": 1.0179
+    },
+    "arr_mult": {
+      "NORTH": 0.8748,
+      "EAST": 0.925,
+      "SOUTH": 0.9868,
+      "WEST": 0.9834
+    },
+    "severity": 0.97324
+  },
+  {
+    "scenario_id": 53,
+    "split": "test",
+    "seed": 8053,
+    "sat_mult": {
+      "NORTH": 0.8632,
+      "EAST": 0.9295,
+      "SOUTH": 0.8823,
+      "WEST": 1.115
+    },
+    "arr_mult": {
+      "NORTH": 0.9949,
+      "EAST": 0.9442,
+      "SOUTH": 0.8517,
+      "WEST": 1.1339
+    },
+    "severity": 1.02455
+  },
+  {
+    "scenario_id": 54,
+    "split": "test",
+    "seed": 8054,
+    "sat_mult": {
+      "NORTH": 0.9771,
+      "EAST": 0.8705,
+      "SOUTH": 1.1251,
+      "WEST": 1.149
+    },
+    "arr_mult": {
+      "NORTH": 1.0219,
+      "EAST": 0.9448,
+      "SOUTH": 0.8581,
+      "WEST": 0.9951
+    },
+    "severity": 1.02721
+  },
+  {
+    "scenario_id": 55,
+    "split": "test",
+    "seed": 8055,
+    "sat_mult": {
+      "NORTH": 0.9863,
+      "EAST": 0.9223,
+      "SOUTH": 1.091,
+      "WEST": 1.1366
+    },
+    "arr_mult": {
+      "NORTH": 0.9623,
+      "EAST": 0.9086,
+      "SOUTH": 1.0104,
+      "WEST": 1.0829
+    },
+    "severity": 0.97506
+  },
+  {
+    "scenario_id": 56,
+    "split": "test",
+    "seed": 8056,
+    "sat_mult": {
+      "NORTH": 1.1473,
+      "EAST": 0.8784,
+      "SOUTH": 0.9279,
+      "WEST": 1.0172
+    },
+    "arr_mult": {
+      "NORTH": 0.8879,
+      "EAST": 1.0092,
+      "SOUTH": 1.13,
+      "WEST": 0.9466
+    },
+    "severity": 1.09647
+  },
+  {
+    "scenario_id": 57,
+    "split": "test",
+    "seed": 8057,
+    "sat_mult": {
+      "NORTH": 0.9225,
+      "EAST": 1.136,
+      "SOUTH": 1.0986,
+      "WEST": 1.1321
+    },
+    "arr_mult": {
+      "NORTH": 1.0471,
+      "EAST": 1.09,
+      "SOUTH": 1.0976,
+      "WEST": 1.0844
+    },
+    "severity": 0.98086
+  },
+  {
+    "scenario_id": 58,
+    "split": "test",
+    "seed": 8058,
+    "sat_mult": {
+      "NORTH": 0.9007,
+      "EAST": 1.0109,
+      "SOUTH": 0.9905,
+      "WEST": 1.0226
+    },
+    "arr_mult": {
+      "NORTH": 0.987,
+      "EAST": 0.9321,
+      "SOUTH": 0.9187,
+      "WEST": 1.0315
+    },
+    "severity": 0.94864
+  },
+  {
+    "scenario_id": 59,
+    "split": "test",
+    "seed": 8059,
+    "sat_mult": {
+      "NORTH": 1.1355,
+      "EAST": 1.0682,
+      "SOUTH": 0.8672,
+      "WEST": 1.0898
+    },
+    "arr_mult": {
+      "NORTH": 1.134,
+      "EAST": 1.0782,
+      "SOUTH": 0.9288,
+      "WEST": 0.8894
+    },
+    "severity": 0.99514
+  },
+  {
+    "scenario_id": 60,
+    "split": "test",
+    "seed": 8060,
+    "sat_mult": {
+      "NORTH": 1.1213,
+      "EAST": 0.9233,
+      "SOUTH": 1.0392,
+      "WEST": 1.0547
+    },
+    "arr_mult": {
+      "NORTH": 1.0724,
+      "EAST": 0.9407,
+      "SOUTH": 1.1381,
+      "WEST": 0.9406
+    },
+    "severity": 1.00753
+  },
+  {
+    "scenario_id": 61,
+    "split": "test",
+    "seed": 8061,
+    "sat_mult": {
+      "NORTH": 1.0478,
+      "EAST": 0.9685,
+      "SOUTH": 1.0777,
+      "WEST": 1.1055
+    },
+    "arr_mult": {
+      "NORTH": 0.9801,
+      "EAST": 0.9921,
+      "SOUTH": 0.969,
+      "WEST": 1.1331
+    },
+    "severity": 1.00301
+  },
+  {
+    "scenario_id": 62,
+    "split": "test",
+    "seed": 8062,
+    "sat_mult": {
+      "NORTH": 0.8568,
+      "EAST": 0.8994,
+      "SOUTH": 1.0208,
+      "WEST": 0.8964
+    },
+    "arr_mult": {
+      "NORTH": 1.1271,
+      "EAST": 0.8894,
+      "SOUTH": 1.0202,
+      "WEST": 1.119
+    },
+    "severity": 1.04854
+  },
+  {
+    "scenario_id": 63,
+    "split": "test",
+    "seed": 8063,
+    "sat_mult": {
+      "NORTH": 1.1137,
+      "EAST": 0.8878,
+      "SOUTH": 0.9997,
+      "WEST": 0.9117
+    },
+    "arr_mult": {
+      "NORTH": 1.1138,
+      "EAST": 0.9603,
+      "SOUTH": 1.0016,
+      "WEST": 0.8853
+    },
+    "severity": 1.05447
+  },
+  {
+    "scenario_id": 64,
+    "split": "test",
+    "seed": 8064,
+    "sat_mult": {
+      "NORTH": 1.0967,
+      "EAST": 1.0817,
+      "SOUTH": 0.9638,
+      "WEST": 1.1126
+    },
+    "arr_mult": {
+      "NORTH": 0.9489,
+      "EAST": 1.0856,
+      "SOUTH": 1.0469,
+      "WEST": 0.9918
+    },
+    "severity": 0.98681
+  },
+  {
+    "scenario_id": 65,
+    "split": "test",
+    "seed": 8065,
+    "sat_mult": {
+      "NORTH": 1.1189,
+      "EAST": 0.9062,
+      "SOUTH": 0.896,
+      "WEST": 0.925
+    },
+    "arr_mult": {
+      "NORTH": 1.1182,
+      "EAST": 0.8705,
+      "SOUTH": 1.0888,
+      "WEST": 1.0418
+    },
+    "severity": 1.00651
+  },
+  {
+    "scenario_id": 66,
+    "split": "test",
+    "seed": 8066,
+    "sat_mult": {
+      "NORTH": 1.0979,
+      "EAST": 1.0238,
+      "SOUTH": 0.985,
+      "WEST": 1.0164
+    },
+    "arr_mult": {
+      "NORTH": 0.8646,
+      "EAST": 0.8582,
+      "SOUTH": 0.9397,
+      "WEST": 0.9588
+    },
+    "severity": 0.85526
+  },
+  {
+    "scenario_id": 67,
+    "split": "test",
+    "seed": 8067,
+    "sat_mult": {
+      "NORTH": 0.986,
+      "EAST": 0.9764,
+      "SOUTH": 1.104,
+      "WEST": 1.0361
+    },
+    "arr_mult": {
+      "NORTH": 0.9327,
+      "EAST": 0.854,
+      "SOUTH": 0.9181,
+      "WEST": 1.0829
+    },
+    "severity": 0.89452
+  },
+  {
+    "scenario_id": 68,
+    "split": "test",
+    "seed": 8068,
+    "sat_mult": {
+      "NORTH": 1.0847,
+      "EAST": 0.9957,
+      "SOUTH": 1.1271,
+      "WEST": 1.1153
+    },
+    "arr_mult": {
+      "NORTH": 1.0173,
+      "EAST": 1.132,
+      "SOUTH": 1.0208,
+      "WEST": 0.867
+    },
+    "severity": 1.05791
+  },
+  {
+    "scenario_id": 69,
+    "split": "test",
+    "seed": 8069,
+    "sat_mult": {
+      "NORTH": 0.9767,
+      "EAST": 1.04,
+      "SOUTH": 0.9351,
+      "WEST": 0.9717
+    },
+    "arr_mult": {
+      "NORTH": 1.0189,
+      "EAST": 1.0656,
+      "SOUTH": 1.0015,
+      "WEST": 0.8592
+    },
+    "severity": 1.01707
+  },
+  {
+    "scenario_id": 70,
+    "split": "test",
+    "seed": 8070,
+    "sat_mult": {
+      "NORTH": 0.8981,
+      "EAST": 1.0315,
+      "SOUTH": 1.0352,
+      "WEST": 1.1055
+    },
+    "arr_mult": {
+      "NORTH": 1.0471,
+      "EAST": 0.8919,
+      "SOUTH": 1.1488,
+      "WEST": 1.0752
+    },
+    "severity": 0.93009
+  },
+  {
+    "scenario_id": 71,
+    "split": "test",
+    "seed": 8071,
+    "sat_mult": {
+      "NORTH": 1.1212,
+      "EAST": 1.0898,
+      "SOUTH": 0.9736,
+      "WEST": 1.1124
+    },
+    "arr_mult": {
+      "NORTH": 0.995,
+      "EAST": 0.955,
+      "SOUTH": 0.8992,
+      "WEST": 0.9552
+    },
+    "severity": 0.88039
+  },
+  {
+    "scenario_id": 72,
+    "split": "test",
+    "seed": 8072,
+    "sat_mult": {
+      "NORTH": 1.0006,
+      "EAST": 1.0306,
+      "SOUTH": 1.1366,
+      "WEST": 1.1148
+    },
+    "arr_mult": {
+      "NORTH": 1.0562,
+      "EAST": 1.083,
+      "SOUTH": 0.9545,
+      "WEST": 0.9233
+    },
+    "severity": 1.00795
+  },
+  {
+    "scenario_id": 73,
+    "split": "test",
+    "seed": 8073,
+    "sat_mult": {
+      "NORTH": 1.0919,
+      "EAST": 0.8617,
+      "SOUTH": 0.883,
+      "WEST": 1.0187
+    },
+    "arr_mult": {
+      "NORTH": 0.9373,
+      "EAST": 1.1142,
+      "SOUTH": 0.935,
+      "WEST": 1.0646
+    },
+    "severity": 1.20135
+  },
+  {
+    "scenario_id": 74,
+    "split": "test",
+    "seed": 8074,
+    "sat_mult": {
+      "NORTH": 1.1452,
+      "EAST": 0.9656,
+      "SOUTH": 1.0254,
+      "WEST": 0.865
+    },
+    "arr_mult": {
+      "NORTH": 0.8849,
+      "EAST": 1.0255,
+      "SOUTH": 0.9392,
+      "WEST": 0.9244
+    },
+    "severity": 1.01915
+  },
+  {
+    "scenario_id": 75,
+    "split": "test",
+    "seed": 8075,
+    "sat_mult": {
+      "NORTH": 1.1216,
+      "EAST": 0.9,
+      "SOUTH": 1.1336,
+      "WEST": 0.8512
+    },
+    "arr_mult": {
+      "NORTH": 1.0385,
+      "EAST": 1.0638,
+      "SOUTH": 0.9703,
+      "WEST": 1.0395
+    },
+    "severity": 1.12771
+  },
+  {
+    "scenario_id": 76,
+    "split": "test",
+    "seed": 8076,
+    "sat_mult": {
+      "NORTH": 0.8941,
+      "EAST": 1.0886,
+      "SOUTH": 0.9554,
+      "WEST": 1.0894
+    },
+    "arr_mult": {
+      "NORTH": 0.8911,
+      "EAST": 0.9139,
+      "SOUTH": 1.0136,
+      "WEST": 1.0258
+    },
+    "severity": 0.88758
+  },
+  {
+    "scenario_id": 77,
+    "split": "test",
+    "seed": 8077,
+    "sat_mult": {
+      "NORTH": 1.0237,
+      "EAST": 1.089,
+      "SOUTH": 1.0598,
+      "WEST": 0.8751
+    },
+    "arr_mult": {
+      "NORTH": 0.9041,
+      "EAST": 1.0091,
+      "SOUTH": 0.8927,
+      "WEST": 0.9765
+    },
+    "severity": 0.93278
+  },
+  {
+    "scenario_id": 78,
+    "split": "test",
+    "seed": 8078,
+    "sat_mult": {
+      "NORTH": 0.9965,
+      "EAST": 1.0206,
+      "SOUTH": 0.877,
+      "WEST": 0.8629
+    },
+    "arr_mult": {
+      "NORTH": 0.9481,
+      "EAST": 1.0106,
+      "SOUTH": 0.9374,
+      "WEST": 0.8903
+    },
+    "severity": 0.99835
+  },
+  {
+    "scenario_id": 79,
+    "split": "test",
+    "seed": 8079,
+    "sat_mult": {
+      "NORTH": 1.0071,
+      "EAST": 1.1308,
+      "SOUTH": 1.1319,
+      "WEST": 0.8821
+    },
+    "arr_mult": {
+      "NORTH": 1.0651,
+      "EAST": 0.8855,
+      "SOUTH": 0.9587,
+      "WEST": 1.1108
+    },
+    "severity": 0.86454
+  },
+  {
+    "scenario_id": 80,
+    "split": "test",
+    "seed": 8080,
+    "sat_mult": {
+      "NORTH": 0.8788,
+      "EAST": 1.0303,
+      "SOUTH": 0.9928,
+      "WEST": 1.1077
+    },
+    "arr_mult": {
+      "NORTH": 0.8724,
+      "EAST": 1.1153,
+      "SOUTH": 0.9371,
+      "WEST": 1.0358
+    },
+    "severity": 1.04492
+  },
+  {
+    "scenario_id": 81,
+    "split": "test",
+    "seed": 8081,
+    "sat_mult": {
+      "NORTH": 0.9809,
+      "EAST": 0.999,
+      "SOUTH": 1.0521,
+      "WEST": 0.8762
+    },
+    "arr_mult": {
+      "NORTH": 0.9151,
+      "EAST": 0.9925,
+      "SOUTH": 1.0306,
+      "WEST": 1.124
+    },
+    "severity": 1.01498
+  },
+  {
+    "scenario_id": 82,
+    "split": "test",
+    "seed": 8082,
+    "sat_mult": {
+      "NORTH": 1.0619,
+      "EAST": 0.9989,
+      "SOUTH": 0.8706,
+      "WEST": 0.9185
+    },
+    "arr_mult": {
+      "NORTH": 1.1307,
+      "EAST": 0.9948,
+      "SOUTH": 0.9708,
+      "WEST": 0.9838
+    },
+    "severity": 1.02222
+  },
+  {
+    "scenario_id": 83,
+    "split": "test",
+    "seed": 8083,
+    "sat_mult": {
+      "NORTH": 0.991,
+      "EAST": 0.9846,
+      "SOUTH": 1.0446,
+      "WEST": 1.0214
+    },
+    "arr_mult": {
+      "NORTH": 0.953,
+      "EAST": 0.8837,
+      "SOUTH": 0.9931,
+      "WEST": 1.0082
+    },
+    "severity": 0.91821
+  },
+  {
+    "scenario_id": 84,
+    "split": "test",
+    "seed": 8084,
+    "sat_mult": {
+      "NORTH": 1.0338,
+      "EAST": 0.9061,
+      "SOUTH": 0.9629,
+      "WEST": 1.1056
+    },
+    "arr_mult": {
+      "NORTH": 0.9989,
+      "EAST": 0.9801,
+      "SOUTH": 0.9043,
+      "WEST": 0.8916
+    },
+    "severity": 1.02835
+  },
+  {
+    "scenario_id": 85,
+    "split": "test",
+    "seed": 8085,
+    "sat_mult": {
+      "NORTH": 1.0377,
+      "EAST": 0.8535,
+      "SOUTH": 1.0969,
+      "WEST": 1.1077
+    },
+    "arr_mult": {
+      "NORTH": 0.9369,
+      "EAST": 1.0424,
+      "SOUTH": 1.1344,
+      "WEST": 0.9346
+    },
+    "severity": 1.133
+  },
+  {
+    "scenario_id": 86,
+    "split": "test",
+    "seed": 8086,
+    "sat_mult": {
+      "NORTH": 1.0738,
+      "EAST": 0.8667,
+      "SOUTH": 1.1204,
+      "WEST": 0.9839
+    },
+    "arr_mult": {
+      "NORTH": 1.0639,
+      "EAST": 0.9241,
+      "SOUTH": 0.9857,
+      "WEST": 1.042
+    },
+    "severity": 1.03932
+  },
+  {
+    "scenario_id": 87,
+    "split": "test",
+    "seed": 8087,
+    "sat_mult": {
+      "NORTH": 0.9406,
+      "EAST": 0.9257,
+      "SOUTH": 0.9017,
+      "WEST": 1.0576
+    },
+    "arr_mult": {
+      "NORTH": 1.0638,
+      "EAST": 1.0446,
+      "SOUTH": 0.9378,
+      "WEST": 0.9538
+    },
+    "severity": 1.0972
+  },
+  {
+    "scenario_id": 88,
+    "split": "test",
+    "seed": 8088,
+    "sat_mult": {
+      "NORTH": 0.8969,
+      "EAST": 0.8541,
+      "SOUTH": 1.0273,
+      "WEST": 0.8795
+    },
+    "arr_mult": {
+      "NORTH": 1.0462,
+      "EAST": 1.0756,
+      "SOUTH": 0.9609,
+      "WEST": 0.8542
+    },
+    "severity": 1.18884
+  },
+  {
+    "scenario_id": 89,
+    "split": "test",
+    "seed": 8089,
+    "sat_mult": {
+      "NORTH": 0.9126,
+      "EAST": 1.0749,
+      "SOUTH": 0.9824,
+      "WEST": 0.8907
+    },
+    "arr_mult": {
+      "NORTH": 0.9582,
+      "EAST": 0.8978,
+      "SOUTH": 1.0271,
+      "WEST": 0.9204
+    },
+    "severity": 0.89755
+  },
+  {
+    "scenario_id": 90,
+    "split": "test",
+    "seed": 8090,
+    "sat_mult": {
+      "NORTH": 1.1322,
+      "EAST": 1.0592,
+      "SOUTH": 1.1301,
+      "WEST": 1.0876
+    },
+    "arr_mult": {
+      "NORTH": 0.9238,
+      "EAST": 1.0937,
+      "SOUTH": 0.8593,
+      "WEST": 0.9965
+    },
+    "severity": 0.97205
+  },
+  {
+    "scenario_id": 91,
+    "split": "test",
+    "seed": 8091,
+    "sat_mult": {
+      "NORTH": 1.0387,
+      "EAST": 1.1441,
+      "SOUTH": 0.8951,
+      "WEST": 0.8945
+    },
+    "arr_mult": {
+      "NORTH": 1.1349,
+      "EAST": 1.1258,
+      "SOUTH": 0.8559,
+      "WEST": 0.8978
+    },
+    "severity": 0.99405
+  },
+  {
+    "scenario_id": 92,
+    "split": "test",
+    "seed": 8092,
+    "sat_mult": {
+      "NORTH": 1.0822,
+      "EAST": 1.1355,
+      "SOUTH": 1.135,
+      "WEST": 1.1397
+    },
+    "arr_mult": {
+      "NORTH": 0.9427,
+      "EAST": 1.0362,
+      "SOUTH": 0.8555,
+      "WEST": 1.0361
+    },
+    "severity": 0.89218
+  },
+  {
+    "scenario_id": 93,
+    "split": "test",
+    "seed": 8093,
+    "sat_mult": {
+      "NORTH": 0.9806,
+      "EAST": 0.907,
+      "SOUTH": 0.9119,
+      "WEST": 1.123
+    },
+    "arr_mult": {
+      "NORTH": 1.0098,
+      "EAST": 1.1085,
+      "SOUTH": 1.1121,
+      "WEST": 0.88
+    },
+    "severity": 1.15881
+  },
+  {
+    "scenario_id": 94,
+    "split": "test",
+    "seed": 8094,
+    "sat_mult": {
+      "NORTH": 1.0213,
+      "EAST": 1.1257,
+      "SOUTH": 1.1141,
+      "WEST": 0.8708
+    },
+    "arr_mult": {
+      "NORTH": 1.1089,
+      "EAST": 0.9831,
+      "SOUTH": 1.1389,
+      "WEST": 1.097
+    },
+    "severity": 0.94811
+  },
+  {
+    "scenario_id": 95,
+    "split": "test",
+    "seed": 8095,
+    "sat_mult": {
+      "NORTH": 0.9426,
+      "EAST": 1.0506,
+      "SOUTH": 1.1267,
+      "WEST": 1.0777
+    },
+    "arr_mult": {
+      "NORTH": 1.0567,
+      "EAST": 0.9139,
+      "SOUTH": 0.8518,
+      "WEST": 0.8545
+    },
+    "severity": 0.87591
+  },
+  {
+    "scenario_id": 96,
+    "split": "test",
+    "seed": 8096,
+    "sat_mult": {
+      "NORTH": 1.1151,
+      "EAST": 0.9764,
+      "SOUTH": 0.9914,
+      "WEST": 1.1055
+    },
+    "arr_mult": {
+      "NORTH": 0.9624,
+      "EAST": 0.9943,
+      "SOUTH": 0.8831,
+      "WEST": 1.1448
+    },
+    "severity": 0.99177
+  },
+  {
+    "scenario_id": 97,
+    "split": "test",
+    "seed": 8097,
+    "sat_mult": {
+      "NORTH": 0.917,
+      "EAST": 0.9352,
+      "SOUTH": 1.0442,
+      "WEST": 1.0006
+    },
+    "arr_mult": {
+      "NORTH": 1.0673,
+      "EAST": 1.1453,
+      "SOUTH": 0.8898,
+      "WEST": 0.8792
+    },
+    "severity": 1.14673
+  },
+  {
+    "scenario_id": 98,
+    "split": "test",
+    "seed": 8098,
+    "sat_mult": {
+      "NORTH": 1.0611,
+      "EAST": 1.0908,
+      "SOUTH": 0.9105,
+      "WEST": 0.9665
+    },
+    "arr_mult": {
+      "NORTH": 0.8613,
+      "EAST": 1.0101,
+      "SOUTH": 1.005,
+      "WEST": 1.0483
+    },
+    "severity": 0.94823
+  },
+  {
+    "scenario_id": 99,
+    "split": "test",
+    "seed": 8099,
+    "sat_mult": {
+      "NORTH": 1.0222,
+      "EAST": 0.9788,
+      "SOUTH": 1.0456,
+      "WEST": 1.0634
+    },
+    "arr_mult": {
+      "NORTH": 0.8532,
+      "EAST": 0.9688,
+      "SOUTH": 0.8931,
+      "WEST": 0.8643
+    },
+    "severity": 0.94301
+  }
+]
