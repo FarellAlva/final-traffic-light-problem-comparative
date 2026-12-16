@@ -33,7 +33,7 @@ plt.rcParams.update({
 def build_fig10_e1_heatmap():
     e1 = json.loads((RES_V10 / "e1_summary.json").read_text(encoding="utf-8"))
     methods_order = ["PSO", "ABC", "Hybrid_v9", "Hybrid_Tuned", "DE", "CMA_ES", "RandomSearch"]
-    method_labels = ["PSO", "ABC", "Hybrid (v9)", "Hybrid-Tuned", "DE", "CMA-ES", "RandomSearch"]
+    method_labels = ["PSO", "ABC", "Hybrid (Default)", "Hybrid-Tuned", "DE", "CMA-ES", "RandomSearch"]
     domains_order = ["Random_4D", "W_seeded", "W_box_pm5", "W_box_pm10", "W_box_pm15"]
     dom_labels = ["Rand-4D", "W-Seed", "±5 s", "±10 s", "±15 s"]
 
@@ -98,11 +98,11 @@ def build_fig11_pareto_and_1800s():
         ax1.plot([p[0] for p in pts], [p[1] for p in pts], f"{mk}-", color=col, lw=1.45, ms=4.0, alpha=0.88,
                  label=f"{lbl} (HV={d['hv_mean']:.1f}±{d['hv_sd']:.1f})")
 
-    # Overlay v9 PSO-RR 5-alpha sweep stars
+    # Overlay PSO-RR 5-alpha sweep stars
     p3 = v9["part3_alpha_pareto_ci_and_tests"]["points"]
-    v9_pso_w = [p3[ak]["PSO_ReRank"]["oos_mean_W"] for ak in ["0.00", "0.25", "0.50", "1.00", "2.00"]]
-    v9_pso_wm = [p3[ak]["PSO_ReRank"]["oos_mean_W_max"] for ak in ["0.00", "0.25", "0.50", "1.00", "2.00"]]
-    ax1.scatter(v9_pso_w, v9_pso_wm, marker="*", s=95, color="#111111", zorder=6, label="v9 PSO-RR 5-α (15k sims)")
+    pso_w = [p3[ak]["PSO_ReRank"]["oos_mean_W"] for ak in ["0.00", "0.25", "0.50", "1.00", "2.00"]]
+    pso_wm = [p3[ak]["PSO_ReRank"]["oos_mean_W_max"] for ak in ["0.00", "0.25", "0.50", "1.00", "2.00"]]
+    ax1.scatter(pso_w, pso_wm, marker="*", s=95, color="#111111", zorder=6, label="PSO-RR 5-α (15k sims)")
 
     ax1.set_xlabel("Out-of-Sample Mean Network Wait $W_{\\mathrm{avg}}$ (s/veh)", fontsize=9.0)
     ax1.set_ylabel("Out-of-Sample Worst-Arm Wait $W_{\\max}$ (s/veh)", fontsize=9.0)
@@ -119,7 +119,7 @@ def build_fig11_pareto_and_1800s():
         "CMA-ES\n(600×2)",
         "NM-Warm\n(600×2)",
         "PSO\n(600×2)",
-        "Hybrid v9\n(600×2)",
+        "Hybrid-Def\n(600×2)",
         "Hyb-Tuned\n(600×2)",
         "Web-1D\n(α=1 xfer)",
         "Hyb α=1\n(275→1800)",
@@ -175,13 +175,73 @@ def build_fig11_pareto_and_1800s():
     print("[FIG] Built fig11_v10_pareto_and_1800s.png")
 
 
-def copy_figS4():
-    shutil.copy2(RES_V10 / "fig_step1b_1800s_wavg_distribution.png", FIG_DIR / "figS4_v10_1800s_outlier_diagnosis.png")
-    print("[FIG] Copied figS4_v10_1800s_outlier_diagnosis.png")
+def build_figS4_outlier_diagnosis():
+    import csv
+    csv_path = RES_V10 / "step1f_1800s_n30_runs.csv"
+    rows = []
+    with open(csv_path, encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            if r["budget_label"] == "600x2" and r["complexity"] == "hard" and r["objective_mode"] == "mean_wait_only":
+                rows.append({"method": r["method"], "seed": int(r["seed"]), "oos_mean_J": float(r["oos_mean_J"])})
+    rows.sort(key=lambda x: x["seed"])
+    v9_json = json.loads((RES_V9 / "v9_verification_experiments.json").read_text(encoding="utf-8"))
+    web1d_val = float(v9_json["part2_hard_1800s_600eval_sensitivity"]["mean_wait_only"]["Webster_1D_1220sims"]["oos_mean_J"])
+
+    pso_20 = np.array([r["oos_mean_J"] for r in rows if r["method"] == "PSO" and r["seed"] <= 20])
+    hyb_20 = np.array([r["oos_mean_J"] for r in rows if r["method"] == "Hybrid_PSO_ABC" and r["seed"] <= 20])
+    pso_30 = np.array([r["oos_mean_J"] for r in rows if r["method"] == "PSO"])
+    hyb_30 = np.array([r["oos_mean_J"] for r in rows if r["method"] == "Hybrid_PSO_ABC"])
+    nm_30 = np.array([r["oos_mean_J"] for r in rows if r["method"] == "NelderMead_WebWarm"])
+
+    def hl_median(d):
+        arr = np.asarray(d, dtype=float)
+        n = len(arr)
+        walsh = [(arr[i] + arr[j]) * 0.5 for i in range(n) for j in range(i, n)]
+        return float(np.median(walsh))
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.2), dpi=300)
+    data = [pso_20, hyb_20, pso_30, hyb_30, nm_30]
+    labels = ["PSO\n(N=20)", "Hybrid-Def\n(N=20)", "PSO\n(N=30)", "Hybrid-Def\n(N=30)", "NM-Warm\n(N=30)"]
+    bp = ax1.boxplot(data, tick_labels=labels, showfliers=False, patch_artist=True, widths=0.50)
+    cols = ["#2563EB", "#D97706", "#3B82F6", "#F59E0B", "#059669"]
+    for patch, c in zip(bp["boxes"], cols):
+        patch.set_facecolor(c)
+        patch.set_alpha(0.32)
+    rng = np.random.default_rng(42)
+    for idx, (arr, c) in enumerate(zip(data, cols), 1):
+        xj = idx + rng.uniform(-0.14, 0.14, size=len(arr))
+        ax1.scatter(xj, arr, s=22, color=c, alpha=0.85, edgecolors="#0F172A", linewidths=0.4, zorder=4)
+        ax1.scatter([idx], [arr.mean()], marker="D", s=45, color="#DC2626", zorder=5,
+                    label="Mean" if idx == 1 else None)
+    ax1.axhline(web1d_val, color="#0F172A", ls="--", lw=1.4, label=f"Webster-1D (1,220 sims): {web1d_val:.2f} s")
+    ax1.set_ylabel("50-Seed OOS $W_{\\mathrm{avg}}$ at $T = 1{,}800$ s (s/veh)", fontsize=9.0)
+    ax1.set_title("(a) Per-Run Distribution: Hard 1,800 s $W_{\\mathrm{avg}}$ (600×2)", fontsize=9.6, fontweight="bold")
+    ax1.legend(loc="upper right", fontsize=7.5)
+    ax1.grid(axis="y", ls=":", alpha=0.55)
+
+    diffs = hyb_30 - pso_30
+    seeds = np.arange(1, 31)
+    bar_cols = ["#059669" if d < 0 else "#DC2626" for d in diffs]
+    ax2.bar(seeds, diffs, color=bar_cols, edgecolor="#0F172A", linewidth=0.4, alpha=0.82)
+    ax2.axhline(0.0, color="#0F172A", lw=1.0)
+    ax2.axvline(20.5, color="#475569", ls="--", lw=1.0, label="N=20 sample boundary")
+    hl20 = hl_median(hyb_20 - pso_20)
+    hl30 = hl_median(diffs)
+    ax2.axhline(hl30, color="#2563EB", ls="-.", lw=1.2, label=f"HL shift N=30: {hl30:+.3f} s (N=20: {hl20:+.3f} s)")
+    ax2.set_xlabel("Paired Run Seed (1..30)", fontsize=9.0)
+    ax2.set_ylabel("Paired Difference: Hybrid − PSO (s)", fontsize=9.0)
+    ax2.set_title("(b) Paired Seed Differences (Negative = Hybrid Better)", fontsize=9.6, fontweight="bold")
+    ax2.legend(loc="lower right", fontsize=7.5)
+    ax2.grid(axis="y", ls=":", alpha=0.55)
+
+    plt.tight_layout()
+    fig.savefig(FIG_DIR / "figS4_v10_1800s_outlier_diagnosis.png", dpi=300, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    print("[FIG] Built clean figS4_v10_1800s_outlier_diagnosis.png (zero version labels)")
 
 
 if __name__ == "__main__":
     build_fig10_e1_heatmap()
     build_fig11_pareto_and_1800s()
-    copy_figS4()
-    print("[SUCCESS] All v10 JUTI figures ready!")
+    build_figS4_outlier_diagnosis()
+    print("[SUCCESS] All clean publication figures ready!")
