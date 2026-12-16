@@ -1,0 +1,43 @@
+\begin{table*}[t]
+\centering
+\caption{Out-of-sample mean $\pm$ SD\_run (s) across 100 unseen 275 s test seeds (N=30 runs, 3,000 sims/run) comparing Random-4D, Webster-seeded, and Webster-restricted ($\pm$5, $\pm$10, $\pm$15 s) domains against Webster-1D.}
+\label{tab:table_E1_webster_informed_factorial}
+\scriptsize
+\begin{tabular}{lccccccccccc}
+\toprule
+\textbf{Obj} & \textbf{Regime} & \textbf{Webster-1D} & \textbf{Domain} & \textbf{PSO} & \textbf{ABC} & \textbf{Hybrid-v9} & \textbf{Hybrid-Tuned} & \textbf{DE} & \textbf{CMA-ES} & \textbf{RandomSearch} & \textbf{Best vs Web-1D (HL \%, TOST)} \\
+\midrule
+J\_eq & Easy & 33.84 & Random\_4D & 36.68$\pm$4.54 & 38.59$\pm$3.72 & 36.78$\pm$4.42 & 36.21$\pm$4.09 & 35.56$\pm$2.01 & 36.79$\pm$3.84 & 44.14$\pm$3.24 & DE: +4.24\% (MINOR\_LEAD\_Webster\_1D) \\
+J\_eq & Easy & 33.84 & W\_seeded & 34.48$\pm$0.71 & 34.58$\pm$1.13 & 34.67$\pm$0.85 & 34.58$\pm$0.96 & 34.54$\pm$0.69 & 34.76$\pm$1.09 & 34.54$\pm$1.06 & PSO: +1.93\% (MINOR\_LEAD\_Webster\_1D+EQUIV) \\
+J\_eq & Easy & 33.84 & W\_box\_pm5 & 35.01$\pm$1.05 & 35.06$\pm$1.18 & 34.88$\pm$1.07 & 34.86$\pm$1.04 & 34.89$\pm$1.02 & 35.25$\pm$1.03 & 35.69$\pm$0.93 & Hybrid\_Tuned: +2.66\% (MINOR\_LEAD\_Webster\_1D+EQUIV) \\
+J\_eq & Easy & 33.84 & W\_box\_pm10 & 34.87$\pm$1.15 & 35.30$\pm$1.17 & 34.99$\pm$1.16 & 35.01$\pm$1.23 & 35.12$\pm$1.27 & 35.39$\pm$1.43 & 36.77$\pm$1.06 & PSO: +2.67\% (MINOR\_LEAD\_Webster\_1D+EQUIV) \\
+J\_eq & Easy & 33.84 & W\_box\_pm15 & 34.82$\pm$1.03 & 35.62$\pm$1.52 & 34.82$\pm$1.37 & 34.80$\pm$1.25 & 35.25$\pm$1.31 & 36.11$\pm$2.38 & 37.25$\pm$1.28 & Hybrid\_Tuned: +2.31\% (MINOR\_LEAD\_Webster\_1D+EQUIV) \\
+J\_eq & Medium & 37.48 & Random\_4D & 40.88$\pm$3.69 & 41.15$\pm$2.68 & 40.62$\pm$3.66 & 39.98$\pm$3.00 & 40.28$\pm$3.27 & 41.61$\pm$3.59 & 47.16$\pm$3.20 & Hybrid\_Tuned: +4.58\% (MINOR\_LEAD\_Webster\_1D) \\
+J\_eq & Medium & 37.48 & W\_seeded & 38.54$\pm$0.87 & 38.41$\pm$0.75 & 38.35$\pm$0.77 & 38.42$\pm$0.90 & 38.45$\pm$0.82 & 38.29$\pm$0.73 & 38.52$\pm$1.41 & CMA\_ES: +2.03\% (MINOR\_LEAD\_Webster\_1D+EQUIV) \\
+J\_eq & Medium & 37.48 & W\_box\_pm5 & 38.49$\pm$1.02 & 38.78$\pm$1.07 & 38.51$\pm$1.01 & 38.57$\pm$1.11 & 38.23$\pm$0.57 & 38.33$\pm$0.75 & 39.26$\pm$0.87 & DE: +1.98\% (MINOR\_LEAD\_Webster\_1D+EQUIV) \\
+J\_eq & Medium & 37.48 & W\_box\_pm10 & 38.82$\pm$1.63 & 38.86$\pm$0.95 & 38.67$\pm$1.22 & 38.61$\pm$1.08 & 38.48$\pm$0.87 & 38.62$\pm$1.62 & 40.21$\pm$0.90 & DE: +2.46\% (MINOR\_LEAD\_Webster\_1D+EQUIV) \\
+J\_eq & Medium & 37.48 & W\_box\_pm15 & 38.90$\pm$2.05 & 39.17$\pm$1.44 & 38.55$\pm$0.93 & 38.47$\pm$0.79 & 38.78$\pm$1.58 & 39.29$\pm$2.09 & 41.73$\pm$1.98 & Hybrid\_Tuned: +2.44\% (MINOR\_LEAD\_Webster\_1D+EQUIV) \\
+J\_eq & Hard & 54.33 & Random\_4D & 53.81$\pm$1.00 & 54.02$\pm$1.29 & 53.86$\pm$0.89 & 53.84$\pm$1.14 & 54.13$\pm$1.15 & 53.86$\pm$0.79 & 64.43$\pm$6.71 & PSO: -1.29\% (EQUIVALENT) \\
+J\_eq & Hard & 54.33 & W\_seeded & 53.71$\pm$0.87 & 53.66$\pm$0.96 & 53.75$\pm$0.88 & 53.65$\pm$0.69 & 53.70$\pm$0.83 & 53.66$\pm$0.85 & 54.00$\pm$1.03 & Hybrid\_Tuned: -1.34\% (MINOR\_LEAD\_Hybrid\_Tuned+EQUIV) \\
+J\_eq & Hard & 54.33 & W\_box\_pm5 & 53.53$\pm$0.61 & 53.70$\pm$0.82 & 53.66$\pm$0.67 & 53.57$\pm$0.61 & 53.51$\pm$0.56 & 53.68$\pm$0.92 & 53.95$\pm$0.90 & DE: -1.62\% (MINOR\_LEAD\_DE+EQUIV) \\
+J\_eq & Hard & 54.33 & W\_box\_pm10 & 53.88$\pm$1.00 & 53.92$\pm$1.04 & 53.85$\pm$1.06 & 53.79$\pm$0.84 & 53.72$\pm$0.67 & 53.86$\pm$0.96 & 55.13$\pm$1.39 & DE: -1.21\% (MINOR\_LEAD\_DE+EQUIV) \\
+J\_eq & Hard & 54.33 & W\_box\_pm15 & 53.82$\pm$0.93 & 54.05$\pm$0.96 & 53.90$\pm$1.14 & 53.93$\pm$1.14 & 53.87$\pm$1.15 & 53.92$\pm$1.03 & 55.42$\pm$1.77 & PSO: -1.17\% (EQUIVALENT) \\
+W\_avg & Easy & 17.65 & Random\_4D & 18.37$\pm$0.59 & 18.53$\pm$0.61 & 18.38$\pm$0.62 & 18.40$\pm$0.73 & 18.28$\pm$0.58 & 18.31$\pm$0.54 & 21.13$\pm$1.43 & DE: +3.38\% (MINOR\_LEAD\_Webster\_1D+EQUIV) \\
+W\_avg & Easy & 17.65 & W\_seeded & 17.84$\pm$0.29 & 17.88$\pm$0.34 & 17.85$\pm$0.31 & 17.84$\pm$0.33 & 17.87$\pm$0.34 & 17.84$\pm$0.26 & 17.86$\pm$0.33 & PSO: +0.90\% (EQUIVALENT) \\
+W\_avg & Easy & 17.65 & W\_box\_pm5 & 17.86$\pm$0.31 & 17.86$\pm$0.28 & 17.85$\pm$0.28 & 17.83$\pm$0.30 & 17.83$\pm$0.28 & 17.91$\pm$0.27 & 18.18$\pm$0.36 & DE: +0.90\% (EQUIVALENT) \\
+W\_avg & Easy & 17.65 & W\_box\_pm10 & 17.83$\pm$0.34 & 17.92$\pm$0.37 & 17.84$\pm$0.33 & 17.85$\pm$0.40 & 17.87$\pm$0.33 & 17.90$\pm$0.32 & 18.59$\pm$0.50 & PSO: +0.72\% (EQUIVALENT) \\
+W\_avg & Easy & 17.65 & W\_box\_pm15 & 18.18$\pm$0.79 & 18.12$\pm$0.64 & 18.13$\pm$0.77 & 18.13$\pm$0.77 & 18.13$\pm$0.73 & 18.11$\pm$0.68 & 18.84$\pm$0.56 & CMA\_ES: +1.76\% (MINOR\_LEAD\_Webster\_1D+EQUIV) \\
+W\_avg & Medium & 18.48 & Random\_4D & 18.83$\pm$0.40 & 18.92$\pm$0.44 & 18.86$\pm$0.39 & 18.94$\pm$0.49 & 18.96$\pm$0.45 & 18.69$\pm$0.24 & 21.93$\pm$1.30 & CMA\_ES: +0.87\% (MINOR\_LEAD\_Webster\_1D+EQUIV) \\
+W\_avg & Medium & 18.48 & W\_seeded & 18.69$\pm$0.25 & 18.69$\pm$0.18 & 18.75$\pm$0.28 & 18.71$\pm$0.26 & 18.68$\pm$0.20 & 18.68$\pm$0.22 & 18.68$\pm$0.20 & CMA\_ES: +0.91\% (MINOR\_LEAD\_Webster\_1D+EQUIV) \\
+W\_avg & Medium & 18.48 & W\_box\_pm5 & 18.73$\pm$0.26 & 18.79$\pm$0.24 & 18.69$\pm$0.21 & 18.70$\pm$0.19 & 18.70$\pm$0.23 & 18.67$\pm$0.17 & 18.76$\pm$0.15 & CMA\_ES: +0.93\% (MINOR\_LEAD\_Webster\_1D+EQUIV) \\
+W\_avg & Medium & 18.48 & W\_box\_pm10 & 18.70$\pm$0.23 & 18.89$\pm$0.41 & 18.66$\pm$0.17 & 18.70$\pm$0.24 & 18.72$\pm$0.21 & 18.71$\pm$0.20 & 19.10$\pm$0.27 & Hybrid\_v9: +0.83\% (MINOR\_LEAD\_Webster\_1D+EQUIV) \\
+W\_avg & Medium & 18.48 & W\_box\_pm15 & 18.73$\pm$0.29 & 18.98$\pm$0.41 & 18.69$\pm$0.22 & 18.78$\pm$0.41 & 18.77$\pm$0.32 & 18.78$\pm$0.37 & 19.44$\pm$0.50 & Hybrid\_v9: +0.99\% (MINOR\_LEAD\_Webster\_1D+EQUIV) \\
+W\_avg & Hard & 24.02 & Random\_4D & 24.79$\pm$1.62 & 24.59$\pm$0.47 & 24.81$\pm$1.64 & 24.50$\pm$0.46 & 25.01$\pm$1.29 & 24.48$\pm$0.44 & 32.31$\pm$2.95 & CMA\_ES: +1.49\% (MINOR\_LEAD\_Webster\_1D+EQUIV) \\
+W\_avg & Hard & 24.02 & W\_seeded & 24.47$\pm$0.41 & 24.45$\pm$0.40 & 24.44$\pm$0.38 & 24.47$\pm$0.41 & 24.50$\pm$0.45 & 24.46$\pm$0.35 & 24.27$\pm$0.32 & RandomSearch: +0.76\% (MINOR\_LEAD\_Webster\_1D+EQUIV) \\
+W\_avg & Hard & 24.02 & W\_box\_pm5 & 24.47$\pm$0.51 & 24.41$\pm$0.34 & 24.50$\pm$0.51 & 24.50$\pm$0.50 & 24.45$\pm$0.38 & 24.44$\pm$0.37 & 24.92$\pm$0.56 & ABC: +1.32\% (MINOR\_LEAD\_Webster\_1D+EQUIV) \\
+W\_avg & Hard & 24.02 & W\_box\_pm10 & 24.47$\pm$0.39 & 24.49$\pm$0.45 & 24.46$\pm$0.43 & 24.49$\pm$0.49 & 24.47$\pm$0.45 & 24.46$\pm$0.38 & 25.45$\pm$0.67 & CMA\_ES: +1.53\% (MINOR\_LEAD\_Webster\_1D+EQUIV) \\
+W\_avg & Hard & 24.02 & W\_box\_pm15 & 24.49$\pm$0.45 & 24.48$\pm$0.47 & 24.49$\pm$0.41 & 24.51$\pm$0.44 & 24.53$\pm$0.43 & 24.48$\pm$0.45 & 26.16$\pm$1.18 & ABC: +1.40\% (MINOR\_LEAD\_Webster\_1D+EQUIV) \\
+\bottomrule
+\end{tabular}
+\\[2pt]\raggedright\footnotesize\textit{Note:} Webster-1D deterministic search cost: 6,050 sims (Easy/Med) and 3,050 sims (Hard). Every search method used strictly 3,000 sims/run (0.825M eval-s).
+\end{table*}

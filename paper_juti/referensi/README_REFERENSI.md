@@ -1,10 +1,10 @@
-# Arsip Referensi Terverifikasi — Naskah JUTI (39 Referensi, v9)
+# Arsip Referensi Terverifikasi — Naskah JUTI (44 Referensi, v10)
 
-Folder ini menyinkronkan PDF referensi lokal dan metadata Mendeley (`references_mendeley_39.bib` & `references_mendeley_39.ris`) secara tepat dengan urutan sitasi **[1]–[39]** pada naskah final JUTI.
+Folder ini menyinkronkan PDF referensi lokal dan metadata Mendeley (`references_mendeley_44.bib` & `references_mendeley_44.ris`) secara tepat dengan urutan sitasi **[1]–[44]** pada naskah final JUTI v10 (dengan arsip beku v9 `references_mendeley_39.*` tetap dipertahankan utuh).
 
-- **Total referensi di naskah:** 39 (37 terverifikasi CrossRef/DataCite DOI + 2 manual/laporan primer: MKJI 1997 & Webster 1958)
-- **PDF tersedia di folder ini:** 32 / 39
-- **Belum ber-PDF lokal (akses tertutup / manual cetak / rilis software Zenodo):** 7
+- **Total referensi di naskah v10:** 44 (42 terverifikasi CrossRef/DataCite DOI + 2 manual/laporan primer: MKJI 1997 & Webster 1958)
+- **PDF tersedia di folder ini:** 33 / 44
+- **Belum ber-PDF lokal (akses tertutup / manual cetak / rilis software Zenodo):** 11
 
 | No | Tahun | Penulis Utama | DOI / Sumber | Status PDF Lokal |
 |---:|:---:|:---|:---|:---|
@@ -47,3 +47,8 @@ Folder ini menyinkronkan PDF referensi lokal dan metadata Mendeley (`references_
 | [37] | 1945 | Wilcoxon | `10.2307/3001968` | OK — `37_Wilcoxon_1945_Individual_Comparisons_by_Ranking_Methods.pdf` |
 | [38] | 2011 | Derrac | `10.1016/j.swevo.2011.02.002` | OK — `38_Derrac_2011_A_practical_tutorial_on_the_use_of.pdf` |
 | [39] | 2017 | Lakens | `10.1177/1948550617697177` | OK — `39_Lakens_2017_Equivalence_Tests_TOST.pdf` |
+| [40] | 1965 | Nelder & Mead | `10.1093/comjnl/7.4.308` | Closed-access (Oxford Academic — unduh via akses kampus jika perlu) |
+| [41] | 2001 | Hansen & Ostermeier | `10.1162/106365601750190398` | Closed-access (MIT Press *Evolutionary Computation* — unduh via akses kampus jika perlu) |
+| [42] | 2002 | Deb et al. (NSGA-II) | `10.1109/4235.996017` | OK — `42_deb2002nsga2.pdf` |
+| [43] | 2004 | Coello Coello et al. (MOPSO) | `10.1109/tevc.2004.826067` | Closed-access (IEEE Xplore — unduh via akses kampus jika perlu) |
+| [44] | 2000 | Rockafellar & Uryasev (CVaR) | `10.21314/jor.2000.038` | Closed-access (Journal of Risk — unduh via akses kampus jika perlu) |

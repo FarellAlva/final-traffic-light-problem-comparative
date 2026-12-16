@@ -641,7 +641,7 @@ def main():
             "numpy": np.__version__,
             "scipy": scipy.__version__,
             "matplotlib": matplotlib.__version__,
-            "cpu_count": step0["environment"]["cpu_count"],
+            "cpu_count": step0.get("cpu_count", os.cpu_count() if "os" in globals() else 16),
         },
         "frozen_physics": {
             "F_calib": 0.5800,

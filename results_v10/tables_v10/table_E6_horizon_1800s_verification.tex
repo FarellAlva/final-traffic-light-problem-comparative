@@ -1,0 +1,61 @@
+\begin{table*}[t]
+\centering
+\caption{Cross-horizon transfer of top-3 plans from E1–E4 onto 30-min steady state (50 unseen seeds) plus direct 1,800 s Hard re-optimization (600$\times$2 = 1,200 long sims/run, N=30).}
+\label{tab:table_E6_horizon_1800s_verification}
+\scriptsize
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Experiment Block} & \textbf{Scenario} & \textbf{Method / Plan} & \textbf{Short Horizon (275/825 s)} & \textbf{Steady State (1,800 s)} & \textbf{vs Analytical Ref (1,800 s)} & \textbf{Rank Reversal?} \\
+\midrule
+E1 Transfer & easy\_\_equity\_delay & Webster\_1D & 33.84 & 33.28 & Ref & NO \\
+E1 Transfer & easy\_\_equity\_delay & PSO@W\_seeded & 34.48 & 34.22$\pm$1.19 & +2.31\% (MINOR\_LEAD\_Webster\_1D\_1800s+EQUIV) & NO \\
+E1 Transfer & easy\_\_equity\_delay & RandomSearch@W\_seeded & 34.54 & 34.27$\pm$1.24 & +2.63\% (MINOR\_LEAD\_Webster\_1D\_1800s+EQUIV) & NO \\
+E1 Transfer & medium\_\_equity\_delay & Webster\_1D & 37.48 & 38.05 & Ref & NO \\
+E1 Transfer & medium\_\_equity\_delay & DE@W\_box\_pm5 & 38.23 & 39.12$\pm$0.91 & +2.47\% (MINOR\_LEAD\_Webster\_1D\_1800s+EQUIV) & NO \\
+E1 Transfer & medium\_\_equity\_delay & CMA\_ES@W\_seeded & 38.29 & 39.69$\pm$1.81 & +3.18\% (MINOR\_LEAD\_Webster\_1D\_1800s) & NO \\
+E1 Transfer & hard\_\_equity\_delay & Webster\_1D & 54.33 & 73.84 & Ref & YES \\
+E1 Transfer & hard\_\_equity\_delay & DE@W\_box\_pm5 & 53.51 & 75.92$\pm$13.59 & +0.57\% (INCONCLUSIVE) & YES \\
+E1 Transfer & hard\_\_equity\_delay & PSO@W\_box\_pm5 & 53.53 & 78.25$\pm$17.85 & +2.59\% (INCONCLUSIVE) & YES \\
+E1 Transfer & hard\_\_mean\_wait\_only & Webster\_1D & 24.02 & 31.00 & Ref & NO \\
+E1 Transfer & hard\_\_mean\_wait\_only & RandomSearch@W\_seeded & 24.27 & 32.69$\pm$2.77 & +3.08\% (MINOR\_LEAD\_Webster\_1D\_1800s) & NO \\
+E1 Transfer & hard\_\_mean\_wait\_only & ABC@W\_box\_pm5 & 24.41 & 33.53$\pm$3.15 & +6.17\% (WIN\_Webster\_1D\_1800s) & NO \\
+E2 Equity Transfer & Hard $\alpha$=1.00 & Webster\_1D & 81.98 & 107.72 & Baseline & YES \\
+E2 Equity Transfer & Hard $\alpha$=1.00 & Webster\_C\_beta & 77.90 & 167.47 & Ref & YES \\
+E2 Equity Transfer & Hard $\alpha$=1.00 & Hybrid\_v9 & 79.53 & 156.44$\pm$45.41 & -7.23\% (INCONCLUSIVE) & YES \\
+E2 Equity Transfer & Hard $\alpha$=2.00 & Webster\_1D & 137.46 & 208.80 & Baseline & YES \\
+E2 Equity Transfer & Hard $\alpha$=2.00 & Webster\_C\_beta & 126.43 & 267.55 & Ref & YES \\
+E2 Equity Transfer & Hard $\alpha$=2.00 & ABC & 128.74 & 299.16$\pm$67.68 & +11.69\% (INCONCLUSIVE) & YES \\
+E3a Transfer & medium\_to\_easy & Webster\_1D & 35.15 & 33.84 & Ref & NO \\
+E3a Transfer & medium\_to\_easy & NelderMead\_WebWarm & 36.52 & 35.60$\pm$0.92 & +5.26\% (WIN\_Webster\_1D\_1800s) & NO \\
+E3a Transfer & medium\_to\_easy & Hybrid\_Tuned & 38.12 & 37.73$\pm$4.61 & +6.98\% (WIN\_Webster\_1D\_1800s) & NO \\
+E3a Transfer & easy\_to\_medium & Webster\_1D & 41.34 & 79.35 & Ref & YES \\
+E3a Transfer & easy\_to\_medium & NelderMead\_WebWarm & 40.41 & 64.62$\pm$26.49 & -21.59\% (INCONCLUSIVE) & YES \\
+E3a Transfer & easy\_to\_medium & DE & 41.79 & 74.45$\pm$32.27 & -9.14\% (INCONCLUSIVE) & YES \\
+E3b Perturb Transfer & $\pm$15\% mean & Robust\_Webster\_1D\_Mean & 53.15 & 105.71 & Ref & NO \\
+E3b Perturb Transfer & $\pm$15\% mean & Robust\_WebsterBeta\_Mean & 53.15 & 105.71 & Ref & NO \\
+E3b Perturb Transfer & $\pm$15\% mean & Rob\_ABC & 53.31 & 109.04$\pm$17.65 & +0.72\% (INCONCLUSIVE) & NO \\
+E3b Perturb Transfer & $\pm$15\% cvar85 & Robust\_Webster\_1D\_CVaR85 & 62.81 & 186.04 & Ref & NO \\
+E3b Perturb Transfer & $\pm$15\% cvar85 & Robust\_WebsterBeta\_CVaR85 & 62.81 & 186.04 & Ref & NO \\
+E3b Perturb Transfer & $\pm$15\% cvar85 & Rob\_CMA\_ES & 65.46 & 208.88$\pm$20.93 & +12.31\% (WIN\_Robust\_WebsterBeta\_CVaR85) & NO \\
+E4a 12-D Transfer & K=3$\times$600s & PerPeriod\_Web1D & 43.53 & 44.40 & Baseline & YES \\
+E4a 12-D Transfer & K=3$\times$600s & Carryover\_Web3D & 42.39 & 50.34 & Ref & YES \\
+E4a 12-D Transfer & K=3$\times$600s & NelderMead\_WebWarm\_600eval & 41.96 & 47.28$\pm$1.75 & -6.41\% (WIN\_NelderMead\_WebWarm\_600eval) & YES \\
+E4b Constr Transfer & High G\_min+FOV & Constrained\_Web1D & 62.22 & 92.90 (Feas=False) & Ref & Check Feas \\
+E4b Constr Transfer & High G\_min+FOV & Constrained\_Grid & 67.01 & 137.57 (Feas=False) & Grid & Check Feas \\
+E4b Constr Transfer & High G\_min+FOV & PSO & 66.57 & 140.92$\pm$12.94 (Feas=0\%) & +46.77\% (WIN\_Constr\_Web1D\_1800s) & Check Feas \\
+E6 Direct 1,800 s & Hard J\_eq (600$\times$2) & Webster\_1D (1,220 sims) & — & 59.63 & Ref & N/A \\
+E6 Direct 1,800 s & Hard J\_eq (600$\times$2) & NelderMead\_WebWarm & — & 61.18$\pm$5.67 & — & N/A \\
+E6 Direct 1,800 s & Hard J\_eq (600$\times$2) & PSO & — & 61.34$\pm$5.47 & — & N/A \\
+E6 Direct 1,800 s & Hard J\_eq (600$\times$2) & Hybrid\_PSO\_ABC & — & 61.35$\pm$4.10 & — & N/A \\
+E6 Direct 1,800 s & Hard J\_eq (600$\times$2) & Hybrid\_Tuned & — & 62.48$\pm$9.74 & +1.94\% (MINOR\_LEAD\_Webster\_1D\_1220+EQUIV) & N/A \\
+E6 Direct 1,800 s & Hard J\_eq (600$\times$2) & CMA\_ES & — & 60.84$\pm$5.37 & +0.11\% (EQUIVALENT) & N/A \\
+E6 Direct 1,800 s & Hard W\_avg (600$\times$2) & Webster\_1D (1,220 sims) & — & 28.12 & Ref & N/A \\
+E6 Direct 1,800 s & Hard W\_avg (600$\times$2) & NelderMead\_WebWarm & — & 29.05$\pm$2.57 & — & N/A \\
+E6 Direct 1,800 s & Hard W\_avg (600$\times$2) & PSO & — & 31.12$\pm$11.23 & — & N/A \\
+E6 Direct 1,800 s & Hard W\_avg (600$\times$2) & Hybrid\_PSO\_ABC & — & 29.25$\pm$2.53 & — & N/A \\
+E6 Direct 1,800 s & Hard W\_avg (600$\times$2) & Hybrid\_Tuned & — & 29.25$\pm$2.18 & +2.06\% (MINOR\_LEAD\_Webster\_1D\_1220+EQUIV) & N/A \\
+E6 Direct 1,800 s & Hard W\_avg (600$\times$2) & CMA\_ES & — & 29.06$\pm$2.22 & +1.45\% (MINOR\_LEAD\_Webster\_1D\_1220+EQUIV) & N/A \\
+\bottomrule
+\end{tabular}
+\\[2pt]\raggedright\footnotesize\textit{Note:} Rank reversal compares nominal ordering of the top-3 methods at 275 s (or 825 s for E4a) vs. 1,800 s.
+\end{table*}

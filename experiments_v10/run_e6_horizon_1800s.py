@@ -293,22 +293,37 @@ def main():
     print(f"  [E6-E4b] Completed {len(res_e4b_1800)} constrained long-horizon checks in {time.perf_counter() - t4:.1f} s!")
 
     # ── 7. Direct 1,800 s Hard Optimization (600x2, N=30) for Hybrid_Tuned & CMA_ES ──
-    print("  [E6-Direct] Running direct 1,800 s Hard optimization (600x2, N=30) for Hybrid_Tuned & CMA_ES...")
-    t5 = time.perf_counter()
-    dir_tasks = [
-        (m, obj, sd, tuned_cfg)
-        for m in ("Hybrid_Tuned", "CMA_ES")
-        for obj in ("equity_delay", "mean_wait_only")
-        for sd in range(1, 31)
-    ]
-    with ProcessPoolExecutor(max_workers=MAX_WORKERS) as ex:
-        dir_rows = list(ex.map(_worker_direct_1800s_opt, dir_tasks))
-    print(f"  [E6-Direct] Completed {len(dir_rows)} direct 1,800 s runs in {time.perf_counter() - t5:.1f} s!")
+    dir_csv = OUT_DIR / "e6_direct_1800s_hybrid_tuned_cmaes.csv"
+    if "--reuse-direct" in sys.argv and dir_csv.exists():
+        print("  [E6-Direct] Reusing existing 120 direct 1,800 s runs from e6_direct_1800s_hybrid_tuned_cmaes.csv...")
+        dir_rows = []
+        for r in _load_csv(dir_csv):
+            dir_rows.append({
+                "method": r["method"], "objective_mode": r["objective_mode"], "seed": int(r["seed"]),
+                "sim_calls": int(r["sim_calls"]), "runtime_sec": float(r["runtime_sec"]),
+                "g_north": float(r["g_north"]), "g_east": float(r["g_east"]),
+                "g_south": float(r["g_south"]), "g_west": float(r["g_west"]),
+                "cycle_sec": float(r["cycle_sec"]),
+                "oos1800_mean_J": float(r["oos1800_mean_J"]), "oos1800_mean_W": float(r["oos1800_mean_W"]),
+                "oos1800_mean_W_max": float(r["oos1800_mean_W_max"]),
+            })
+    else:
+        print("  [E6-Direct] Running direct 1,800 s Hard optimization (600x2, N=30) for Hybrid_Tuned & CMA_ES...")
+        t5 = time.perf_counter()
+        dir_tasks = [
+            (m, obj, sd, tuned_cfg)
+            for m in ("Hybrid_Tuned", "CMA_ES")
+            for obj in ("equity_delay", "mean_wait_only")
+            for sd in range(1, 31)
+        ]
+        with ProcessPoolExecutor(max_workers=MAX_WORKERS) as ex:
+            dir_rows = list(ex.map(_worker_direct_1800s_opt, dir_tasks))
+        print(f"  [E6-Direct] Completed {len(dir_rows)} direct 1,800 s runs in {time.perf_counter() - t5:.1f} s!")
 
-    with open(OUT_DIR / "e6_direct_1800s_hybrid_tuned_cmaes.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(dir_rows[0].keys()))
-        w.writeheader()
-        w.writerows(dir_rows)
+        with open(dir_csv, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(dir_rows[0].keys()))
+            w.writeheader()
+            w.writerows(dir_rows)
 
     # Save flat transfer CSV for all E6 1,800 s evaluations
     flat_rows = []
@@ -456,7 +471,7 @@ def main():
         w1_val = step1_sum["step1f_1800s_n30" if "step1f_1800s_n30" in step1_sum else "step1f_1800s_n20_vs_n30"][s1_key]["webster_1d_oos_J"]
         arrays = {}
         for m in ("PSO", "Hybrid_PSO_ABC", "NelderMead_WebWarm"):
-            sub = sorted([r for r in step1_csv if r["budget_tag"] == "600x2" and r["complexity"] == "hard" and r["objective_mode"] == obj and r["method"] == m], key=lambda r: int(r["seed"]))
+            sub = sorted([r for r in step1_csv if r["budget_label"] == "600x2" and r["complexity"] == "hard" and r["objective_mode"] == obj and r["method"] == m], key=lambda r: int(r["seed"]))
             arrays[m] = np.array([float(r["oos_mean_J"]) for r in sub], dtype=float)
         for m in ("Hybrid_Tuned", "CMA_ES"):
             sub = sorted([r for r in dir_rows if r["objective_mode"] == obj and r["method"] == m], key=lambda r: r["seed"])

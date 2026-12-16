@@ -1,0 +1,36 @@
+\begin{table*}[t]
+\centering
+\caption{Unified map of every v10 scenario comparing analytical Webster extensions and bio-inspired / continuous metaheuristics with equal prominence.}
+\label{tab:WIN_MAP_v10}
+\scriptsize
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Scenario} & \textbf{Objective} & \textbf{Winner (Lowest Cost / Highest HV)} & \textbf{Runner-Up / Comparator} & \textbf{Margin (HL \%)} & \textbf{95\% HL CI} & \textbf{Equivalent ($\pm$5\%)?} & \textbf{Cost Ratio (Winner / Comp)} \\
+\midrule
+275 s Easy (Random-4D) & J\_eq ($\alpha$=0.5) & Webster-1D & DE & -4.24\% & [-1.88, -0.97] & NO & 2.02$\times$ \\
+275 s Easy (E1 W-Informed) & J\_eq ($\alpha$=0.5) & Webster-1D & PSO@W\_seeded & -1.93\% & [-0.86, -0.26] & YES & 0.67$\times$ \\
+275 s Medium (Random-4D) & J\_eq ($\alpha$=0.5) & Webster-1D & Hybrid\_Tuned & -4.58\% & [-3.67, -0.96] & NO & 2.02$\times$ \\
+275 s Medium (E1 W-Informed) & J\_eq ($\alpha$=0.5) & Webster-1D & DE@W\_box\_pm5 & -1.98\% & [-0.99, -0.54] & YES & 0.67$\times$ \\
+275 s Hard (Random-4D) & J\_eq ($\alpha$=0.5) & PSO & Webster-1D & -1.29\% & [-0.93, -0.34] & YES & 0.98$\times$ \\
+275 s Hard (E1 W-Informed) & J\_eq ($\alpha$=0.5) & DE@W\_box\_pm5 & Webster-1D & -1.62\% & [-1.04, -0.68] & YES & 1.98$\times$ \\
+275 s Easy (Random-4D) & W\_avg & Webster-1D & DE & -3.38\% & [-0.90, -0.41] & YES & 2.02$\times$ \\
+275 s Easy (E1 W-Informed) & W\_avg & Webster-1D & PSO@W\_box\_pm10 & -0.72\% & [-0.28, -0.01] & YES & 0.67$\times$ \\
+275 s Medium (Random-4D) & W\_avg & Webster-1D & CMA\_ES & -0.87\% & [-0.24, -0.11] & YES & 2.02$\times$ \\
+275 s Medium (E1 W-Informed) & W\_avg & Webster-1D & Hybrid\_v9@W\_box\_pm10 & -0.83\% & [-0.23, -0.10] & YES & 0.67$\times$ \\
+275 s Hard (Random-4D) & W\_avg & Webster-1D & CMA\_ES & -1.49\% & [-0.54, -0.25] & YES & 1.02$\times$ \\
+275 s Hard (E1 W-Informed) & W\_avg & Webster-1D & RandomSearch@W\_seeded & -0.76\% & [-0.32, -0.09] & YES & 0.50$\times$ \\
+E2 Hard Equity ($\alpha$=1.00) & J($\alpha$=1.00) & Webster-(C,$\beta$=0.80) & Hybrid\_v9 & -1.71\% & [-2.27, -0.61] & YES & 15.25$\times$ \\
+E2 Hard Equity ($\alpha$=2.00) & J($\alpha$=2.00) & Webster-(C,$\beta$=0.80) & ABC & -1.69\% & [-3.68, -0.71] & YES & 15.25$\times$ \\
+E2c Hard Multi-Objective & Hypervolume (↑) & Webster-(C,$\beta$) & MOPSO\_3k & +1.69\% & [-0.19, 14.69] & YES & 15.25$\times$ \\
+E3a Morning$\to$Midday & Transfer J\_eq & Webster-1D & NelderMead\_WebWarm & -3.96\% & [-1.74, -0.98] & YES & 2.02$\times$ \\
+E3a Midday$\to$Morning & Transfer J\_eq & NelderMead\_WebWarm & Webster-1D & -2.62\% & [-2.13, -0.11] & YES & 0.50$\times$ \\
+E3b $\pm$15\% Perturb [SYNTH] (MEAN) & Perturbed MEAN & Robust\_Webster\_1D\_Mean & Rob\_ABC & +0.29\% & [-0.24, 0.30] & YES & 1.02$\times$ \\
+E3b $\pm$15\% Perturb [SYNTH] (CVAR85) & Perturbed CVAR85 & Robust\_Webster\_1D\_CVaR85 & Rob\_CMA\_ES & -3.12\% & [-3.92, -0.81] & NO & 1.02$\times$ \\
+E4a 12-D Multi-Period [SYNTH] & Carryover J\_eq & NelderMead\_WebWarm\_600eval & Carryover\_Web3D & -1.05\% & [-0.58, -0.30] & YES & 0.49$\times$ \\
+E4b Tightly Constrained [SYNTH] & Constrained J\_eq & PSO & Constrained\_Web1D & -77.67\% & [-575.55, -396.44] & NO & 1.62$\times$ \\
+E6 Hard 1,800 s Direct (600$\times$2) & 1,800 s J\_eq & Webster-1D (1,220) & CMA\_ES & -0.11\% & [-0.81, 0.57] & YES & 1.02$\times$ \\
+E6 Hard 1,800 s Direct (600$\times$2) & 1,800 s W\_avg & Webster-1D (1,220) & NelderMead\_WebWarm & -1.39\% & [-0.55, -0.24] & YES & 1.02$\times$ \\
+\bottomrule
+\end{tabular}
+\\[2pt]\raggedright\footnotesize\textit{Note:} Margin reports paired Hodges-Lehmann shift (\%) favoring Winner (negative = lower cost; positive = higher HV for E2c). Practical WIN requires >=5\% margin, 95\% CI excluding 0, and Holm p<0.05.
+\end{table*}

@@ -1,0 +1,36 @@
+\begin{table*}[t]
+\centering
+\caption{Out-of-sample evaluation (100 unseen test seeds, N=30 runs) on two explicitly labeled SYNTHETIC extended decision spaces comparing equal-strength Webster extensions against metaheuristics and direct-search baselines.}
+\label{tab:table_E4_extended_synthetic_spaces}
+\scriptsize
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Synthetic Benchmark} & \textbf{Method} & \textbf{Sim Calls} & \textbf{Feasible Rate} & \textbf{OOS Mean J\_eq (s)} & \textbf{95\% CI (s)} & \textbf{Extra Metric (W\_max or Q\_E/Q\_W)} & \textbf{vs Analytical Baseline HL (\%)} & \textbf{Verdict} \\
+\midrule
+E4a 12-D Multi-Period [SYNTH] & PerPeriod\_Webster\_1D & 15,150 & 100\% & 43.53 & [42.70, 44.38] & Wmax=45.97 & Baseline & Baseline \\
+E4a 12-D Multi-Period [SYNTH] & Carryover\_Webster\_3D & 6,100 & 100\% & 42.39 & [41.75, 43.04] & C=[64, 94, 88] & 0.00\% & Analytical Ref \\
+E4a 12-D Multi-Period [SYNTH] & PSO\_600eval & 3,000 & 100\% & 50.42$\pm$4.33 & [48.94, 51.96] & Wmax=47.31 & +18.77\% & WIN\_Carryover\_Web3D \\
+E4a 12-D Multi-Period [SYNTH] & ABC\_600eval & 3,000 & 100\% & 54.21$\pm$3.34 & [53.08, 55.49] & Wmax=51.05 & +27.43\% & WIN\_Carryover\_Web3D \\
+E4a 12-D Multi-Period [SYNTH] & DE\_600eval & 3,000 & 100\% & 52.95$\pm$3.30 & [51.73, 54.06] & Wmax=47.90 & +25.32\% & WIN\_Carryover\_Web3D \\
+E4a 12-D Multi-Period [SYNTH] & Hybrid\_v9\_600eval & 3,000 & 100\% & 50.42$\pm$6.22 & [48.46, 52.64] & Wmax=47.55 & +17.81\% & WIN\_Carryover\_Web3D \\
+E4a 12-D Multi-Period [SYNTH] & Hybrid\_Tuned\_600eval & 3,000 & 100\% & 50.28$\pm$4.83 & [48.71, 51.98] & Wmax=48.09 & +18.00\% & WIN\_Carryover\_Web3D \\
+E4a 12-D Multi-Period [SYNTH] & CMA\_ES\_600eval & 3,000 & 100\% & 48.75$\pm$4.62 & [47.20, 50.44] & Wmax=45.91 & +14.05\% & WIN\_Carryover\_Web3D \\
+E4a 12-D Multi-Period [SYNTH] & RandomSearch\_600eval & 3,000 & 100\% & 71.27$\pm$6.70 & [68.95, 73.64] & Wmax=62.51 & +67.48\% & WIN\_Carryover\_Web3D \\
+E4a 12-D Multi-Period [SYNTH] & NelderMead\_WebWarm\_600eval & 3,000 & 100\% & 41.96$\pm$0.38 & [41.84, 42.10] & Wmax=40.39 & -1.05\% & MINOR\_LEAD\_NelderMead\_WebWarm\_600eval+EQUIV \\
+E4a 12-D Multi-Period [SYNTH] & PSO\_1200eval & 6,000 & 100\% & 49.91$\pm$4.88 & [48.24, 51.68] & Wmax=47.24 & +17.31\% & WIN\_Carryover\_Web3D \\
+E4a 12-D Multi-Period [SYNTH] & DE\_1200eval & 6,000 & 100\% & 47.89$\pm$3.95 & [46.68, 49.45] & Wmax=43.88 & +11.78\% & WIN\_Carryover\_Web3D \\
+E4a 12-D Multi-Period [SYNTH] & Hybrid\_Tuned\_1200eval & 6,000 & 100\% & 48.71$\pm$5.01 & [47.09, 50.44] & Wmax=46.50 & +13.82\% & WIN\_Carryover\_Web3D \\
+E4a 12-D Multi-Period [SYNTH] & CMA\_ES\_1200eval & 6,000 & 100\% & 48.41$\pm$4.67 & [46.83, 50.09] & Wmax=45.88 & +13.13\% & WIN\_Carryover\_Web3D \\
+E4b Tightly Constrained [SYNTH] & Constrained\_Webster\_1D & 1,850 & 0\% & 62.22 & [60.47, 63.88] & Q\_E=25.5, Q\_W=14.4 & 0.00\% & Baseline \\
+E4b Tightly Constrained [SYNTH] & Constrained\_4D\_Grid & 20,700 & 100\% & 67.01 & [64.84, 69.14] & Q\_E=21.9, Q\_W=17.2 & — & Baseline \\
+E4b Tightly Constrained [SYNTH] & Constrained\_NelderMead & 3,000 & 13.3\% & 65.63$\pm$3.48 & [64.42, 66.87] & Q\_E=23.6, Q\_W=16.1 & -67.29\% & WIN\_Constrained\_NelderMead \\
+E4b Tightly Constrained [SYNTH] & PSO & 3,000 & 13.3\% & 66.57$\pm$2.81 & [65.61, 67.59] & Q\_E=23.1, Q\_W=16.6 & -77.67\% & WIN\_PSO \\
+E4b Tightly Constrained [SYNTH] & ABC & 3,000 & 13.3\% & 65.95$\pm$3.23 & [64.87, 67.12] & Q\_E=23.4, Q\_W=16.3 & -75.35\% & WIN\_ABC \\
+E4b Tightly Constrained [SYNTH] & DE & 3,000 & 16.7\% & 65.98$\pm$3.21 & [64.87, 67.12] & Q\_E=23.5, Q\_W=16.3 & -73.69\% & WIN\_DE \\
+E4b Tightly Constrained [SYNTH] & Hybrid\_v9 & 3,000 & 13.3\% & 66.48$\pm$2.95 & [65.48, 67.56] & Q\_E=23.2, Q\_W=16.6 & -79.64\% & WIN\_Hybrid\_v9 \\
+E4b Tightly Constrained [SYNTH] & Hybrid\_Tuned & 3,000 & 13.3\% & 66.38$\pm$3.03 & [65.32, 67.47] & Q\_E=23.2, Q\_W=16.5 & -77.86\% & WIN\_Hybrid\_Tuned \\
+E4b Tightly Constrained [SYNTH] & CMA\_ES & 3,000 & 20.0\% & 65.84$\pm$3.66 & [64.57, 67.13] & Q\_E=23.5, Q\_W=16.2 & -67.09\% & WIN\_CMA\_ES \\
+\bottomrule
+\end{tabular}
+\\[2pt]\raggedright\footnotesize\textit{Note:} E4a has K=3 sequential 275 s periods with unbroken queue carryover (12-D). E4b imposes per-arm G\_min=[15,20,15,18] s, C<=120 s, and mean queue caps Q\_EAST<=22.0, Q\_WEST<=19.0 veh.
+\end{table*}

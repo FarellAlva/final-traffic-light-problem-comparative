@@ -1,0 +1,48 @@
+\begin{table*}[t]
+\centering
+\caption{Cross-session transfer between Morning (11:00) and Midday (12:00) sessions (100 test seeds) and synthetic $\pm$15\% per-arm saturation/arrival perturbation robustness across 50 unseen perturbed Hard scenarios (N=30 runs, 3,000 sims/run).}
+\label{tab:table_E3_robustness_transfer}
+\scriptsize
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Scenario} & \textbf{Method} & \textbf{Regime/Risk} & \textbf{Mean J\_eq (s)} & \textbf{95\% CI (s)} & \textbf{CVaR\_85 / P90 (s)} & \textbf{Degrad. vs Ref (\%)} & \textbf{vs Webster-1D / Rob-Web HL (\%)} & \textbf{Verdict} \\
+\midrule
+E3a Morning$\to$Midday & Webster\_Clamped & Transfer & 36.37 & [35.38, 37.37] & P90=42.45 & +7.48\% & — & Baseline \\
+E3a Morning$\to$Midday & Webster\_1D & Transfer & 35.15 & [34.33, 36.03] & P90=39.79 & +3.85\% & 0.00\% & Baseline \\
+E3a Morning$\to$Midday & NelderMead\_WebWarm & Transfer & 36.52$\pm$1.02 & [36.18, 36.89] & P90=41.73 & +7.90\% & +3.96\% & MINOR\_LEAD\_Webster\_1D\_transfer+EQUIV \\
+E3a Morning$\to$Midday & PSO & Transfer & 39.40$\pm$4.68 & [37.80, 41.07] & P90=45.25 & +16.44\% & +12.95\% & WIN\_Webster\_1D\_transfer \\
+E3a Morning$\to$Midday & ABC & Transfer & 39.23$\pm$3.42 & [38.04, 40.45] & P90=44.91 & +15.93\% & +9.91\% & WIN\_Webster\_1D\_transfer \\
+E3a Morning$\to$Midday & DE & Transfer & 38.57$\pm$4.15 & [37.21, 40.16] & P90=44.12 & +13.97\% & +6.27\% & WIN\_Webster\_1D\_transfer \\
+E3a Morning$\to$Midday & Hybrid\_v9 & Transfer & 38.93$\pm$4.50 & [37.39, 40.52] & P90=44.80 & +15.04\% & +9.06\% & WIN\_Webster\_1D\_transfer \\
+E3a Morning$\to$Midday & Hybrid\_Tuned & Transfer & 38.12$\pm$3.70 & [36.86, 39.48] & P90=43.72 & +12.63\% & +5.39\% & WIN\_Webster\_1D\_transfer \\
+E3a Morning$\to$Midday & CMA\_ES & Transfer & 40.02$\pm$4.58 & [38.47, 41.56] & P90=46.44 & +18.26\% & +13.35\% & WIN\_Webster\_1D\_transfer \\
+E3a Midday$\to$Morning & Webster\_Clamped & Transfer & 40.10 & [38.72, 41.62] & P90=46.87 & +6.99\% & — & Baseline \\
+E3a Midday$\to$Morning & Webster\_1D & Transfer & 41.34 & [40.00, 42.71] & P90=49.83 & +10.30\% & 0.00\% & Baseline \\
+E3a Midday$\to$Morning & NelderMead\_WebWarm & Transfer & 40.41$\pm$2.60 & [39.55, 41.37] & P90=48.02 & +7.82\% & -2.62\% & EQUIVALENT \\
+E3a Midday$\to$Morning & PSO & Transfer & 42.02$\pm$4.03 & [40.59, 43.53] & P90=50.13 & +12.10\% & +1.45\% & EQUIVALENT \\
+E3a Midday$\to$Morning & ABC & Transfer & 44.34$\pm$5.81 & [42.49, 46.58] & P90=52.34 & +18.30\% & +4.52\% & INCONCLUSIVE \\
+E3a Midday$\to$Morning & DE & Transfer & 41.79$\pm$3.50 & [40.61, 43.13] & P90=50.06 & +11.49\% & +0.45\% & EQUIVALENT \\
+E3a Midday$\to$Morning & Hybrid\_v9 & Transfer & 42.45$\pm$4.18 & [40.94, 43.96] & P90=50.97 & +13.25\% & +2.44\% & INCONCLUSIVE \\
+E3a Midday$\to$Morning & Hybrid\_Tuned & Transfer & 43.66$\pm$5.11 & [41.92, 45.52] & P90=52.86 & +16.47\% & +4.50\% & INCONCLUSIVE \\
+E3a Midday$\to$Morning & CMA\_ES & Transfer & 42.62$\pm$4.60 & [41.11, 44.32] & P90=51.00 & +13.72\% & +1.44\% & EQUIVALENT \\
+E3b $\pm$15\% Perturb [SYNTH] & Nominal\_Webster\_1D & Det. & 52.45 & [50.22, 54.60] & CVaR=63.67 / P90=62.56 & — & Ref & Baseline \\
+E3b $\pm$15\% Perturb [SYNTH] & Robust\_Webster\_1D\_Mean & Det. & 53.15 & [51.12, 55.19] & CVaR=63.09 / P90=62.54 & — & Ref & Baseline \\
+E3b $\pm$15\% Perturb [SYNTH] & Robust\_Webster\_1D\_CVaR85 & Det. & 53.12 & [51.11, 55.18] & CVaR=62.81 / P90=62.24 & — & Ref & Baseline \\
+E3b $\pm$15\% Perturb [SYNTH] & Robust\_WebsterBeta\_Mean & Det. & 53.15 & [51.12, 55.19] & CVaR=63.09 / P90=62.54 & — & Ref & Baseline \\
+E3b $\pm$15\% Perturb [SYNTH] & Robust\_WebsterBeta\_CVaR85 & Det. & 53.12 & [51.11, 55.18] & CVaR=62.81 / P90=62.24 & — & Ref & Baseline \\
+E3b $\pm$15\% Perturb [SYNTH] & Rob\_PSO & MEAN & 53.64$\pm$1.73 & [53.11, 54.35] & CVaR=64.90 / P90=63.30 & +0.92\% vs Nom & -0.07\% & EQUIVALENT \\
+E3b $\pm$15\% Perturb [SYNTH] & Rob\_ABC & MEAN & 53.31$\pm$1.39 & [52.91, 53.88] & CVaR=64.61 / P90=63.00 & -0.25\% vs Nom & -0.29\% & EQUIVALENT \\
+E3b $\pm$15\% Perturb [SYNTH] & Rob\_DE & MEAN & 53.76$\pm$1.50 & [53.28, 54.29] & CVaR=65.62 / P90=63.88 & +0.30\% vs Nom & +0.59\% & EQUIVALENT \\
+E3b $\pm$15\% Perturb [SYNTH] & Rob\_Hybrid\_v9 & MEAN & 53.49$\pm$1.61 & [52.99, 54.16] & CVaR=64.95 / P90=63.34 & +0.30\% vs Nom & -0.09\% & EQUIVALENT \\
+E3b $\pm$15\% Perturb [SYNTH] & Rob\_Hybrid\_Tuned & MEAN & 53.49$\pm$1.66 & [52.99, 54.18] & CVaR=64.94 / P90=63.33 & +0.49\% vs Nom & -0.15\% & EQUIVALENT \\
+E3b $\pm$15\% Perturb [SYNTH] & Rob\_CMA\_ES & MEAN & 53.36$\pm$1.19 & [52.97, 53.84] & CVaR=64.29 / P90=62.90 & +0.22\% vs Nom & -0.13\% & EQUIVALENT \\
+E3b $\pm$15\% Perturb [SYNTH] & Rob\_PSO & CVAR85 & 54.16$\pm$1.75 & [53.56, 54.77] & CVaR=66.19 / P90=64.44 & +3.07\% vs Nom & +4.80\% & MINOR\_LEAD\_Robust\_Webster\_1D\_CVaR85 \\
+E3b $\pm$15\% Perturb [SYNTH] & Rob\_ABC & CVAR85 & 53.98$\pm$1.62 & [53.49, 54.60] & CVaR=65.82 / P90=64.28 & +1.39\% vs Nom & +3.99\% & MINOR\_LEAD\_Robust\_Webster\_1D\_CVaR85 \\
+E3b $\pm$15\% Perturb [SYNTH] & Rob\_DE & CVAR85 & 54.24$\pm$1.72 & [53.67, 54.82] & CVaR=65.87 / P90=64.26 & +0.88\% vs Nom & +4.34\% & MINOR\_LEAD\_Robust\_Webster\_1D\_CVaR85 \\
+E3b $\pm$15\% Perturb [SYNTH] & Rob\_Hybrid\_v9 & CVAR85 & 54.15$\pm$1.77 & [53.58, 54.79] & CVaR=66.32 / P90=64.40 & +3.34\% vs Nom & +5.46\% & WIN\_Robust\_Webster\_1D\_CVaR85 \\
+E3b $\pm$15\% Perturb [SYNTH] & Rob\_Hybrid\_Tuned & CVAR85 & 53.89$\pm$1.59 & [53.35, 54.44] & CVaR=65.82 / P90=64.09 & +2.06\% vs Nom & +4.50\% & MINOR\_LEAD\_Robust\_Webster\_1D\_CVaR85 \\
+E3b $\pm$15\% Perturb [SYNTH] & Rob\_CMA\_ES & CVAR85 & 53.89$\pm$1.49 & [53.38, 54.45] & CVaR=65.46 / P90=64.01 & +2.16\% vs Nom & +3.12\% & MINOR\_LEAD\_Robust\_Webster\_1D\_CVaR85 \\
+\bottomrule
+\end{tabular}
+\\[2pt]\raggedright\footnotesize\textit{Note:} E3b is a SYNTHETIC robustness benchmark. Robust Webster-1D selects C* on the exact 50 training perturbation scenarios (3,050 sims), matching metaheuristic training parity (3,000 sims/run).
+\end{table*}
