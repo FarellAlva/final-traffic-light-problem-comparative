@@ -18,8 +18,8 @@ if str(BASE) not in sys.path:
     sys.path.insert(0, str(BASE))
 
 from fitness import TrafficFitnessEvaluator
-from run_comparative_experiments import execute_single_task
-from run_v8_verification import TEST_SEEDS_100, VAL_SEEDS_50, run_webster_1d_search
+from experiments.run_comparative_experiments import execute_single_task
+from experiments.run_v8_verification import TEST_SEEDS_100, VAL_SEEDS_50, run_webster_1d_search
 
 
 def main():

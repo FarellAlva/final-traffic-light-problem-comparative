@@ -38,7 +38,7 @@ if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
 from fitness import TrafficFitnessEvaluator, calculate_cycle_time
-from run_v8_verification import run_webster_1d_search
+from experiments.run_v8_verification import run_webster_1d_search
 from experiments_v10.solvers_v10 import (
     ABC_v10,
     CMAES_v10,

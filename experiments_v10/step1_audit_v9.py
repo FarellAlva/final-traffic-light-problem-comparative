@@ -39,7 +39,7 @@ BASE = Path(__file__).resolve().parent.parent
 if str(BASE) not in sys.path:
     sys.path.insert(0, str(BASE))
 
-from run_v8_verification import (
+from experiments.run_v8_verification import (
     LONG_TEST_SEEDS_50,
     _hl_ci95,
     _run_hybrid_worker,
@@ -48,7 +48,7 @@ from run_v8_verification import (
     _tost_rel5_p,
     _wilcoxon_p,
 )
-from run_v9_verification import mean_ci95, paired_summary
+from experiments.run_v9_verification import mean_ci95, paired_summary
 
 OUT_DIR = BASE / "results_v10"
 OUT_DIR.mkdir(parents=True, exist_ok=True)

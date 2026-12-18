@@ -25,6 +25,11 @@ from typing import Dict, List, Tuple
 
 import numpy as np
 from scipy import optimize, stats
+import sys
+
+BASE = Path(__file__).resolve().parent.parent
+if str(BASE) not in sys.path:
+    sys.path.insert(0, str(BASE))
 
 from fitness import TrafficFitnessEvaluator, G_MIN, G_MAX, CYCLE_MIN, calculate_cycle_time
 from headless_sim import DIRECTIONS
@@ -32,7 +37,6 @@ from de_ga_optimizers import compute_webster_optimal_plan
 from pso_optimizer import PSOOptimizer, PSOConfig
 from hybrid_pso_abc import HybridPSOABCOptimizer, HybridConfig
 
-BASE = Path(__file__).resolve().parent
 RESULTS_DIR = BASE / "results"
 OUT_JSON = RESULTS_DIR / "v8_verification_experiments.json"
 

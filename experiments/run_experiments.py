@@ -11,15 +11,20 @@ Automated Runner for Bio-Inspired Computing Week 9 Experiment Matrix:
 """
 
 import os
+import sys
 import csv
 import json
 import time
 import numpy as np
 from typing import Dict, List
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if BASE_DIR not in sys.path:
+    sys.path.insert(0, BASE_DIR)
+
 from fitness import TrafficFitnessEvaluator, G_MIN, G_MAX
 from abc_optimizer import ABCOptimizer, ABCConfig, run_random_search, run_webster_heuristic
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 RESULTS_DIR = os.path.join(BASE_DIR, "results")
 os.makedirs(RESULTS_DIR, exist_ok=True)
 EXPERIMENTS_CSV = os.path.join(RESULTS_DIR, "experiments.csv")

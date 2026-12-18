@@ -27,8 +27,13 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 
 import numpy as np
+import sys
 
-from run_v8_verification import (
+BASE = Path(__file__).resolve().parent.parent
+if str(BASE) not in sys.path:
+    sys.path.insert(0, str(BASE))
+
+from experiments.run_v8_verification import (
     LONG_TEST_SEEDS_50,
     TEST_SEEDS_100,
     VAL_SEEDS_20,
@@ -44,7 +49,6 @@ from run_v8_verification import (
 from fitness import TrafficFitnessEvaluator, calculate_cycle_time
 from de_ga_optimizers import compute_webster_optimal_plan
 
-BASE = Path(__file__).resolve().parent
 RESULTS_DIR = BASE / "results"
 OUT_JSON = RESULTS_DIR / "v9_verification_experiments.json"
 MAX_WORKERS = min(14, max(1, (os.cpu_count() or 4) - 2))

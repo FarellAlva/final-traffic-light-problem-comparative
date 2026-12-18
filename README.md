@@ -20,7 +20,7 @@ This repository implements an end-to-end, preregistered comparative evaluation o
    ▼  04_extract_traffic_metrics.py → 05_build_sim_dataset.py → 09_audit_calibration_and_mkji.py
 [MKJI 1997 Point-Queue Simulator Calibration (F_calib = 0.5800 on Morning; Midday Held Out)]
    │  Hold-out Saturation MAPE = 8.69% (EAST 1.8%, WEST 15.6%) | Matched-FOV Queue MAPE = 34.4%
-   ▼  fitness.py + run_comparative_experiments.py + experiments_v10/run_e1..e6_*.py
+   ▼  fitness.py + experiments/run_comparative_experiments.py + experiments_v10/run_e1..e6_*.py
 [Out-of-Sample Evaluation: 100 Unseen Seeds (275 s) + 50 Unseen Steady-State Seeds (1,800 s)]
    │  Equal 3,000 sim/run budget • R = 5 CRN • Friedman + Holm-Wilcoxon + ±5% TOST Equivalence
 ```
@@ -89,10 +89,10 @@ The final manuscripts and presentation deck are placed directly in the **reposit
 
 ```text
 final-traffic-light-problem-comparative/
-├── JUTI_Theriono_Hybrid_PSO_ABC_Drone_Traffic_Light.docx / .pdf         # Final Paper (English, quick access)
-├── JUTI_Theriono_Hybrid_PSO_ABC_Drone_Traffic_Light_ID.docx / .pdf      # Final Paper (Indonesian, quick access)
-├── Presentasi_Webster_Metaheuristik_UAV_Pradita_Final.pptx / .pdf       # Final 16-slide Pradita deck (quick access)
-├── paper_juti/                         # Complete submission package: EN & ID papers, supplements, 44 refs & figures
+├── JUTI_Theriono_Hybrid_PSO_ABC_Drone_Traffic_Light.pdf                  # Final Paper PDF (English)
+├── JUTI_Theriono_Hybrid_PSO_ABC_Drone_Traffic_Light_ID.pdf               # Final Paper PDF (Indonesian)
+├── Presentasi_Webster_Metaheuristik_UAV_Pradita_Final.pptx               # Final 16-slide Pradita deck
+├── paper_juti/                         # Complete submission package: EN & ID (.docx/.pdf), supplements, 44 refs & figures
 │   ├── JUTI_Theriono_Hybrid_PSO_ABC_Drone_Traffic_Light(.docx/.pdf & _ID)
 │   ├── Supplementary_Material_JUTI(.docx/.pdf & _ID)                    # Supplementary Tables S1–S14
 │   ├── references_mendeley_44.bib / .ris & verified_references_44.json  # 44 verified peer-reviewed refs
@@ -108,12 +108,13 @@ final-traffic-light-problem-comparative/
 │   └── video_drone_real/               # Git-ignored 4K raw footage (see README_VIDEO_ASLI.txt)
 ├── data/                               # Extracted tracks CSV, observations, calibration & trajectory samples
 ├── simulator/                          # Interactive 2D visual traffic simulator (pygame)
+├── experiments/                        # Core benchmark runners, statistical analysis, diagnostics & sanity tests
 ├── experiments_v10/                    # Preregistered E1–E6 experiment runners & solvers (MOPSO, CMA-ES, NSGA-II)
 ├── results/ & results_v10/             # Raw per-run CSVs, statistical JSONs, LaTeX tables & manifest
 ├── headless_sim.py                     # MKJI 1997 cyclostationary point-queue simulator
 ├── fitness.py                          # Equity-Penalized Delay J_eq(x), penalties P(x), & 5-case audit
-├── pso_optimizer.py / abc_optimizer.py / hybrid_pso_abc.py / de_ga_optimizers.py
-└── run_comparative_experiments.py / statistical_analysis.py
+├── observation_data.py                 # Calibrated UAV traffic dataset loader
+└── pso_optimizer.py / abc_optimizer.py / hybrid_pso_abc.py / de_ga_optimizers.py
 ```
 
 ---
@@ -133,8 +134,8 @@ python 09_audit_calibration_and_mkji.py
 cd ../..
 
 # 3. Run core comparative benchmarks & statistical analysis
-python run_comparative_experiments.py
-python statistical_analysis.py
+python experiments/run_comparative_experiments.py
+python experiments/statistical_analysis.py
 
 # 4. Run preregistered extended suites (E1–E6: Webster-informed, MOO/MOPSO, Robustness, 1,800 s)
 python experiments_v10/step0_regression_check.py

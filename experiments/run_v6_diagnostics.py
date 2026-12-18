@@ -26,13 +26,17 @@ from typing import List, Tuple
 
 import numpy as np
 from scipy import stats
+import sys
+
+BASE = Path(__file__).resolve().parent.parent
+if str(BASE) not in sys.path:
+    sys.path.insert(0, str(BASE))
 
 from fitness import TrafficFitnessEvaluator, G_MIN, G_MAX, calculate_cycle_time
 from pso_optimizer import PSOOptimizer, PSOConfig
 from hybrid_pso_abc import HybridPSOABCOptimizer, HybridConfig
 from de_ga_optimizers import DEOptimizer, compute_webster_optimal_plan
 
-BASE = Path(__file__).resolve().parent
 RESULTS_DIR = BASE / "results"
 TEST_SEEDS_100 = list(range(5000, 5100))
 VAL_SEEDS_20 = list(range(4000, 4020))
