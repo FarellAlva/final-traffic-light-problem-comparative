@@ -85,19 +85,23 @@ All stochastic optimizers share an identical `600 candidates × 5 CRN seeds = 3,
 
 ## 4. Repository Structure & Deliverables
 
+The final manuscripts and presentation deck are placed directly in the **repository root** for quick access (and mirrored in `paper_juti/` and `presentation/`). All internal preregistration, audit, and progress reports are organized under `docs/`.
+
 ```text
 final-traffic-light-problem-comparative/
-├── paper_juti/                         # Final submission manuscripts, supplements, 44 refs & figures
-│   ├── JUTI_Theriono_Hybrid_PSO_ABC_Drone_Traffic_Light.docx / .pdf     # Final Paper (English)
-│   ├── JUTI_Theriono_Hybrid_PSO_ABC_Drone_Traffic_Light_ID.docx / .pdf  # Final Paper (Indonesian)
-│   ├── Supplementary_Material_JUTI.docx / .pdf                          # Supplementary Tables S1–S14 (EN)
-│   ├── Supplementary_Material_JUTI_ID.docx / .pdf                       # Supplementary Tables S1–S14 (ID)
+├── JUTI_Theriono_Hybrid_PSO_ABC_Drone_Traffic_Light.docx / .pdf         # Final Paper (English, quick access)
+├── JUTI_Theriono_Hybrid_PSO_ABC_Drone_Traffic_Light_ID.docx / .pdf      # Final Paper (Indonesian, quick access)
+├── Presentasi_Webster_Metaheuristik_UAV_Pradita_Final.pptx / .pdf       # Final 16-slide Pradita deck (quick access)
+├── paper_juti/                         # Complete submission package: EN & ID papers, supplements, 44 refs & figures
+│   ├── JUTI_Theriono_Hybrid_PSO_ABC_Drone_Traffic_Light(.docx/.pdf & _ID)
+│   ├── Supplementary_Material_JUTI(.docx/.pdf & _ID)                    # Supplementary Tables S1–S14
 │   ├── references_mendeley_44.bib / .ris & verified_references_44.json  # 44 verified peer-reviewed refs
 │   ├── referensi/                                                       # Downloaded reference PDFs
 │   └── figures/                                                         # Publication figures (PNG)
 ├── presentation/
-│   ├── Presentasi_Webster_Metaheuristik_UAV_Pradita_Final.pptx / .pdf   # Final 16-slide Pradita deck (3 embedded videos)
+│   ├── Presentasi_Webster_Metaheuristik_UAV_Pradita_Final.pptx / .pdf   # Final 16-slide deck (3 embedded videos)
 │   └── media_clips/                                                     # Compact H.264 MP4 video clips & diagrams
+├── docs/                               # Preregistration, signal/data audits, experiment reports & changelog (.md)
 ├── data_generation_baseline/
 │   ├── code/                           # 01–09 UAV tracking, extraction, calibration & CV audit pipeline
 │   ├── video_processed/                # Annotated 720p UAV tracking & timer preview videos
@@ -109,8 +113,7 @@ final-traffic-light-problem-comparative/
 ├── headless_sim.py                     # MKJI 1997 cyclostationary point-queue simulator
 ├── fitness.py                          # Equity-Penalized Delay J_eq(x), penalties P(x), & 5-case audit
 ├── pso_optimizer.py / abc_optimizer.py / hybrid_pso_abc.py / de_ga_optimizers.py
-├── run_comparative_experiments.py / statistical_analysis.py
-└── PREREGISTRATION_v10.md / REPORT_v10.md / DATA_GENERATION_AND_SIGNAL_AUDIT.md
+└── run_comparative_experiments.py / statistical_analysis.py
 ```
 
 ---
